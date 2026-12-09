@@ -10,8 +10,10 @@ def resolve_project_id() -> str:
     project identifier (measured keys: best, finalized, lag, peers, syncing,
     session_validators, member, alice_present, era, era_points_ours,
     era_progress_pct, era_rank, authored_15m, container, restarts, verdict), so a
-    value derived from it cannot be read and is not faked here.  An unset or blank
-    environment falls to the literal "unknown" rather than a hard-coded project.
+    value derived from it cannot be read and is not faked here.  An unset or empty
+    value falls to the literal "unknown" rather than a hard-coded project; a
+    whitespace-only value is passed through as given, because trimming it would be
+    a normalisation this function has no mandate for.
     """
     return os.environ.get("QUIP_PROJECT_ID") or "unknown"
 
