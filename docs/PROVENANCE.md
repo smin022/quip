@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-09 20:2x (KST) · **40차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-10 00:5x (KST) · **41차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **40차 고정**
+## 1. 이 저장소의 파일 — **41차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **35개** (본 문서 제외 **34개**, 총 **357,050 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **36개** (본 문서 제외 **35개**, 총 **366,676 B**):
 
 **내 문서·설정 9개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (CODELI-V02-CLOSURE-001 C1~C7 완결 오더 수록) | 60,935 | `B40D446E01966A908E053649A7275CD6EC857FD39F29462EE5ABF4F752796AE0` |
+| `docs/BASELINE.md` (C1~C5 실행 반영 — C5 정지선) | 63,223 | `4B0D3182126678CB4EFC82BFD7A27C64F76DA7DAC8B7A2C183967BDE0E0E387E` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
@@ -69,6 +69,8 @@
 **38차→39차:** CODELI 착지 보충(`msg_c9a34ec15959`) 반영 — `_MAP_KEY_SUFFIX_HEX_CHARS` 삭제·심볼 증거·156 구성 자기모순 없음(43+27+9+17+12+12+11+11+9+5=156, 89+44=133, +23=transport 12+encoding 2+pagination 9) 확인, 잔존 주석 좌표 정정(`rewards.py:15`가 가정 서술 잔존, `:313`이 리터럴 잔존), **hasher 미등록 계 = 기능 착수 전 등록 선행 조항** 신설(판정 문서 수록 요구). BASELINE 58,290→**59,091**, 총합 354,405→**355,206 B**, 추적 35 그대로, 코드 0건. 상대가 남긴 잔존 목록 (4) "PROVENANCE 재고정"은 제 38차에서 이미 해소됨을 회신에 적었다.
 
 **39차→40차:** **CODELI-V02-CLOSURE-001(OWNER 발령 20:18)** 수록 — v0.2 완결 C1~C7 직렬 오더. BASELINE 59,091→**60,935**, 총합 355,206→**357,050 B**, 추적 35, 코드 0건. 이 고정에서 **v0.2-3f 시점의 상류 blob 매니페스트를 재실측으로 갱신했다**(transport `f364fd8f…`→`f1917647…` 첫 접촉 반영, health 신규 `3208c031…`, 테스트 5종 이동, rewards `d9499006…` 유지·alert 무변경). C1은 오늘 `85d40fb`+38·39차로 이미 충족 — 오더의 착수점은 내일 C1 중간확인(156 재현+LIVE 왕복)이고, C3 교체값은 "≈10.4 AGLS/era"(에라당 지급)와 골든 "0.064576 AGLS/pt × 30,020 = 1,938.5715"(단가×합계)의 **축 구분**을 커밋 전 확인하라고 조건을 박았다. 종오 실측(20:20:47): origin/main `2f175cf` = 제 고정 그대로, 워커 정지.
+
+**40차→41차:** C2~C5 실행 반영 — BASELINE 60,935→**63,223**, 총합 357,050→**366,676 B**, 추적 35→**36**(CODELI `vis/tests/test_claimable_era_regression.py` +150 신규, 부모 `18c0ef1`). 제 재검증: fresh clone **158 OK**(=156+2), 순수 추가·`vis/core`·`vis/modules` 무접촉(`--name-only` 빈 결과), 신규 파일 audit(def test 2/금액 리터럴 0/issubset 0/비한글 0/subprocess mock+env clear/정확 집합 `{106}`·`{108}`), 케이스 A의 "fixture 전용" 구분 표기 인수. C4·C5 LIVE 왕복(동 트리): rewards DENIED 0·drift honest unknown, traffic 13.96 tx/min 윈도우 메타 전부. **C5 = 정지선** — ODELI 재판정·태그 미실행이므로 v0.2는 **미완결(C3 확인원 대기 + C6/C7 보류)**. 코드 기준선 라벨은 제 규약대로: `85d40fb`(C1부터 불변) + `18c0ef1`은 docs+테스트 전용 추가.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).

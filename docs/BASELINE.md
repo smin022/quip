@@ -415,6 +415,20 @@ C1~C7이 v0.2의 전부이며 **직렬(C1→중간확인→C2→C3·C4→C5→C6
 
 종료 시점 실측(20:20:47): `origin/main = 2f175cf`(제 39차, vis = `85d40fb`), CODELI 워커 정지·본인 동결 확인, automation `c2990610`(12-10 09:00)이 C1 중간확인부터 연다.
 
+### 실행 반영 — OWNER 개정 "C5까지 진행 후 정지" (2026-12-10 00:39 발령, 01:0x 실행)
+
+ 개정으로 C6·C7은 보류, automation `c2990610` 삭제(중복 실행 방지), 수동 직렬 실행.
+
+| 칸 | 결과 | 근거(전부 제 실측, 12-10 00:4x~01:0x) |
+|---|---|---|
+| C1 중간확인 | **PASS** | fresh clone `e2cb2bd` → 156 OK, 구성 43·27·17·12·12·11·11·9·9·5 일치; LIVE 왕복 — current_era 109, ERP 6에라 읽기 DENIED 0(D3 경로 실제 동작), drift는 payout 대장 이 PC 부재로 honest UNKNOWN, exit=1은 WATCH 규약 |
+| C2 | **PASS(제 검증)** | CODELI 착지 `18c0ef1`(부모 `e2cb2bd` 단일 FF, 1파일 +150/−0 순수 추가 — `--name-only -- vis/core vis/modules` **빈 결과**로 무접촉 확인). fresh clone 158 OK = 156+2, 신규 파일 `def test` 2·금액 리터럴 0·`issubset` 0·비한글 0·`subprocess.run` mock 스텁+env clear(오프라인 강제), 청구 상태 단언 `{106}`·`{108}` 정확 일치. 케이스 A는 **어제 관찰 모양의 fixture 고정**이지 오늘의 실측 재현이 아님(103이 창 밖) — 판정 문서에 그 구분 수록 요구 인수 |
+| C3 | **HOLD(OWNER 결정)** | "양쪽 어느 단위로도 환산 금지" — 골든 646/era와 오더 pool 64·10.4/era의 모순은 원장 실수(지갑·체인 이벤트·CODELI 대장)가 숫자로 올 때까지 해제 불가. 제 LIVE에서도 이 PC payout 대장 부재로 drift=unknown — **C3의 확인원이 곧 대장 입수**라 두 대기 항은 같은 문 |
+| C4 | **PASS(LIVE)** | 같은 왕복에서 traffic 실측: `tx_per_minute=13.96`, `tx_per_era=4690`, 윈도우 258.4분=0.769에라·관측 455·블록범위 372507~375090 전부 병기, raw 평균 7.93은 window_note로 원값 노출 — 메타 출력 요건 충족 |
+| C5 | **완료 = 정지선** | 통합 검증 = fresh clone(158 OK)+LIVE 왕복 1회(rewards·traffic 동 트리 `18c0ef1`), **여기서 멈춤** — ODELI 재판정(C6)·태그(C7) 미실행, v0.2-3f 라인은 여전히 HOLD |
+
+부수 관측(운영 정보, 판정 무관): empty-block share 55.2%(어제 baseline_1209 empty=0.0) — traffic verdict WATCH 발동. 코드 라인은 그대로; 잔존 3개(rewards.py:15 가정 코멘트·:313 리터럴·한계 6 start)는 v0.3 트랜잭션.
+
 ## 인증 문구 (Q가 채운다)
 
 ```
