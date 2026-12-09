@@ -190,9 +190,19 @@ OK
 | 해소 (제 커밋) | — | `.gitignore`를 `claim_ledger*`로 확장. **긍정 대조군**: `claim_ledger.json.bak`·`claim_ledger.tmp`·`vis/claim_ledger.json`·`vis/claim_ledger.json.swp` 전부 무시. **부정 대조군**: `README.md`·`docs/BASELINE.md`·`vis/modules/rewards.py`·`claims_note.md`는 무영향(과잉 무시 아님) | **완료** |
 | 변경 파일 blob | — | `report.py` `1d1b1d8b…` (5,406) · `rewards.py` `cb711897…` (6,943) · `test_rewards.py` `1432003e…` (11,932) · `.gitignore` `611e317a…` (505, 제 확장 전) | 확인 |
 
-**남은 관찰 (CODELI 범위 밖 보고, 제가 과제화):** 클레임 확인된 era가 **만료 경보 경로에는 여전히 공급**된다 — claimable에서는 빠지지만 alert가 같은 목록을 읽으면 "곧 만료"를 이미 받은 것에 대해 울린다. → 별도 결함 트랜잭션(item 28). 대장 완전성은 보장되지 않으며(기록 없는 era는 미상으로 표시, 0이 아님) 이 설계는 과대계상 금지 요건을 만족한다.
+**남은 관찰 (CODELI 범위 밖 보고, 제가 과제화):** 클레임 확인된 era가 **만료 경보 경로에는 여전히 공급**된다 — claimable에서는 빠지지만 alert가 같은 목록을 읽으면 "곧 만료"를 이미 받은 것에 대해 울린다. → 별도 결함 트랜잭션 (**item 29**; 이 절의 이전 판본과 회신 메시지엔 `item 28`로 적혀 있었고 그건 오기였다 — 실제 번호 29로 정정). 대장 완전성은 보장되지 않으며(기록 없는 era는 미상으로 표시, 0이 아님) 이 설계는 과대계상 금지 요건을 만족한다.
 
 **정류장:** V2-1은 코드로 들어왔고 **온체인 대조 자체는 여전히 BLOCKED**(방법/scope를 늘리지 않기로 한 결정의 결과). payout 회계의 마지막 공백은 "미상 era를 미상으로 드러내는" 형태로 해소됐지, 체인에서 클레임 여부를 읽는 형태로 아니다 — 이 구별을 원장과 판정문에 그대로 쓴다.
+
+### ODELI 독립 판정 — v0.2-2 (2026-12-09 14:5x, 대상 `7d36903` @ 문서 `0b02cd3`, vis diff 0) = **PASS** (결함 2건 기재)
+
+58/58 OK (46 + 12: rewards ClaimFilter 5 · LedgerLoader 5 · ReportRendering 2), `transport.py` blob `f364fd8f…`가 `2a1fd47`/`7d36903`/`0b02cd3`에서 동일 → **READ_SCOPE·RPC_METHODS 확장 0건**, 대장 필터 10 probe에서 손상·부재 대장 모두 불신임 + 미상 era UNKNOWN 별도 열거, 우선순위 명시>env>기본과 `.gitignore` `claim_ledger*`(5종 무시 + 부정 대조 3종 통과) 확인. 증거: ODELI item 30. **PASS는 LIVE 승인이 아니다.**
+
+ODELI가 별도 기재한 결함 2건 (비차단, v0.2.1 교정 권고):
+- **A** `alert.py`의 `min_claim_days_left` 경로에 claim 상태 필터가 없음 → 이미 클레임한 era가 ACTION 경보로 올라온다. **item 29와 같은 건** — 제 과제화가 독립 관측으로도 확인됐으니 우선순위를 올린다.
+- **B** `load_claim_ledger`의 값 검증이 "비어 있지 않은 문자열"만 확인 → 금액 모양 문자열도 claimed로 수락된다. 방향은 과소계상(안전측)이지만 표기·타입 미속박이라 **item 31**로 분리.
+
+**판단:** 두 결함 모두 대장 기능이 **있는 상태에서** 정확성을 깎는 쪽이라 V2-1 PASS 자체는 유지한다. 다만 A는 운영자가 이미 받은 payout에 경보를 울리므로 승인된 ③(UNIT_RATE·traffic)보다 **먼저** 고친다 — 결함 단위 트랜잭션 규칙은 지키되 순서를 이렇게 바꾼 이유는 이 문서에 남긴다.
 
 ## P0-E 화이트리스트 반증 (실측 2026-12-09 11:0x, 격리 worktree, 원격 접촉 0)
 
