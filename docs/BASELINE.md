@@ -349,7 +349,16 @@ CODELI가 오더 `msg_86cd3dd24bd8` 결과를 `470049e` 위에 FF push(로컬 �
 | `.gitignore` | 긍정 4종 차단(`payout_ledger.json`·`.payout_ledger.json`·`.bak`·`x/…era.json`), 부정 4종 무영향(`rewards.py`·`README.md`·`notes_ledger.md`·`payout.md`) — 도트·접미 변형 갭 재발 없음 |
 | 범위 이탈 | `.gitignore`·`report.py`는 제 오더 문구에 없던 변경. **인수 사유:** 표시 표면과 시크릿 차단 규칙은 오더 취지에 내포 + transport·alert·금액 경로 무접촉 실증. 규정 공백은 제 책임 — 다음 오더부터 표시 표면을 명시한다 |
 
-**잔여(ODELI 이관 항목):** 133 재현 + 구성 분리, 제거 대조군(드리프트 조인·정규화 필드를 각각 떼어 RED 확인), `test_rewards.py` +3이 완전일치 키셋을 13키로 확장했는지 감사, **P0-F 1,938.5715 불변(LIVE 재실행은 승인 범위 확인 후)**, own-canary 스캔. `traffic.py:119`의 `out["verdict"]="PASS"` 문자열은 gate_payload 자체-PASS 채널과 같은 계보 — GL/OWNER 통지 유지(item 27·거버런스와 묶음).
+**잔여(ODELI 이관 항목):** 133 재현 + 구성 분리, 제거 대조군(드리프트 조인·정규화 필드를 각각 떼어 RED 확인), `test_rewards.py` +3이 완전일치 키셋을 13키로 확장했는지 감사, own-canary 스캔. `traffic.py:119`의 `out["verdict"]="PASS"` 문자열은 gate_payload 자체-PASS 채널과 같은 계보 — GL/OWNER 통지 유지(item 27·거버런스와 묶음).
+
+### LIVE 반증 — D3(중대)·D4 (2026-12-09 17:1x, 제 live probe, `cdfcca8` 트리)
+
+**경위(1차 오독 포함 정정):** live 재확인으로 `python -m vis rewards` 2회 실행. 1회는 기본 계정 문자열(`user@`) 불일치로 ssh rc=255 — 그때 "접근 불가·미측"으로 적었는데 **그건 2회 실행으로 기각**: 지정 계정 형식(`<계정>@<호스트>`)이면 ssh 통과 후 게이트까지 간다. 2회는 `state_getStorage`가 **`PermissionError: storage key outside READ_SCOPE`**로 거부(health.py `_erp_for` 경로).
+
+**D3 — 추인된 map 규칙이 실제 키와 불일치. LIVE 관측성이 v0.2-1부터 green 테스트 아래 차단돼 있었다.** 같은 read-only 창에서 `state_getKeysPaged`(count=3)로 실체 키를 받았다: `prefix(32hex) + 56hex` — 56hex는 `32hex(키 전체에서 동일한 고정 분) + 16hex(era별 분) + 8hex(u32 era 리틀엔디안 꼬리)`. `_storage_key_allowed`는 `len == len(prefix) + 8`을 요구하므로 **ERP getStorage 전부 DENIED** → `rewards`·`health` 감사의 live 경로가 죽어 있었다. 원인: unit fixture가 가정한 키 모양 ≠ 런타임 실제 hasher 모양, 그리고 **params 게이트 도입 후 live 왕복이 한 번도 판정에 포함되지 않았다** — 3개의 ODELI PASS가 이를 통과했다. retro 규칙: params 게이트 판정에는 반드시 **최소 1회 live read-only 왕복**을 넣는다. 또한 `kind: map` 추인 근거였던 "프로덕션 키가 prefix+8hex" 명제(2026-12-09)는 **이 실측으로 기각** — 추인 기록을 다시 쓴다.
+**D4 — keysPaged count=100 페이지 상한.** `_erp_for`는 첫 100키에서만 era 꼬리를 찾는다. era 누적이 페이지를 넘으면 target이 **있는데도 LookupError**. count 상한 페이지의 "없음"은 "없는 것"이 아니다(기존 교훈의 재발 형태).
+
+**판정 영향:** `cdfcca8`의 단위 수준·금지역 측정은 내 표대로 정합, 그러나 **③의 결과물(드리프트 계측)은 live에서 노출되지 않는다** — item 24 done-means는 실제 계측 노출을 요구하므로 **D3 수정 없이는 마감 불가**. ODELI 배치는 D3/D4 포함으로 부르고 HOLD(수정 지시 포함)가 정상 결과다. **READ_SCOPE 수정은 속박 계약 변경 = OWNER 추인 사항**: 권장 형태는 `ERP prefix + 32hex(고정) + 16hex(가변 해시분) + 정확히 8hex(u32 era LE)`로 **각 분의 길이와 고정성을 같이 속박**하는 것 — 임의 접미 허용은 W-2(경로 무속박)의 재발이라 금지.
 
 ## 인증 문구 (Q가 채운다)
 
