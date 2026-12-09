@@ -9,6 +9,8 @@ import json
 import re
 import subprocess
 
+from .encoding import storage_key
+
 READONLY_PATTERNS = [
     re.compile(r"^curl -s -m \d+ -X POST -H Content-Type:application/json --data-binary @- http://127\.0\.0\.1:9944$"),
     re.compile(r"^docker logs (--tail \d+|--since \S+)( 2>&1)? \| grep -c?E? ?-?\w* ?'?[A-Za-z0-9 ._-]+'?$"),
@@ -40,6 +42,108 @@ RPC_METHODS = (
     "state_getKeysPaged",
 )
 
+# READ_SCOPE binds the PARAMS dimension of state_getStorage / state_getKeysPaged
+# (order VIS-V0.2-1-W2-PARAMS-BINDING, verdict A amendment).  It is a different
+# dimension from the RPC_METHODS allow-list above: that one gates the method-name
+# string, this one gates which storage locations an allowed method may address.
+#
+# 3 entries.  Derived ONLY from the (pallet, item) pairs the vis/ tree actually
+# reads (git grep enumeration of rpc()/storage_key call sites, 2026-12-09):
+#   ("Session","Validators")     plain - health.py:21
+#   ("Staking","CurrentEra")     plain - health.py:26, rewards.py:17
+#   ("Staking","ErasRewardPoints") map - health.py:52-54 (state_getKeysPaged prefix)
+#                                             health.py:58 (state_getStorage on a
+#                                             node-returned key = prefix + u32 era)
+# System/Account and EraRewards/* have zero call sites (account_storage_key is
+# imported at health.py:3 but never called) and are deliberately absent: adding
+# them would widen the allowed path set beyond what this suite reads.
+#
+# kind semantics:
+#   plain - state_getStorage accepts EXACTLY the canonical storage_key(pallet,item);
+#   map   - accepts the canonical prefix + exactly 8 lowercase-hex chars (u32 key).
+#           That is a schema allowance ("registered prefix + fixed-length index"),
+#           NOT an "any hex under the prefix" allowance.
+# Entries carry (pallet, item, kind) only — no state values or figures, categories
+# only.
+READ_SCOPE = (
+    ("Session", "Validators", "plain"),
+    ("Staking", "CurrentEra", "plain"),
+    ("Staking", "ErasRewardPoints", "map"),
+)
+
+# Hard cap for state_getKeysPaged count (order section 2; production flow asks 100).
+RPC_KEYS_PAGED_MAX_COUNT = 1000
+# Fixed suffix width of a map key, in hex chars: u32 era index -> 4 bytes -> 8 hex.
+_MAP_KEY_SUFFIX_HEX_CHARS = 8
+
+_STORAGE_PLAIN_KEYS = frozenset(storage_key(p, i) for (p, i, k) in READ_SCOPE if k == "plain")
+_STORAGE_MAP_PREFIXES = tuple(storage_key(p, i) for (p, i, k) in READ_SCOPE if k == "map")
+_KEYS_PREFIXES = frozenset(storage_key(p, i) for (p, i, k) in READ_SCOPE)
+
+_HEX_BODY = re.compile(r"[0-9a-fA-F]+")
+
+# Denial messages carry the rejected DIMENSION category only — never the value —
+# so refused inputs cannot leak into logs or reports through the exception text.
+_DENIED_SHAPE = "VIS rpc params denied: positional params shape"
+_DENIED_STORAGE_KEY = "VIS rpc params denied: storage key outside READ_SCOPE"
+_DENIED_KEYS_PREFIX = "VIS rpc params denied: keys prefix outside READ_SCOPE"
+_DENIED_KEYS_COUNT = "VIS rpc params denied: count not a plain int within 1..cap"
+_DENIED_KEYS_START = "VIS rpc params denied: start key neither None nor a hash"
+
+
+def _canonical_hex(value):
+    """Normalize ONLY hex-body case and the 0x/0X prefix; return None otherwise.
+
+    Canonical shape: '0x' + non-empty even-length ASCII hex, lowercased.
+    Internal whitespace, double prefixes, odd-length bodies, unicode look-alikes,
+    bare hex without a prefix (raw hex strings) and non-str types do NOT
+    normalize — the caller denies them.  Normalization may never open a new path;
+    it folds the two notation variants back to the canonical spelling first.
+    Unlike the v0.1.2 method-name guard (verbatim equality, no normalization):
+    method names are single tokens without a variant spelling space, storage-key
+    hex strings do have one, so keys normalize and names do not.
+    """
+    if not isinstance(value, str):
+        return None
+    if value[:2] != "0x" and value[:2] != "0X":
+        return None
+    body = value[2:]
+    if len(body) % 2 != 0 or not _HEX_BODY.fullmatch(body):
+        return None
+    return "0x" + body.lower()
+
+
+def _storage_key_allowed(canon):
+    if canon in _STORAGE_PLAIN_KEYS:
+        return True
+    for pfx in _STORAGE_MAP_PREFIXES:
+        if canon.startswith(pfx) and len(canon) == len(pfx) + _MAP_KEY_SUFFIX_HEX_CHARS:
+            return True
+    return False
+
+
+def _check_get_storage_params(params):
+    if not isinstance(params, list) or len(params) != 1:
+        raise PermissionError(_DENIED_SHAPE)
+    canon = _canonical_hex(params[0])
+    if canon is None or not _storage_key_allowed(canon):
+        raise PermissionError(_DENIED_STORAGE_KEY)
+
+
+def _check_get_keys_params(params):
+    if not isinstance(params, list) or len(params) != 3:
+        raise PermissionError(_DENIED_SHAPE)
+    prefix, count, start = params
+    canon_prefix = _canonical_hex(prefix)
+    if canon_prefix is None or canon_prefix not in _KEYS_PREFIXES:
+        raise PermissionError(_DENIED_KEYS_PREFIX)
+    # bool is an int subclass in Python: reject it before any numeric compare.
+    if isinstance(count, bool) or not isinstance(count, int) or \
+            not 1 <= count <= RPC_KEYS_PAGED_MAX_COUNT:
+        raise PermissionError(_DENIED_KEYS_COUNT)
+    if start is not None and _canonical_hex(start) is None:
+        raise PermissionError(_DENIED_KEYS_START)
+
 
 def assert_readonly(cmd: str):
     if FORBIDDEN.search(cmd):
@@ -59,7 +163,7 @@ def ssh_run(host: str, cmd: str, stdin_data: bytes = None, timeout: int = 25) ->
 
 
 def rpc(host: str, method: str, params=None, timeout: int = 25):
-    """Send a JSON-RPC call, gated on RPC_METHODS.
+    """Send a JSON-RPC call, gated on RPC_METHODS (names) and READ_SCOPE (params).
 
     Allowed methods (read-only channel, order VIS-V0.1.2-RPC-ALLOWLIST section 1):
       chain_getHeader, chain_getFinalizedHead, system_health,
@@ -68,13 +172,30 @@ def rpc(host: str, method: str, params=None, timeout: int = 25):
     the RPC endpoint is reachable for reads only; submission and code-change
     methods must not be callable from this suite at all.
 
-    The guard binds the method-name dimension only.  It compares the caller's
-    string verbatim (no strip, no casefold) and constrains nothing else: params,
-    the chosen host, and the underlying command remain subject to their own
-    checks, not to this one.
+    Two guards bind two different dimensions (order VIS-V0.2-1-W2-PARAMS-BINDING):
+      1. method name - RPC_METHODS, exact string equality, no normalization
+         (v0.1.2; unchanged);
+      2. params - READ_SCOPE, state_getStorage only (a) the canonical key of a
+         plain entry or (b) a registered map prefix + 8-hex u32 suffix;
+         state_getKeysPaged only a registered prefix, count in 1..1000 as a
+         plain int (bool rejected first, it is an int subclass), start key None
+         or a canonical hash.  Keys normalize ONLY for hex-body case and the
+         0x/0X prefix before comparison; anything else that does not fall to
+         the canonical shape is denied, so normalization opens no new path.
+         Other methods keep whatever params their callers pass — this order
+         binds the storage dimension only.
+    Every denial is PermissionError raised BEFORE any transport call: the guard
+    is total — inputs of any type (unhashable, exotic, wrong-shaped) terminate
+    as PermissionError, never TypeError, so a failed comparison can not become
+    a pass-through.  Denial messages name the rejected dimension category only,
+    never the value.
     """
     if method not in RPC_METHODS:
         raise PermissionError("VIS rpc method not on read-only allow-list")
+    if method == "state_getStorage":
+        _check_get_storage_params(params)
+    elif method == "state_getKeysPaged":
+        _check_get_keys_params(params)
     payload = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params or []}).encode()
     out = ssh_run(host, "curl -s -m 8 -X POST -H Content-Type:application/json --data-binary @- http://127.0.0.1:9944",
                   stdin_data=payload, timeout=timeout)
