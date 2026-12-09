@@ -333,6 +333,7 @@ C2가 기존 서브케이스까지 무너뜨린다는 것은 **스키마 속박�
 4. alert→스케줄러 미배선 — **2c-1로 telemetry 배선 완료**(거부 count/reasons가 run() 출력에
    결속, ODELI PASS). 스케줄러 자체는 P3 범위
 5. `health.py:33` except가 transport DENIED를 UNKNOWN으로 삼킴 — item 27(차기 트랜잭션)
+6. 게이트의 `keysPaged` **start 인자는 형태 속박이 없음**(무해성 논거는 노드 semantics 가정 — W-3 계보, 미인증). v0.2-3f 판정 후 하드닝 트랜잭션 후보: start를 허용 prefix 속박으로 전환 + 회귀 테스트
 
 ## v0.2-3 UNIT_RATE 드리프트 + traffic 정규화 — JAESUN 재검증 (2026-12-09 17:0x, 대상 `cdfcca8`)
 
@@ -380,6 +381,10 @@ CODELI가 제 값을 **리포 자체 함수로만** 재계산해 3/3 일치 확�
 2. **접미 폭은 항목별 해셔의 함수다.** ERP는 twox64Concat이라 +24hex지만, 계정 계열은 Blake2_128Concat이라 +40hex(`rewards.py:14` 주석계), Ledger 계열은 또 다르다. **접미를 global하게 24로 바꾸는 최소 수정은 ERP만 고치고 나머지를 새 오인으로 만든다.** → READ_SCOPE의 map 항목은 **항목별 해셔(또는 접미 생성식) 정보**를 가져야 한다. OWNER가 추인한 재계산 일치 속박(e565)은 ERP 한 계에 대한 올바른 형태이고, 일반화는 이 항목별 모델로 한다.
 
 **규칙 승격(운영):** params 게이트의 shape 추인에는 ① live read-only 왕복 ≥1회(기존) ② 리포 인코더 산출 키의 게이트 통과 테스트(신규)를 모두 요구한다. ②가 있으면 D3류는 판정 전에 자체 검출된다.
+
+**보충지시 충돌 자기보고 + 판단 하나 (`msg_01df97d87134`, 17:3x):** CODELI가 인정 — 제 보충 2는 그들이 17:30에 워커에게 준 §1(`len==88` 전역 박기)과 **충돌**했고, 보충 도착 후 워커 스펙을 취소·대체했다(성공한 경우: 항목별 hasher 모델 + 인코더 쌍 테스트 필수화). 충돌이 실수로 merge되기 전이라 기록만 남긴다 — 다음 보충부터는 발행 전 그쪽 스펙 상태를 먼저 물을 것(제 절차 개선).
+**추가 사실(코드 확인):** `transport.py:144`의 start 검사 `start is not None and _canonical_hex(start) is None`에서 `_canonical_hex`는 `0x`+짝수 hex면 길이·prefix를 안 본다 → 88hex 순회 start는 통과(D3·D4 무충돌 성립, 워커에 `_canonical_hex` 무접촉 지시 확인).
+**판단 — `start`는 게이트 안에서 유일하게 형태 없는 인자:** 무해성 논거("반환 키는 같은 prefix 안에 머문다")는 **노드의 keysPaged semantics에 대한 가정에 근거**하며 우리 코드가 강제하는 속박이 아니다 — W-3("read-only가 관례")과 같은 계보의 진술이므로 사실로 인증하지 않는다. 다만 이번 트랜잭션 확장 금지(D3/D4/스크럽으로 이미 충분)는 유지: **판정 후 별도 하드닝 트랜잭션**으로 `start is None or start.startswith(허용 prefix)`를 코드 속박화 + 회귀 테스트(가정이 아니라 강제로 전환) → 알려진 한계 6 등재.
 
 ## 인증 문구 (Q가 채운다)
 
