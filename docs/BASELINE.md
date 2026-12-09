@@ -326,13 +326,30 @@ C2가 기존 서브케이스까지 무너뜨린다는 것은 **스키마 속박�
    `Staking/Ledger` 직접 읽기는 **OWNER 판정 확정(item 33 e548, 2026-12-09 16:5x): "현 상태 유지 —
    대장 기반, 미상은 UNKNOWN으로 노출"** → map 키 규칙(prefix + 8hex)은 **확장하지 않는다**. 이후
    모든 오더는 `Staking/Ledger` 계열 키 노출이나 READ_SCOPE 확장을 금지하고, 재계산·대조가 그
-   필요를 만들면 **BLOCKED로 회신**한다. 추가 구현 없음 — 현 designs는 `a9b83ed`에 포함되어 ODELI
+   필요를 만들면 **BLOCKED로 회신**한다. 추가 구현 없음 — 현 설계는 `a9b83ed`에 포함되어 ODELI
    PASS됨. item 33 마감.
-2. `UNIT_RATE` 상수 고정 — **item 24로 착수(③)** — 드리프트 계측까지, 적용값 변경은 OWNER 결정
-3. traffic 평균 윈도우 민감 — **item 24로 착수(③)** — 분당 정규화 + 윈도우/샘플/블록범위 병기
+2. `UNIT_RATE` 상수 고정 — **③ 구현 완료(`cdfcca8`)**: 드리프트 계측·표시까지, 적용값 변경은 OWNER 결정 — ODELI 판정 대기(item 24)
+3. traffic 평균 윈도우 민감 — **③ 구현 완료(`cdfcca8`)**: `tx_per_era`·`tx_per_minute` 정규화 + 윈도우/샘플/블록범위 병기, 부족 시 UNKNOWN — ODELI 판정 대기
 4. alert→스케줄러 미배선 — **2c-1로 telemetry 배선 완료**(거부 count/reasons가 run() 출력에
    결속, ODELI PASS). 스케줄러 자체는 P3 범위
 5. `health.py:33` except가 transport DENIED를 UNKNOWN으로 삼킴 — item 27(차기 트랜잭션)
+
+## v0.2-3 UNIT_RATE 드리프트 + traffic 정규화 — JAESUN 재검증 (2026-12-09 17:0x, 대상 `cdfcca8`)
+
+CODELI가 오더 `msg_86cd3dd24bd8` 결과를 `470049e` 위에 FF push(로컬 브랜치 `smin022/vis_v023_unit_rate_traffic`와 동일 tip). 제 측정:
+
+| 확인 | 결과 |
+|---|---|
+| 체인·폭 | 7 files **+1,128/−12**: `.gitignore` +5, `report.py` +58/−2, `rewards.py` +199/−1, `traffic.py` +105/−9, `test_rewards.py` +3, `test_traffic_norm.py` +287 신설, `test_unit_rate_drift.py` +471 신설 |
+| blob | `transport.py` `f364fd8f…` **6커밋 연속 무변경**, `alert.py` `6eb63048…` 무변경, `rewards.py` `611b5c23…`→**`d9499006…`**, `traffic.py`→**`51bf4377…`**, `report.py`→**`55f7a39d…`**, `.gitignore` 740→**1,040 B**(`*payout_ledger*` + 주석) |
+| 테스트 | fresh clone → **Ran 133 tests / OK** = 89 + 17(traffic) + 27(drift), 기존 구성 31·10·5·12·11·11·9 유지 |
+| **금지역 1 — 금액 입력** | `UNIT_RATE = 0.064576`은 **`7d36903`부터 동일**(3 커밋 실측 대조) — 이번 패치가 상수를 바꾼 것이 아님. `out["unit_rate_drift"]`는 모든 금액 필드 산출 **뒤에** 조인되는 순수 추가 키(`est_agls`·`claimable_now_agls_est`가 `UNIT_RATE`를 쓰는 줄 번호로 확인). **임의 대체 0건** |
+| **금지역 2 — 읽기 확장** | 신규·수정 3파일의 `rpc()` 호출부 **0건**, 트리 전체 storage 키는 기존 3종(Session/Validators·Staking/CurrentEra·ErasRewardPoints prefix)뿐, `Staking/Ledger` 리터럴 0건, 셸 호출 0건. transport 무변경과 합쳐 **온체인 읽기 표면 확장 없음의 이중 증거** — item 33 판정과 정합 |
+| traffic 규칙 | `tx_per_era`·`tx_per_minute` 정규화 + 윈도우·샘플 수·블록범위 병기, 관측 부족·부재 시 **UNKNOWN**(조작 비율 없음), raw 평균은 `window_note`로 원값 노출 |
+| `.gitignore` | 긍정 4종 차단(`payout_ledger.json`·`.payout_ledger.json`·`.bak`·`x/…era.json`), 부정 4종 무영향(`rewards.py`·`README.md`·`notes_ledger.md`·`payout.md`) — 도트·접미 변형 갭 재발 없음 |
+| 범위 이탈 | `.gitignore`·`report.py`는 제 오더 문구에 없던 변경. **인수 사유:** 표시 표면과 시크릿 차단 규칙은 오더 취지에 내포 + transport·alert·금액 경로 무접촉 실증. 규정 공백은 제 책임 — 다음 오더부터 표시 표면을 명시한다 |
+
+**잔여(ODELI 이관 항목):** 133 재현 + 구성 분리, 제거 대조군(드리프트 조인·정규화 필드를 각각 떼어 RED 확인), `test_rewards.py` +3이 완전일치 키셋을 13키로 확장했는지 감사, **P0-F 1,938.5715 불변(LIVE 재실행은 승인 범위 확인 후)**, own-canary 스캔. `traffic.py:119`의 `out["verdict"]="PASS"` 문자열은 gate_payload 자체-PASS 채널과 같은 계보 — GL/OWNER 통지 유지(item 27·거버런스와 묶음).
 
 ## 인증 문구 (Q가 채운다)
 
