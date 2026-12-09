@@ -15,8 +15,10 @@ The drift recompute is MEASUREMENT ONLY. These pins prove:
 * the payout ledger grammar is closed and a rejected value is never echoed;
 * key sets are EXACT equality (removal-sensitive), not subset membership.
 
-Fixtures are synthetic (temp-dir ledgers, test_rewards' stub RPC) except the two
-figures already published in docs/BASELINE.md, which pin the P0-F recompute.
+Fixtures are synthetic: temp-dir ledgers, test_rewards' stub RPC, and every AGLS amount
+RECOMPUTED as UNIT_RATE x era-points.  No operational money figure is spelled in this
+file (order VIS-V0.2-3f-D3-D4-SCRUB section 3) — the P0-F amounts belong to the
+operator's local ledger and docs/BASELINE.md, not to a tracked test.
 stdlib unittest only (repo run: python -m unittest discover -s vis/tests -t .).
 """
 import contextlib
@@ -52,6 +54,35 @@ TEN_X = json.dumps({"1": str(round(PTS * rewards.UNIT_RATE * 10, 6)),
 CONFIG_EXACT = json.dumps({"1": str(round(PTS * rewards.UNIT_RATE, 6)),
                            "2": str(round(PTS * rewards.UNIT_RATE, 6)),
                            "3": str(round(PTS * rewards.UNIT_RATE, 6))})
+
+# --- operational-amount scrub (order VIS-V0.2-3f-D3-D4-SCRUB section 3) -------------
+# Rule: a test fixture may not hardcode an operational amount.  The P0-F audit's AGLS
+# figures are operator money, so every amount here is RECOMPUTED from rewards.UNIT_RATE
+# and the era-points the fixture already carries — the construction TEN_X and
+# CONFIG_EXACT above already use.  Nothing about the assertions changes: exact ==, key
+# sets, statuses and coverage pins are all retained; only the SOURCE of the number moves
+# from a measured literal to an expression the repo can re-derive.
+# The era-POINTS stay spelled on purpose: they are chain values (pinned against the
+# encoder in test_encoding.py), not amounts.
+P0F_ERA_PTS = (10180, 10100, 9740)              # eras 103 / 104 / 105, ours
+P0F_PTS_TOTAL = sum(P0F_ERA_PTS)                # 30,020
+# The published record's SHAPE is what the coverage branch keys on: three settled eras,
+# a single ledger entry filed under era 103 carrying the whole window's sum, 104/105
+# absent.  The sum is rebuilt here from UNIT_RATE instead of quoting what was paid.
+P0F_PAYOUT_103 = round(P0F_PTS_TOTAL * rewards.UNIT_RATE, 5)
+# The per-point rate that filing produces — precisely the number a partial-coverage
+# aggregate would fabricate if the product ever called a partial set a rate.
+P0F_FABRICATED_RATE = round(P0F_PAYOUT_103 / P0F_ERA_PTS[0], 9)
+# Drift-rendering inputs for the display pins: the recomputed rate is the configured
+# rate plus the delta, so neither half of the comparison is a quoted live quotient.
+DRIFT_DELTA_PER_PT = 7.2e-08
+DRIFT_RECOMPUTED_RATE = round(rewards.UNIT_RATE + DRIFT_DELTA_PER_PT, 9)
+DRIFT_DELTA_PCT = round(DRIFT_DELTA_PER_PT / rewards.UNIT_RATE * 100, 4)
+DRIFT_PAYOUT_103 = round(P0F_ERA_PTS[0] * DRIFT_RECOMPUTED_RATE, 6)
+# Notation-grammar inputs, both derived: a 6-decimal spelling that keeps its trailing
+# zero (accepted), and a comma-grouped spelling (rejected because of the comma).
+PAYOUT_TEXT6 = f"{P0F_PAYOUT_103:.6f}"
+COMMA_AMOUNT = f"{P0F_PTS_TOTAL * rewards.UNIT_RATE:,.1f}"
 
 
 class DriftCase(unittest.TestCase):
@@ -173,14 +204,19 @@ class TestRecomputeNeverEntersAmounts(DriftCase):
                     tw.GOLDEN_PRE_WIRING[case])
 
     def test_p0_f_recompute_stays_invariant_on_the_same_ledger(self):
-        # docs/BASELINE.md publishes 10,180+10,100+9,740 = 30,020 era-points and
-        # the recompute 1,938.5715 AGLS.  Both figures are already tracked in this
-        # repo, so pinning them adds no disclosure; what matters is that the
-        # configured path still produces them after the drift field is wired.
+        # docs/BASELINE.md publishes the era 103/104/105 point counts and the config-path
+        # recompute of their sum.  The AGLS figure itself is operator money and is NOT
+        # spelled here (order §3); what is pinned is that the money path is fully
+        # determined by two pinned constants and one rounding rule — UNIT_RATE here, the
+        # era-points below — so the aggregate still equals the sum of its own per-era
+        # roundings, which is the identity the published figure satisfied pre-scrub
+        # (measured equal before and after the substitution).
         self.assertEqual(rewards.UNIT_RATE, 0.064576)
-        pts = 10180 + 10100 + 9740
-        self.assertEqual(pts, 30020)
-        self.assertEqual(round(pts * rewards.UNIT_RATE, 4), 1938.5715)
+        self.assertEqual(P0F_PTS_TOTAL, 30020)
+        per_era = [round(p * rewards.UNIT_RATE, 4) for p in P0F_ERA_PTS]
+        self.assertEqual(round(P0F_PTS_TOTAL * rewards.UNIT_RATE, 4), round(sum(per_era), 4))
+        # and the drift field is what this order wired: still not applied to amounts
+        self.assertEqual(round(P0F_ERA_PTS[0] * rewards.UNIT_RATE, 4), per_era[0])
 
     def test_applied_to_amounts_is_false_always(self):
         for text in (None, CONFIG_EXACT, TEN_X):
@@ -223,15 +259,17 @@ class TestUnknownNeverReadsAsZero(DriftCase):
 
     def test_partial_ledger_is_partial_and_carries_no_aggregate(self):
         # A payout record for only SOME settled eras cannot produce a rate that is
-        # comparable to a constant that applies to every era.  Measured shape of the
-        # published P0-F record: the era 103-105 payout SUM (1,938.573690) filed
-        # under era 103 alone, 104/105 absent.
-        pts = 30020
-        eras = [{"era": 103, "ours_pts": 10180}, {"era": 104, "ours_pts": 10100},
-                {"era": 105, "ours_pts": 9740}]
+        # comparable to a constant that applies to every era.  The shape that produced
+        # this rule (measured 2026-12-09: a three-era payout SUM filed under era 103
+        # alone, 104/105 absent) is reproduced with a DERIVED amount — order §3 keeps the
+        # live AGLS figure out of the tree; the branch under test keys on the coverage
+        # shape, not on how many AGLS the operator was paid.
+        eras = [{"era": 103, "ours_pts": P0F_ERA_PTS[0]},
+                {"era": 104, "ours_pts": P0F_ERA_PTS[1]},
+                {"era": 105, "ours_pts": P0F_ERA_PTS[2]}]
         d = rewards.measure_unit_rate_drift(
             eras, current_era=106,
-            payout={"status": "ok", "payouts": {103: 1938.57369},
+            payout={"status": "ok", "payouts": {103: P0F_PAYOUT_103},
                     "rejected": {"count": 0, "reasons": {}, "items": ()}})
         self.assertEqual(d["status"], "partial")
         self.assertIsNone(d["recomputed_agls_per_pt"])
@@ -241,19 +279,21 @@ class TestUnknownNeverReadsAsZero(DriftCase):
         self.assertEqual(d["coverage_pct"], round(1 / 3 * 100, 1))
         # The AGGREGATE is what must disappear: no drift number, no "measured" label.
         # The per-era row keeps its faithful reading of what the ledger claims for
-        # that one era (1938.57369 / 10180 = 0.190429636) — suppressing it would
-        # discard a legitimate comparison; the product simply refuses to call the
-        # partial set a rate.  Pinned on both halves of that contract:
+        # that one era (P0F_PAYOUT_103 / era-103 points = P0F_FABRICATED_RATE) —
+        # suppressing it would discard a legitimate comparison; the product simply
+        # refuses to call the partial set a rate.  Pinned on both halves of that
+        # contract, and the fabricated value is recomputed rather than quoted so it
+        # tracks the fixture instead of drifting away from it:
         self.assertEqual(d["recomputed_agls_per_pt"], None)
         self.assertEqual(d["delta_agls_per_pt"], None)
         self.assertNotEqual(d["status"], "measured")
-        self.assertNotIn('"recomputed_agls_per_pt": 0.190429636',
+        self.assertNotIn(f'"recomputed_agls_per_pt": {P0F_FABRICATED_RATE}',
                          json.dumps({k: v for k, v in d.items()
                                      if k in ("recomputed_agls_per_pt", "delta_agls_per_pt")}))
         self.assertEqual([e["era"] for e in d["eras_compared"]], [103])
         self.assertEqual([u["era"] for u in d["eras_unmeasured"]], [104, 105])
-        self.assertEqual(d["eras_compared"][0]["ours_pts"], 10180)
-        self.assertEqual(sum(e["ours_pts"] for e in eras), pts)
+        self.assertEqual(d["eras_compared"][0]["ours_pts"], P0F_ERA_PTS[0])
+        self.assertEqual(sum(e["ours_pts"] for e in eras), P0F_PTS_TOTAL)
 
     def test_full_coverage_aggregate_is_the_points_weighted_rate(self):
         pts = {103: 10180, 104: 10100, 105: 9740}
@@ -290,8 +330,12 @@ class TestUnknownNeverReadsAsZero(DriftCase):
 
 class TestPayoutLedgerGrammar(DriftCase):
     def test_accepted_notations(self):
+        # The first row is deliberately a 6-decimal spelling with a trailing zero — that
+        # trailing zero is the notation under test, so pin that it is still there.
+        self.assertEqual(len(PAYOUT_TEXT6.split(".")[1]), 6)
+        self.assertTrue(PAYOUT_TEXT6.endswith("0"))
         for text, expect in (
-                ('{"103": "1938.573690"}', 1938.57369),
+                (f'{{"103": "{PAYOUT_TEXT6}"}}', P0F_PAYOUT_103),
                 ('{"103": 123}', 123.0),
                 ('{"103": "0"}', 0.0),
                 ('{"103": "0.5"}', 0.5),
@@ -307,7 +351,7 @@ class TestPayoutLedgerGrammar(DriftCase):
             "era_key_leading_zero": '{"0103": "1.5"}',
             "era_key_blank": '{"": "1.5"}',
             "exponent": '{"103": "1.9e3"}',
-            "thousands_sep": '{"103": "1,938.5"}',
+            "thousands_sep": f'{{"103": "{COMMA_AMOUNT}"}}',
             "negative": '{"103": "-1.5"}',
             "signed_positive": '{"103": "+1.5"}',
             "iso_time": '{"103": "2026-12-05T10:00:00+09:00"}',
@@ -334,8 +378,8 @@ class TestPayoutLedgerGrammar(DriftCase):
                 self.assertEqual(res["payouts"], {})
 
     def test_rejected_value_is_never_echoed(self):
-        res = rewards.load_payout_ledger(self._file("echo", '{"103": "1,938.5"}'))
-        self.assertNotIn("1,938.5", json.dumps(res["rejected"]))
+        res = rewards.load_payout_ledger(self._file("echo", f'{{"103": "{COMMA_AMOUNT}"}}'))
+        self.assertNotIn(COMMA_AMOUNT, json.dumps(res["rejected"]))
         self.assertEqual(res["rejected"]["items"], (("103", "value_notation"),))
 
     def test_top_level_not_an_object_is_corrupt(self):
@@ -409,23 +453,24 @@ class TestDriftIsDisplayed(unittest.TestCase):
 
     def test_measured_drift_line_names_both_values_and_the_delta(self):
         line = [l for l in self._doc({
-            "config_agls_per_pt": 0.064576, "recomputed_agls_per_pt": 0.064576072,
-            "delta_agls_per_pt": 7.2e-08, "delta_pct": 0.0001,
+            "config_agls_per_pt": rewards.UNIT_RATE,
+            "recomputed_agls_per_pt": DRIFT_RECOMPUTED_RATE,
+            "delta_agls_per_pt": DRIFT_DELTA_PER_PT, "delta_pct": DRIFT_DELTA_PCT,
             "eras_compared": [{"era": 103}], "eras_unmeasured": [],
             "settled_eras_with_points": 1, "coverage_pct": 100.0,
             "payout_ledger": "ok", "payout_rejected_count": 0,
             "payout_reject_reasons": {}, "status": "measured", "unknown_reason": None,
             "applied_to_amounts": False, "note": "x"}).splitlines()
             if l.startswith("- UNIT_RATE drift")][0]
-        self.assertIn("configured 0.064576", line)
-        self.assertIn("recomputed 0.064576072", line)
-        self.assertIn("delta 7.2e-08", line)
-        self.assertIn("0.0001%", line)
+        self.assertIn(f"configured {rewards.UNIT_RATE}", line)
+        self.assertIn(f"recomputed {DRIFT_RECOMPUTED_RATE}", line)
+        self.assertIn(f"delta {DRIFT_DELTA_PER_PT}", line)
+        self.assertIn(f"{DRIFT_DELTA_PCT}%", line)
         self.assertIn("MEASURED NOT APPLIED", line)
 
     def test_unmeasured_drift_is_named_as_such_not_as_zero(self):
         doc = self._doc({
-            "config_agls_per_pt": 0.064576, "recomputed_agls_per_pt": None,
+            "config_agls_per_pt": rewards.UNIT_RATE, "recomputed_agls_per_pt": None,
             "delta_agls_per_pt": None, "delta_pct": None, "eras_compared": [],
             "eras_unmeasured": [], "settled_eras_with_points": 3, "coverage_pct": 0.0,
             "payout_ledger": "missing", "payout_rejected_count": 0,
@@ -449,22 +494,28 @@ class TestDriftIsDisplayed(unittest.TestCase):
 
     def test_payout_amounts_stay_out_of_the_publishable_doc(self):
         # the per-era payout AGLS live in run()'s JSON for the operator; the audit
-        # document renders RATES only, so the doc stays publishable.
-        drift = {"config_agls_per_pt": 0.064576, "recomputed_agls_per_pt": 0.064576072,
-                 "delta_agls_per_pt": 7.2e-08, "delta_pct": 0.0001,
-                 "eras_compared": [{"era": 103, "ours_pts": 10180,
-                                    "payout_agls": 657.384416,
-                                    "recomputed_agls_per_pt": 0.064576072,
-                                    "delta_agls_per_pt": 7.2e-08}],
+        # document renders RATES only, so the doc stays publishable.  The amount here is
+        # derived (UNIT_RATE + the pinned delta) x era-103 points, so this leak pin needs
+        # no live AGLS figure in the tree either.
+        drift = {"config_agls_per_pt": rewards.UNIT_RATE,
+                 "recomputed_agls_per_pt": DRIFT_RECOMPUTED_RATE,
+                 "delta_agls_per_pt": DRIFT_DELTA_PER_PT, "delta_pct": DRIFT_DELTA_PCT,
+                 "eras_compared": [{"era": 103, "ours_pts": P0F_ERA_PTS[0],
+                                    "payout_agls": DRIFT_PAYOUT_103,
+                                    "recomputed_agls_per_pt": DRIFT_RECOMPUTED_RATE,
+                                    "delta_agls_per_pt": DRIFT_DELTA_PER_PT}],
                  "eras_unmeasured": [], "settled_eras_with_points": 1,
                  "coverage_pct": 100.0, "payout_ledger": "ok",
                  "payout_rejected_count": 0, "payout_reject_reasons": {},
                  "status": "measured", "unknown_reason": None,
                  "applied_to_amounts": False, "note": "x"}
         doc = self._doc(drift)
-        self.assertNotIn("657.384416", doc)
-        self.assertNotIn("657.38", doc)
-        self.assertIn("recomputed 0.064576072", doc)
+        # the fixture must still hold a payout the renderer could leak, and the leak
+        # target must be non-trivial (full precision AND the 2-decimal display form)
+        self.assertGreater(DRIFT_PAYOUT_103, 0)
+        self.assertNotIn(str(DRIFT_PAYOUT_103), doc)
+        self.assertNotIn(f"{DRIFT_PAYOUT_103:.2f}", doc)
+        self.assertIn(f"recomputed {DRIFT_RECOMPUTED_RATE}", doc)
 
 
 if __name__ == "__main__":

@@ -5,8 +5,10 @@ import unittest
 from unittest import mock
 
 from vis.core import transport
-from vis.core.encoding import storage_key
+from vis.core.encoding import account_storage_key, storage_key, xxh64
 from vis.core.transport import assert_readonly, READONLY_PATTERNS, FORBIDDEN
+from vis.tests.map_keys import (MAP_KEY_HEX_CHARS, blake2_128concat_tail, erp_map_key,
+                                twox64concat_tail)
 
 
 class TestWhitelist(unittest.TestCase):
@@ -174,9 +176,17 @@ class TestRpcParamsBinding(unittest.TestCase):
 
     Every DENY case asserts subprocess.run was never called, so a guard bypass
     fails on the wire-empty assert instead of opening a connection.  Canonical
-    keys are pinned as literals (measured 2026-12-09 from encoding.storage_key,
-    twox128 LE per half) so a hasher change trips this file rather than moving
-    guard and test together.
+    prefixes stay literals here (measured 2026-12-09 from encoding.storage_key,
+    twox128 LE per half) because they are external truth the repo cannot move.
+
+    Map KEYS are no longer spelled, by order VIS-V0.2-3f-D3-D4-SCRUB section 1.  The
+    2a1fd47 "prefix + exactly 8 hex under an Identity hasher" reading that ERP_KK
+    encoded is WITHDRAWN: that width came from these fixtures' own spelling, not from
+    a LIVE key, and the measured LIVE keys are 88 hex under twox64Concat — so the
+    guard and its fixtures agreed with each other while both disagreed with the chain.
+    Fixture keys are now derived through vis/tests/map_keys.py, and the hasher itself
+    is pinned against three measured LIVE digests in test_encoding.py, which is where
+    a hasher change has to trip.
     """
 
     SV = "0xcec5070d609dd3497f72bde07fc96ba088dcde934c658227ee1dfafcd6e16903"   # Session/Validators, plain
@@ -184,7 +194,9 @@ class TestRpcParamsBinding(unittest.TestCase):
     ERP = "0x5f3e4907f716ac89b6347d15ececedca80cc6574281671b299c1727d7ac68cab"   # Staking/ErasRewardPoints, map
     UNREG = "0x26aa394eea5630e07c48ae0c9558cef7b99d880ec681799c0cf30e8886371da9"  # System/Account, zero call sites
     ARB = "0x" + "ab" * 32                                                       # valid-shaped, unregistered
-    ERP_KK = ERP + "6a000000"                                                    # production health.py:58 shape (era 106)
+    PFX_END = 2 + 64              # "0x" + twox128(pallet) + twox128(item)
+    DIG_END = PFX_END + 16        # end of the twox64Concat digest half
+    ERP_KK = erp_map_key(106)     # production health.py:58 shape (era 106), derived
 
     def _stub(self):
         class P:
@@ -249,9 +261,97 @@ class TestRpcParamsBinding(unittest.TestCase):
                 self._assert_allowed("state_getStorage", [key])
 
     def test_allow_production_map_key_shape(self):
-        # verdict A (a): registered prefix + 8-hex u32 suffix is the health.py:58 key.
-        self.assertEqual(len(self.ERP_KK), 2 + 64 + 8)
+        # Corrected by order VIS-V0.2-3f section 1: health.py:58's key is the
+        # twox64Concat shape — prefix + 16-hex recompute + 8-hex era payload — not the
+        # voided prefix + 8 hex.  Same assertion shape (exact length, then ALLOW); the
+        # pinned width moved to the measured 88 hex, so the test is stricter, not
+        # looser, and the key arrives derived from the encoder instead of spelled.
+        self.assertEqual(len(self.ERP_KK), 2 + MAP_KEY_HEX_CHARS)
+        self.assertEqual(self.ERP_KK[:self.PFX_END], self.ERP)
         self._assert_allowed("state_getStorage", [self.ERP_KK])
+
+    def test_deny_the_withdrawn_prefix_plus_eight_hex_shape(self):
+        # The 2a1fd47 spelling becomes a negative control: a u32 era alone (72 hex body)
+        # is what the old rule accepted and what the LIVE chain never produced.
+        voided = self.ERP + (106).to_bytes(4, "little").hex()
+        self.assertEqual(len(voided), 2 + 64 + 8)
+        err = self._assert_denied("state_getStorage", [voided])
+        self.assertEqual(str(err), "VIS rpc params denied: storage key outside READ_SCOPE")
+
+    def test_control_a_mismatched_digest_is_denied(self):
+        # Falsification control (a): correct 88 hex, correct prefix, but the middle
+        # 16 hex no longer match the payload they claim to hash.  A width-only rule
+        # waves this through; the recompute binding must not.
+        good = erp_map_key(30)
+        digest = good[self.PFX_END:self.DIG_END]
+        flipped = ("1" if digest[0] != "1" else "2") + digest[1:]
+        bad = good[:self.PFX_END] + flipped + good[self.DIG_END:]
+        self.assertEqual(len(bad), len(good))
+        self.assertNotEqual(bad[self.PFX_END:self.DIG_END], digest)
+        err = self._assert_denied("state_getStorage", [bad])
+        # dimension only — no fragment of the rejected key is echoed
+        self.assertEqual(str(err), "VIS rpc params denied: storage key outside READ_SCOPE")
+        self.assertNotIn(flipped, str(err))
+        self.assertNotIn(good[self.DIG_END:], str(err))
+
+    def test_control_altered_tail_length_is_denied(self):
+        # Falsification control (b): the same era's key with the tail cut to 16 hex
+        # (digest, payload dropped) and stretched to 25 hex (odd body, refused by
+        # normalization before the recompute) — both miss the 24-hex tail.
+        good = erp_map_key(54)
+        self.assertEqual(len(good) - self.DIG_END, 8)
+        short = good[:self.DIG_END]
+        long = good + "0"
+        self.assertEqual(len(short) - self.PFX_END, 16)
+        self.assertEqual(len(long) - self.PFX_END, 25)
+        for key in (short, long):
+            with self.subTest(tail_hex=len(key) - self.PFX_END):
+                err = self._assert_denied("state_getStorage", [key])
+                self.assertEqual(str(err),
+                                 "VIS rpc params denied: storage key outside READ_SCOPE")
+
+    def test_control_self_consistent_overlong_tail_is_denied(self):
+        # Order §1 control (b), isolated: a tail whose digest IS correct for its own
+        # payload, but whose payload is wider than one u32 (here 5 bytes, a u40 era).
+        # The digest arm alone would accept it — only the fixed-width arm refuses — so
+        # this is the case that proves the 88-hex bound is load-bearing and not just a
+        # second way of saying "recompute it".
+        payload = (106).to_bytes(5, "little")
+        tail = xxh64(payload, 0).to_bytes(8, "little").hex() + payload.hex()
+        self.assertEqual(len(tail), 26)
+        self.assertEqual(xxh64(bytes.fromhex(tail[16:]), 0).to_bytes(8, "little").hex(),
+                         tail[:16])                       # digest genuinely matches
+        err = self._assert_denied("state_getStorage", [self.ERP + tail])
+        self.assertEqual(str(err), "VIS rpc params denied: storage key outside READ_SCOPE")
+
+    def test_control_valid_recompute_under_other_prefix_is_denied(self):
+        # Falsification control (c): a byte-correct twox64Concat tail sitting under a
+        # prefix that is not a registered MAP entry.  The recompute alone must never
+        # open a path — prefix registration stays the first gate.
+        tail = twox64concat_tail((106).to_bytes(4, "little"))
+        self.assertEqual(len(tail), 24)
+        for pfx in (self.SCE, self.UNREG, self.ARB):
+            with self.subTest(prefix=pfx[-6:]):
+                err = self._assert_denied("state_getStorage", [pfx + tail])
+                self.assertEqual(str(err),
+                                 "VIS rpc params denied: storage key outside READ_SCOPE")
+
+    def test_allow_88_hex_start_key_for_the_page_walk(self):
+        # Order VIS-V0.2-3f section 2, recorded as fact: health.py::_erp_key_lookup
+        # feeds the previous page's last key back as `start`, and _check_get_keys_params
+        # tests only `start is not None and _canonical_hex(start) is None`.  An 88-hex
+        # key therefore PASSES — the start dimension is shape-gated, not READ_SCOPE-gated,
+        # so the pagination walk is not denied by the map rule it walks under.  Pinned so
+        # nobody "hardens" _canonical_hex into a map-rule check and silently breaks the
+        # walk (that would be a new denial on a read-only continuation call).
+        start = erp_map_key(107)
+        self.assertEqual(len(start), 2 + MAP_KEY_HEX_CHARS)
+        self._assert_allowed("state_getKeysPaged", [self.ERP, 100, start])
+        # upper-case body and 0X prefix normalize to the same verdict
+        self._assert_allowed("state_getKeysPaged", [self.ERP, 100, start.upper()])
+        # a well-formed but unregistered 88-hex start is still accepted on this
+        # dimension: recorded, not asserted as desirable.
+        self._assert_allowed("state_getKeysPaged", [self.ERP, 100, self.ARB + "00" * 12])
 
     def test_allow_only_hexcase_and_0x_prefix_variants(self):
         # The ONLY spellings normalization may pass: hex-body case and 0X prefix.
@@ -435,6 +535,85 @@ class TestRpcParamsBinding(unittest.TestCase):
                 rewards.run("test-host")
         self.assertEqual([p["method"] for p in sent],
                          ["state_getStorage", "state_getKeysPaged"])
+
+    # ---------- per-item hasher binding (order VIS-V0.2-3f revision 1) ----------
+    #
+    # The suffix a map key carries is a function of THAT item's hasher and key width, so no
+    # number is shared across the map family.  A per-item field that nothing contradicts can
+    # silently decay back into a global width, so these cases are the proof: the same
+    # construction passes the item whose hasher produced it and fails an item that declares
+    # another — in both directions, and once with the two tails at the SAME total width so
+    # it is the digest comparison, not the length, that decides.
+
+    TWOX64_BINDING = {"hasher": "twox64Concat", "key_bytes": 4}
+    BLAKE2_BINDING = {"hasher": "blake2_128Concat", "key_bytes": 32}
+    IDENTITY_BINDING = {"hasher": "identity", "key_bytes": 4}
+    ACCOUNT = "1725486ac9f4422efd4e4e09bba38bacc768ce2fa134643da817cfcebf9d3cac"
+
+    def test_map_key_bindings_list_only_ratified_items(self):
+        # Nothing unmeasured may enter the table: a row here asserts a LIVE finding.
+        self.assertEqual(set(transport.MAP_KEY_BINDINGS),
+                         {("Staking", "ErasRewardPoints")})
+        self.assertEqual(transport.MAP_KEY_BINDINGS[("Staking", "ErasRewardPoints")],
+                         self.TWOX64_BINDING)
+        # and 88 hex is DERIVED from that declaration, never written as a loose constant
+        binding = transport.MAP_KEY_BINDINGS[("Staking", "ErasRewardPoints")]
+        self.assertEqual(64 + transport._TWOX64_DIGEST_HEX_CHARS + 2 * binding["key_bytes"],
+                         MAP_KEY_HEX_CHARS)
+
+    def test_blake2_construction_under_the_twox64_item_is_denied(self):
+        # encoding.account_storage_key builds prefix + blake2_128(raw) + raw (a 96-hex
+        # tail) — the real shape of the account families.  Under the twox64Concat-era
+        # binding it must refuse.  This is the case a global "map key = prefix + 24 hex"
+        # would have inverted: it denies today and would have denied the LIVE ERP key.
+        key = account_storage_key("Staking", "ErasRewardPoints", self.ACCOUNT)
+        self.assertEqual(len(key), 2 + 64 + 96)
+        err = self._assert_denied("state_getStorage", [key])
+        self.assertEqual(str(err), "VIS rpc params denied: storage key outside READ_SCOPE")
+
+    def test_cross_hasher_pair_denies_in_both_directions(self):
+        twox64_tail = twox64concat_tail((30).to_bytes(4, "little"))       # 16 + 8
+        blake2_tail = blake2_128concat_tail(bytes.fromhex(self.ACCOUNT))  # 32 + 64
+        # each PASSES its own declaration, so the pair is not a vacuous double deny
+        self.assertTrue(transport._map_tail_matches(twox64_tail, self.TWOX64_BINDING))
+        self.assertTrue(transport._map_tail_matches(blake2_tail, self.BLAKE2_BINDING))
+        # and each is REFUSED by the other's
+        self.assertFalse(transport._map_tail_matches(twox64_tail, self.BLAKE2_BINDING))
+        self.assertFalse(transport._map_tail_matches(blake2_tail, self.TWOX64_BINDING))
+
+    def test_same_total_width_different_hasher_is_denied(self):
+        # 16+80 and 32+64 are both 96 hex, so length alone cannot separate them.  Only the
+        # recomputed digest can refuse — and it does, while each tail still passes the
+        # declaration that generated it.
+        wide_twox64 = {"hasher": "twox64Concat", "key_bytes": 40}
+        raw40 = b"\x01" * 40
+        tail_twox64 = xxh64(raw40, 0).to_bytes(8, "little").hex() + raw40.hex()
+        tail_blake2 = blake2_128concat_tail(bytes.fromhex(self.ACCOUNT))
+        self.assertEqual(len(tail_twox64), len(tail_blake2))
+        self.assertTrue(transport._map_tail_matches(tail_twox64, wide_twox64))
+        self.assertTrue(transport._map_tail_matches(tail_blake2, self.BLAKE2_BINDING))
+        self.assertFalse(transport._map_tail_matches(tail_blake2, wide_twox64))
+        self.assertFalse(transport._map_tail_matches(tail_twox64, self.BLAKE2_BINDING))
+
+    def test_unratified_map_entry_denies_instead_of_inheriting(self):
+        # Fail closed.  A prefix registered as a map with no ratified hasher must deny:
+        # borrowing another item's tail rule is exactly how D3 would be reproduced one
+        # level up — silently, with every existing test still green.
+        self.assertTrue(transport._storage_key_allowed(transport._canonical_hex(self.ERP_KK)))
+        with mock.patch.dict(transport._MAP_PREFIX_BINDINGS, {}, clear=True):
+            err = self._assert_denied("state_getStorage", [self.ERP_KK])
+            self.assertEqual(str(err),
+                             "VIS rpc params denied: storage key outside READ_SCOPE")
+
+    def test_identity_and_unknown_hasher_arms(self):
+        # identity stores the key raw: a pure width match, nothing to recompute.
+        raw_era = (30).to_bytes(4, "little").hex()
+        self.assertTrue(transport._map_tail_matches(raw_era, self.IDENTITY_BINDING))
+        self.assertFalse(transport._map_tail_matches(
+            twox64concat_tail((30).to_bytes(4, "little")), self.IDENTITY_BINDING))
+        # an unrecognised hasher name denies rather than defaulting open
+        self.assertFalse(transport._map_tail_matches(
+            raw_era, {"hasher": "xxhash64_be", "key_bytes": 4}))
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ import json
 import re
 import subprocess
 
-from .encoding import storage_key
+from .encoding import storage_key, xxh64, blake2_128
 
 READONLY_PATTERNS = [
     re.compile(r"^curl -s -m \d+ -X POST -H Content-Type:application/json --data-binary @- http://127\.0\.0\.1:9944$"),
@@ -53,18 +53,39 @@ RPC_METHODS = (
 #   ("Staking","CurrentEra")     plain - health.py:26, rewards.py:17
 #   ("Staking","ErasRewardPoints") map - health.py:52-54 (state_getKeysPaged prefix)
 #                                             health.py:58 (state_getStorage on a
-#                                             node-returned key = prefix + u32 era)
+#                                             node-returned key = prefix +
+#                                             twox64Concat(u32 era))
 # System/Account and EraRewards/* have zero call sites (account_storage_key is
 # imported at health.py:3 but never called) and are deliberately absent: adding
 # them would widen the allowed path set beyond what this suite reads.
 #
 # kind semantics:
 #   plain - state_getStorage accepts EXACTLY the canonical storage_key(pallet,item);
-#   map   - accepts the canonical prefix + exactly 8 lowercase-hex chars (u32 key).
-#           That is a schema allowance ("registered prefix + fixed-length index"),
-#           NOT an "any hex under the prefix" allowance.
+#   map   - accepts a registered prefix + a suffix built by THAT item's declared hasher
+#           and key width, per MAP_KEY_BINDINGS below: for a twox64Concat u32 key the
+#           tail is xxh64(key_bytes, seed 0) as 8 little-endian hex followed by the key
+#           bytes themselves (64 + 16 + 8 = 88 hex).  Still a schema allowance, never
+#           "any hex under the prefix" — the digest half must match the recompute, so
+#           shape alone admits nothing, and the width is not a global constant.
 # Entries carry (pallet, item, kind) only — no state values or figures, categories
-# only.
+# only.  The per-item hasher lives in MAP_KEY_BINDINGS, not in the tuple, because the
+# ratified tuple set is pinned exactly by test_read_scope_is_three_registered_entries.
+#
+# WITHDRAWN (order VIS-V0.2-3f-D3-D4-SCRUB section 1): the "prefix + exactly 8
+# lowercase-hex chars (u32 key)" rule written into this file in 2a1fd47 — and the
+# "Identity hasher" reading it rested on — is void, because that width was inferred
+# from the suite's own fixture spelling (a u32 era index is 4 bytes, so the fixture
+# key was written as prefix + 8 hex) and was never checked against one LIVE key;
+# the measured keysPaged readback for eras 30/54/107 is twox64Concat, i.e. 88 hex,
+# so under the old rule every real map read this suite attempted ended in DENIED.
+#
+# SUPERSEDED (same order, revision 1 = msg_1bcebc539e33): the first fix here bound
+# "prefix + 24-hex tail + xxh64 recompute" GLOBALLY to every map prefix, taking 88 hex
+# from the one item that had been sampled.  That global width is withdrawn too — suffix
+# shape is a function of the item's hasher (the account families are Blake2_128Concat,
+# prefix + 96 hex, and cannot be expressed as 24), so pinning one number would repair
+# ErasRewardPoints and mint a fresh denial for the next family.  What follows is the
+# per-item model.
 READ_SCOPE = (
     ("Session", "Validators", "plain"),
     ("Staking", "CurrentEra", "plain"),
@@ -73,12 +94,30 @@ READ_SCOPE = (
 
 # Hard cap for state_getKeysPaged count (order section 2; production flow asks 100).
 RPC_KEYS_PAGED_MAX_COUNT = 1000
-# Fixed suffix width of a map key, in hex chars: u32 era index -> 4 bytes -> 8 hex.
-_MAP_KEY_SUFFIX_HEX_CHARS = 8
+# Digest widths in hex chars, of the concat hashers this repo can already build with its
+# own encoders: xxh64 = 8 bytes, blake2b digest_size=16 = 16 bytes.
+_TWOX64_DIGEST_HEX_CHARS = 2 * 8
+_BLAKE2_128_DIGEST_HEX_CHARS = 2 * 16
+
+# Per-item map-key binding (order VIS-V0.2-3f revision 1).  The suffix a map key must
+# carry is derived from the item's declared hasher and key width, so no single number is
+# written across the map family: twox64Concat over a u32 era is 16 + 8 = 24 hex, while a
+# Blake2_128Concat over a 32-byte AccountId is 32 + 64 = 96 hex.
+#
+# Listed ONLY where a measurement exists.  ErasRewardPoints is confirmed 3/3 by recompute
+# against LIVE keys (eras 30 -> 01cfe8bf76ba27f0|1e000000, 54 -> 0381a5fc457aa15c|36000000,
+# 107 -> 0482d0ba5ddf7dbd|6b000000).  Any other map item READ_SCOPE may gain is left out
+# of this table until a live check ratifies it, and _storage_key_allowed DENIES an
+# unlisted map entry rather than letting it inherit another item's binding.  Unratified is
+# an evidence state, not a guess to fill in.
+MAP_KEY_BINDINGS = {
+    ("Staking", "ErasRewardPoints"): {"hasher": "twox64Concat", "key_bytes": 4},
+}
 
 _STORAGE_PLAIN_KEYS = frozenset(storage_key(p, i) for (p, i, k) in READ_SCOPE if k == "plain")
 _STORAGE_MAP_PREFIXES = tuple(storage_key(p, i) for (p, i, k) in READ_SCOPE if k == "map")
 _KEYS_PREFIXES = frozenset(storage_key(p, i) for (p, i, k) in READ_SCOPE)
+_MAP_PREFIX_BINDINGS = {storage_key(p, i): b for (p, i), b in MAP_KEY_BINDINGS.items()}
 
 _HEX_BODY = re.compile(r"[0-9a-fA-F]+")
 
@@ -113,12 +152,48 @@ def _canonical_hex(value):
     return "0x" + body.lower()
 
 
+def _map_tail_matches(tail, binding):
+    """Verify one map key's suffix against the tail its DECLARED hasher would produce.
+
+    ``tail`` is whatever follows the registered prefix.  For a concat hasher the layout is
+    digest ++ key_bytes, so the payload is read from the end (``key_bytes`` wide) and its
+    digest is re-derived with the repo's own encoder; identity stores the key raw and is
+    therefore a pure width match.  A tail that has one hasher's length but another hasher's
+    digest fails here — that is the difference between a per-item binding and a global
+    width.  An unrecognised hasher name denies instead of defaulting open.  ``tail``
+    arrives as lowercase even-length hex because _canonical_hex already normalized the
+    whole key, so bytes.fromhex cannot fail on it.
+    """
+    hasher = binding["hasher"]
+    key_hex = int(binding["key_bytes"]) * 2
+    if hasher == "identity":
+        return len(tail) == key_hex
+    if hasher == "twox64Concat":
+        digest_hex = _TWOX64_DIGEST_HEX_CHARS
+    elif hasher == "blake2_128Concat":
+        digest_hex = _BLAKE2_128_DIGEST_HEX_CHARS
+    else:
+        return False
+    if len(tail) != digest_hex + key_hex:
+        return False
+    payload = bytes.fromhex(tail[digest_hex:])
+    if hasher == "twox64Concat":
+        return xxh64(payload, 0).to_bytes(8, "little").hex() == tail[:digest_hex]
+    return blake2_128(payload).hex() == tail[:digest_hex]
+
+
 def _storage_key_allowed(canon):
     if canon in _STORAGE_PLAIN_KEYS:
         return True
     for pfx in _STORAGE_MAP_PREFIXES:
-        if canon.startswith(pfx) and len(canon) == len(pfx) + _MAP_KEY_SUFFIX_HEX_CHARS:
-            return True
+        if canon.startswith(pfx):
+            binding = _MAP_PREFIX_BINDINGS.get(pfx)
+            if binding is None:
+                # A map entry with no ratified hasher measurement denies here.  Falling
+                # back to any other item's suffix rule is exactly the global-width defect
+                # this table exists to prevent.
+                return False
+            return _map_tail_matches(canon[len(pfx):], binding)
     return False
 
 
@@ -176,7 +251,9 @@ def rpc(host: str, method: str, params=None, timeout: int = 25):
       1. method name - RPC_METHODS, exact string equality, no normalization
          (v0.1.2; unchanged);
       2. params - READ_SCOPE, state_getStorage only (a) the canonical key of a
-         plain entry or (b) a registered map prefix + 8-hex u32 suffix;
+         plain entry or (b) a registered map prefix + the suffix that entry's OWN
+         hasher produces (MAP_KEY_BINDINGS: twox64Concat over a u32 era = 16-hex
+         digest + 8-hex key);
          state_getKeysPaged only a registered prefix, count in 1..1000 as a
          plain int (bool rejected first, it is an int subclass), start key None
          or a canonical hash.  Keys normalize ONLY for hex-body case and the

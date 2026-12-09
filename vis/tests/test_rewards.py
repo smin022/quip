@@ -16,15 +16,16 @@ from unittest import mock
 from vis.core import transport
 from vis.core.encoding import storage_key
 from vis.modules import report, rewards
+from vis.tests.map_keys import erp_map_key
 
 QUIPSTACY = "1725486ac9f4422efd4e4e09bba38bacc768ce2fa134643da817cfcebf9d3cac"
 OTHER = "ab" * 32
 CUR_ERA = 4
 PTS = 100  # ours, synthetic
-ERA_KEYS = [
-    storage_key("Staking", "ErasRewardPoints") + era.to_bytes(4, "little").hex()
-    for era in range(1, CUR_ERA + 1)
-]
+# Derived with the repo encoder (order VIS-V0.2-3f section 1): the twox64Concat tail
+# xxh64(era LE) + era LE, not the voided prefix + 8-hex spelling these fixtures used
+# to carry.  Spelled as a literal, a hasher change would have kept this file green.
+ERA_KEYS = [erp_map_key(era) for era in range(1, CUR_ERA + 1)]
 
 
 def _erp_blob(pts):

@@ -2,7 +2,8 @@
 import unittest
 from vis.core.encoding import (twox128, compact, era_from_raw, decode_account, decode_ledger,
                                decode_session_validators, decode_era_reward_points, ss58,
-                               storage_key, account_storage_key)
+                               storage_key, account_storage_key, xxh64)
+from vis.tests.map_keys import erp_map_key
 
 QUIPSTACY = "1725486ac9f4422efd4e4e09bba38bacc768ce2fa134643da817cfcebf9d3cac"
 
@@ -69,6 +70,36 @@ class TestVectors(unittest.TestCase):
         vals = decode_session_validators("0x" + blob.hex())
         self.assertEqual(len(vals), 7)
         self.assertEqual(vals[0], QUIPSTACY)
+
+    # --- twox64Concat hasher: measured LIVE ground truth (order VIS-V0.2-3f §1) -----
+    # Rows are (era, xxh64(era LE, seed 0) as 8 little-endian hex, era payload hex),
+    # read off the node's own state_getKeysPaged keys for eras 30/54/107 and reproduced
+    # offline 3/3.  These are the ONLY map-key hex literals the suite may pin, because
+    # they are external truth the repo cannot move; every fixture key is derived from
+    # them instead of spelled (see vis/tests/map_keys.py).
+    MEASURED_TWOX64CONCAT = (
+        (30, "01cfe8bf76ba27f0", "1e000000"),
+        (54, "0381a5fc457aa15c", "36000000"),
+        (107, "0482d0ba5ddf7dbd", "6b000000"),
+    )
+
+    def test_xxh64_reproduces_measured_live_map_digests(self):
+        for era, digest_hex, payload_hex in self.MEASURED_TWOX64CONCAT:
+            with self.subTest(era=era):
+                payload = era.to_bytes(4, "little")
+                self.assertEqual(payload.hex(), payload_hex)
+                self.assertEqual(xxh64(payload, 0).to_bytes(8, "little").hex(), digest_hex)
+
+    def test_measured_live_map_key_is_88_hex(self):
+        # The shape v0.2-1..v0.2-3 fixtures spelled was prefix + 8 hex (72 hex body);
+        # the measured key is 88 hex, with the recompute above in the middle 16.
+        for era, digest_hex, payload_hex in self.MEASURED_TWOX64CONCAT:
+            with self.subTest(era=era):
+                key = erp_map_key(era)
+                self.assertEqual(len(key), 2 + 88)
+                self.assertTrue(key.startswith(storage_key("Staking", "ErasRewardPoints")))
+                self.assertEqual(key[-24:-8], digest_hex)
+                self.assertEqual(key[-8:], payload_hex)
 
 
 if __name__ == "__main__":
