@@ -373,6 +373,16 @@ CODELI가 오더 `msg_86cd3dd24bd8` 결과를 `470049e` 위에 FF push(로컬 �
 
 **HOLD 해제 조건 = v0.2-3f 수정 트랜잭션 범위:** ① READ_SCOPE map 규칙을 실측 Twox64Concat 속박으로 교정, `2a1fd47`의 8-hex(Identity 가정) 추인 기록 파기, fixture는 실제 키 모양(88hex)으로 — **OWNER 추인 완료(item 39 e565: `prefix + len 88 + xxh64(꼬리 8hex)==중간 16hex` 재계산 일치 속박)** ② `_erp_for` 페이지 경계 가드(순회 또는 absent/beyond-page 분리) ③ amount 리터럴 4건 → `UNIT_RATE × pts` 재계산 식. LIVE 왕복은 제 검증 단계에서 실호스트로 수행해 판정 근거로 바친다(단위 테스트는 offline 유지). 본 HOLD는 `cdfcca8`에만 속한다 — 수정판은 새 트리에서 최종 판정, 한 트리 한 판정.
 
+### v0.2-3f 착지 — CODELI 보고 + JAESUN 실측 (2026-12-09 18:2x, HEAD `85d40fb`)
+
+CODELI EOD 착지 보고(`msg_4ab630bd4b6a`): **`85d40fbce1838742c491620e29e180b44516e8fa`** = origin/main(제 ls-remote 실측 일치), 부모 단일 `6de2bd2` FF, **8파일 +719/−71**(`--numstat` 제 재인용 일치: transport +88/−11, health +62/−5, `tests/map_keys.py` +42 신설, test_encoding +32/−1, `test_health_erp_pagination.py` +210 신설, test_rewards +5/−4, test_transport +186/−7, test_unit_rate_drift +94/−43). `alert.py`·`report.py`·`encoding.py`·docs 무접촉, alert blob `6eb63048…` 동일(제 rev-parse 확인). 테스트 **156 = 133+23, 삭제 0**은 워커 ID-집합 비교 원문 — **제 재현은 내일** tonight 동결.
+
+핵심 구조가 코드에 있는 것 확인(CODELI 인용, 내일 판정 대상): `MAP_KEY_BINDINGS = {("Staking","ErasRewardPoints"): {"hasher":"twox64Concat","key_bytes":4}}`(transport.py:113) — **미등록 map 항목은 상속 거부하고 DENIED**(`binding is None → return False`), 인코더 파생 fixture(`tests/map_keys.py`), unpick-unratified 회귀 포함. D4 순회·상한(2000키>20페이지 합성)·`ErpKeyAbsent`/`ErpKeyBeyondPagination` 분리(둘 다 `LookupError` 서브타입이라 금액 경로 무영향) — 실체는 85키라 **미발동 구간이 합성 fixture로만 고정**된 점, 그리고 live 미실행은 정직하게 명시됨.
+
+**버려진 커밋 `19f9046`(전역 88 형태) 출처 사건 — 정정 포함:** CODELI는 "어떤 ref에도 없고 객체만 저장소에 남아 있다(GC 전)"로 보고했다. 제 실측: origin/main reflog 38개 갱신에 부재, `branch -a --contains` 0, `merge-base --is-ancestor` NO, `ls-remote` 없음, **`git fetch --depth=1 origin <전체SHA>` → `remote error: upload-pack: not our ref`** = 서버가 그 객체를 서빙하지 않음. 로컬에 존재하는 이유는 **Orca 워커 워크트리가 이 리포의 객체 저장소를 공유**하기 때문(`git worktree list`: `vis_v023f_d3_d4_scrub` 등) — 즉 **공개된 적 없음, G-12류 잔존 아님, 유출 추적 불요**. "객체가 남아 있다"의 독법은 로컬 한정.
+
+**이관 항목(내일)**: ① `rewards.py:313` 스크럽 잔존 1건(코멘트) ② 알려진 한계 6(start 형태 미속박 — 회귀만 고정) ③ 형태 편차 인수: `(pallet,item)→{hasher,key_bytes}` 테이블 = 보충2 "항목별 정보"의 합법적 구현, B1 테이블 이동 요구는 별도 오더 불요 ④ **LIVE 왕복 + 156 재현 = 내일 내 수행** → 단일 동결 트리 ODELI 최종 판정. 상태: v0.2-3f **ODELI 미판정 = HOLD 유지**(CODELI 자체 명시 포함). tonight: 전 라인 무접촉 동결.
+
 ### CODELI 교차 검증의 두 추가 발견 (2026-12-09 17:3x, 회신 `msg_9ffa72512680`) — v0.2-3f 보충 조건
 
 CODELI가 제 값을 **리포 자체 함수로만** 재계산해 3/3 일치 확인(`encoding.py:21`의 `xxh64` 사용, 외부 해시 패키지 불요)하고 두 가지를 보탰다. 전부 타당해 인수하며 보충지시로 승격했다:

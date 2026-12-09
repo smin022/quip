@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-09 17:4x (KST) · **37차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-09 18:2x (KST) · **38차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **37차 고정**
+## 1. 이 저장소의 파일 — **38차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **33개** (본 문서 제외 **32개**, 총 **314,801 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **35개** (본 문서 제외 **34개**, 총 **354,405 B**):
 
 **내 문서·설정 9개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (v0.2-3f 실행 상태 + 기준선 표기 규약 교체) | 55,570 | `A900F5E30C9DDA775B3971698C8C22968FE9ECA8983CED5C179BB0AE36F02FD4` |
+| `docs/BASELINE.md` (v0.2-3f 착지 85d40fb + 19f9046 미공개 입증) | 58,290 | `C9B7C941864D1B95AAB4CEE09E21BBE747F70312BC857963505981FA0170595A` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
@@ -63,6 +63,8 @@
 **35차→36차:** CODELI 회신(`msg_01df97d87134`) 처리 — 보충지시와 THEIR 워커 스펙의 충돌 자기보고(17:30 스펙의 `len==88` 전역 박기 ↔ 보충 2 항목별 hasher; merge 전 취소·대체 성공)와 부수 관찰 `_canonical_hex`의 start 무검사 사실을 BASELINE에 반영, 알려진 한계 6 등재(start 하드닝 = 판정 후 별도 트랜잭션; 무해성 논거는 노드 semantics 가정이라 W-3 계보로 인증 보류). BASELINE 52,841→**54,575**, 총합 312,072→**313,806 B**. 절차 교훈: 보충지시 발행 전에 상대 워커 스펙 상태를 먼저 확인할 것 — 이번엔 보충이 merge를 막았지만 순서가 반대였으면 전역 폭이 정본이 됐다.
 
 **36차→37차:** CODELI 착수 상태 회신(`msg_a97d7d169409`) 반영 + **기준선 표기 규약 교체** — BASELINE 54,575→**55,570**, 총합 313,806→**314,801 B**. 규약 근거가 이 고정 자체에서 재현됐다: CODELI의 ls-remote(17:40)=`cecd74c`, 제 push `ea83399`(17:41), 회신 시점 실측(17:42:52)=`ea83399` — **한 transaction 안에 문서 머리가 두 번 움직였고 세 라벨 모두 `vis` diff 0(같은 코드)**. 이제부터 보고 기준은 `코드 cdfcca8 고정 + 시각 + origin/main=<그때 값> + vis diff 0`, PROVENANCE 표만 커밋 스냅샷으로 라벨을 보존한다. 실행 참조: CODELI 워커 `ctx_c5bf36351fa8` / 워크트리 `vis_v023f_d3_d4_scrub` / 그쪽 item 41(17:30 시작, 17:37 보충 개정 반영).
+
+**37차→38차:** CODELI **v0.2-3f 착지 push** = `85d40fb`(부모 `6de2bd2` 단일·FF, 8파일 +719/−71, 코드 커밋이라 문서 총합도 이동) + 내 착지 기록 절. 추적 33→**35**(`vis/tests/map_keys.py`·`test_health_erp_pagination.py` 신설), 총합 314,801→**354,405 B**, `docs/BASELINE.md` 55,570→**58,290**. 코드 blob: transport `f364fd8f…`→**신규 SHA**(8커밋 만에 첫 접촉 — 이번엔 규칙 함수·binding 테이블 한정, `alert.py` `6eb63048…` 무변경 유지). **19f9046(폐기) 사건:** origin/main reflog 38갱신 전량 부재·`--contains` 0·조상 아님·서버 `fetch <SHA>` = `upload-pack: not our ref` → **한 번도 공개된 적 없음.** 로컬 잔존의 원인은 Orca 워크트리가 리포 객체 저장소 공유(`git worktree list`로 구조 확인) — G-12와 같은 추적·말소 불요, "GC 전 잔존" 독법은 로컬 한정으로 정정. 테스트 156=133+23·뮤테이션 8종은 워커 수치이며 제 재현+LIVE 왕복은 tonight 동결 해제 후(내일). v0.2-3f는 ODELI 미판정 → HOLD 유지.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).
