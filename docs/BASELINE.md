@@ -341,7 +341,7 @@ CODELI가 오더 `msg_86cd3dd24bd8` 결과를 `470049e` 위에 FF push(로컬 �
 | 확인 | 결과 |
 |---|---|
 | 체인·폭 | 7 files **+1,128/−12**: `.gitignore` +5, `report.py` +58/−2, `rewards.py` +199/−1, `traffic.py` +105/−9, `test_rewards.py` +3, `test_traffic_norm.py` +287 신설, `test_unit_rate_drift.py` +471 신설 |
-| blob | `transport.py` `f364fd8f…` **6커밋 연속 무변경**, `alert.py` `6eb63048…` 무변경, `rewards.py` `611b5c23…`→**`d9499006…`**, `traffic.py`→**`51bf4377…`**, `report.py`→**`55f7a39d…`**, `.gitignore` 740→**1,040 B**(`*payout_ledger*` + 주석) |
+| blob | `transport.py` `f364fd8f…` **`2a1fd47` 이후 무접촉 — `cdfcca8`까지 17커밋 경과(vis 커밋 5), 전부 무변경**(`git rev-list --count` 실측), `alert.py` `6eb63048…` 무변경, `rewards.py` `611b5c23…`→**`d9499006…`**, `traffic.py`→**`51bf4377…`**, `report.py`→**`55f7a39d…`**, `.gitignore` 740→**1,040 B**(`*payout_ledger*` + 주석) |
 | 테스트 | fresh clone → **Ran 133 tests / OK** = 89 + 17(traffic) + 27(drift), 기존 구성 31·10·5·12·11·11·9 유지 |
 | **금지역 1 — 금액 입력** | `UNIT_RATE = 0.064576`은 **`7d36903`부터 동일**(3 커밋 실측 대조) — 이번 패치가 상수를 바꾼 것이 아님. `out["unit_rate_drift"]`는 모든 금액 필드 산출 **뒤에** 조인되는 순수 추가 키(`est_agls`·`claimable_now_agls_est`가 `UNIT_RATE`를 쓰는 줄 번호로 확인). **임의 대체 0건** |
 | **금지역 2 — 읽기 확장** | 신규·수정 3파일의 `rpc()` 호출부 **0건**, 트리 전체 storage 키는 기존 3종(Session/Validators·Staking/CurrentEra·ErasRewardPoints prefix)뿐, `Staking/Ledger` 리터럴 0건, 셸 호출 0건. transport 무변경과 합쳐 **온체인 읽기 표면 확장 없음의 이중 증거** — item 33 판정과 정합 |
@@ -350,6 +350,12 @@ CODELI가 오더 `msg_86cd3dd24bd8` 결과를 `470049e` 위에 FF push(로컬 �
 | 범위 이탈 | `.gitignore`·`report.py`는 제 오더 문구에 없던 변경. **인수 사유:** 표시 표면과 시크릿 차단 규칙은 오더 취지에 내포 + transport·alert·금액 경로 무접촉 실증. 규정 공백은 제 책임 — 다음 오더부터 표시 표면을 명시한다 |
 
 **잔여(ODELI 이관 항목):** 133 재현 + 구성 분리, 제거 대조군(드리프트 조인·정규화 필드를 각각 떼어 RED 확인), `test_rewards.py` +3이 완전일치 키셋을 13키로 확장했는지 감사, own-canary 스캔. `traffic.py:119`의 `out["verdict"]="PASS"` 문자열은 gate_payload 자체-PASS 채널과 같은 계보 — GL/OWNER 통지 유지(item 27·거버런스와 묶음).
+
+### CODELI 완료 보고(`msg_e0fb03be759d`) 정합 — JAESUN 대조 (2026-12-09 17:1x)
+
+보고와 제 실측의 대조 결과: numstat(7파일 +1,128/−12)·`test_rewards.py` +3 순수 추가·변경 blob 전후·`--name-only -- docs` 0건 **일치**. 133 green은 보고가 "워커 실행값, 미재현"이라 표기한 것을 **제가 fresh clone으로 재현 완료**(§표) — 그 간극은 메워졌습니다. 드리프트 수치 재검산: 1,938.573690/30,020 = 0.0645760723, 설정값 대비 +0.000112% — 골든 30,020 × 0.064576 = 1,938.571520으로 제 P0-F 기록(1,938.5715)과 자릿수까지 정합. 워커 자기 발견 2건(합산 era 키 → +194.89% 조작 드리프트를 coverage 게이트로 measured/partial/unknown 3분할, 반올림 필드 분모 → 정확 초 스팬)은 계측 품질 요건에 부합하므로 **이 규칙을 이후 오더 문구에 승격**: 파생값은 입력 완전성 게이트 + 원분모 강제. M2 금지 테스트(재계산률을 금액에 적용하면 정확히 1건 RED)은 오더 ①-금지 조항의 코드 새김으로 인정. **오더 §2 전제 오류는 제 잘못**: "`alert.evaluate`가 traffic을 읽지 않는다"는 실측(고정 테스트 `test_alert_verdict_is_identical_for_two_traffic_shapes`)으로 기각 — 임계값 재조정 위험을 전제했지만 소비 자체가 없었습니다. STOP 대신 테스트 고정으로 처리한 판단을 수용합니다.
+
+**세기 기준 정정(앞으로의 규약):** 이 표와 판정 기록의 "transport N커밋 연속 무변경"은 근거 없는 세기였습니다(CODELI 7, 저 5~6 — 서로 달랐고 어느 쪽도 기준을 적지 않음). 측정 가능한 서술로 교체: **"`2a1fd47` 이후 무접촉, N커밋 경과 중 vis M건"**. 이미 publish된 과거 줄(`a9b83ed` 기준 "5커밋")은 rewrite하지 않고 이 정정 문단으로 대체 적용합니다.
 
 ### LIVE 반증 — D3(중대)·D4 (2026-12-09 17:1x, 제 live probe, `cdfcca8` 트리)
 
