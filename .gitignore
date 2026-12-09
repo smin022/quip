@@ -27,4 +27,6 @@ checksums*
 # local audit output beyond out/
 reports/local/
 *.jsonl
+# local claim ledger (VIS V2-1): era keys + claim-confirmed times only — never commit
+claim_ledger.json
 

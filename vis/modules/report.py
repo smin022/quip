@@ -18,6 +18,16 @@ def resolve_project_id() -> str:
     return os.environ.get("QUIP_PROJECT_ID") or "unknown"
 
 
+def _claim_cell(e) -> str:
+    """Claim-state cell: state + basis CATEGORY only — never ledger times or raw values."""
+    st = e.get("claim_state")
+    if st is None:
+        return "-"
+    if st == "unknown":
+        return "unknown"
+    return f"{st} [ledger-{'confirmed' if st == 'claimed' else 'absent'}]"
+
+
 def audit_doc(host: str, health, keys, rewards, traffic) -> str:
     ts = datetime.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S %z")
     v = next((x for x in (health.get("verdict"), keys.get("verdict"), rewards.get("verdict"), traffic.get("verdict")) if x.startswith("FAIL")), None) \
@@ -39,16 +49,22 @@ def audit_doc(host: str, health, keys, rewards, traffic) -> str:
         f"- policy: {keys.get('policy')}",
         "",
         "## rewards",
-        "| era | ours pts | rank | est AGLS | days to expire |",
-        "|---|---|---|---|---|",
+        "| era | ours pts | rank | est AGLS | days to expire | claim |",
+        "|---|---|---|---|---|---|",
     ]
     for e in rewards.get("eras", []):
         if e.get("state") == "pruned/absent":
-            lines.append(f"| {e['era']} | pruned | - | - | - |")
+            lines.append(f"| {e['era']} | pruned | - | - | - | - |")
         else:
-            lines.append(f"| {e['era']} | {e.get('ours_pts')} | {e.get('rank')} | {e.get('est_agls')} | {e.get('claim_days_left')} |")
+            lines.append(f"| {e['era']} | {e.get('ours_pts')} | {e.get('rank')} | {e.get('est_agls')} | {e.get('claim_days_left')} | {_claim_cell(e)} |")
+    unknown = rewards.get("unknown_claim_eras") or []
     lines += [
-        f"- claimable_now ≈ {rewards.get('claimable_now_agls_est')} AGLS [ESTIMATE, constant-rate]",
+        f"- claimable_now ≈ {rewards.get('claimable_now_agls_est')} AGLS [ESTIMATE, constant-rate; claim-confirmed eras excluded]",
+        f"- claim source: {rewards.get('claim_ledger', 'n/a')} [categories: ledger-confirmed | ledger-absent | unknown]",
+        ("- UNKNOWN claim state (not counted as 0, excluded from claimable_now): "
+         + "; ".join(f"era {u['era']} est {u['est_agls']} AGLS" for u in unknown)
+         + f" [sum {rewards.get('unknown_claim_agls_est', 0.0)} AGLS]") if unknown
+        else "- UNKNOWN claim state: none",
         "",
         "## traffic",
         f"- sampled={traffic.get('blocks_sampled')} empty={traffic.get('empty_share_pct')}% mean={traffic.get('mean_extrinsics')} max={traffic.get('max_extrinsics')}",
