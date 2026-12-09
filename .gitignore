@@ -28,5 +28,7 @@ checksums*
 reports/local/
 *.jsonl
 # local claim ledger (VIS V2-1): era keys + claim-confirmed times only — never commit
-claim_ledger.json
+# widened from the exact filename so renamed/temporised copies are also blocked
+# (QUIP JAESUN, after CODELI's v0.2-2 report flagged `claim_ledger.json.bak` slipping through)
+claim_ledger*
 

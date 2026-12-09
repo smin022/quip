@@ -10,7 +10,7 @@
 | 공개 정본 커밋 | `b7aca2196b3b4da85decbb438d6b03c8af6ce319` (`origin/main`) | **확인** |
 | 히스토리 | `288d8ca` (P0) → `98e8424` (public-1) → `2000124` (public-2) → `b7aca21` (PUB-1 layout fix) — filter-repo 재작성으로 전 커밋에서 유출 형태 제거 | **확인** |
 | 재작성 전 SHA | `db3d63a8…` / `135c39b` / `54feb89` — 브랜치에서 제거됐지만 **서버가 여전히 SHA로 서빙** (아래 잔존 위험) | 확인 |
-| 파일 수 (공개) | `vis/` 아래 17개 트래킹 파일 (16개 `.py` — 테스트 추가 — + README.md; v0.1.2에서 `test_report.py` 신설) | **확인** |
+| 파일 수 (공개) | `vis/` 아래 18개 트래킹 파일 (17개 `.py` — v0.2-2에서 `test_rewards.py` 신설 — + README.md) | **확인** |
 | 작업 주체 | CODELI (구현) · JAESUN (재작성·배치 수정) | — |
 
 ## 커밋된 바이트 매니페스트 — **v0.1.2 (`git ls-tree -r --long a4f070a -- vis`, 2026-12-09 13:0x 재실측)**
@@ -177,6 +177,22 @@ OK
 46/46 OK (encoding 10 · transport 31 · report 5), READ_SCOPE 3건 확인, probe합계 **DENIED 47 · bypass 0 · 전부 ssh 이전 차단**, `_canonical_hex` 24입력 중 정규화 8·None 16(새 경로 0), 테스트의 64hex 6개는 전부 공개 파생값 (ODELI 증거: item 26).
 → **`kind: map` 허용은 추인 유지.** 근거가 둘이 같은 방향이다: OWNER의 기존 위임("다 승인, 알아서 처리")과 독립 검증의 우회 0건. 축소 필요 시 후속 커밋으로 좁히면 되고 그때 추적이 다시 열린다. `0X 단독`도 DENIED로 관측되어 제 접음 설명과 부합한다.
 → **항목 22은 Done.** 남은 후속: health 예외 삼킴 = **item 27** (관측성, V2-1 후), 2-arity 거부 = 릴리스 노트, `health.py:3` 무사용 import는 정리 커밋에 포함.
+
+## v0.2-2 V2-1 클레임 레지스트리 — JAESUN 재검증 (2026-12-09 14:5x, 기준 `7d36903`)
+
+| 항목 | CODELI 보고 | JAESUN 재측정 | 판정 |
+|---|---|---|---|
+| 체인 | 부모 단일 `1c30ea3`, push 14:40:46 (era 경계 미초과) | `git log` 확인, 변경 4건 = `.gitignore`·`vis/modules/report.py`·`vis/modules/rewards.py`·`vis/tests/test_rewards.py`(신규), docs 0건 | **확인** |
+| **scope 확장** | 없음 (게이트 발동 안 함) | `git rev-parse 2a1fd47:vis/core/transport.py` = `7d36903:…` = **`f364fd8f167ece9b5f8c2cf448ff41f98bd89d57` 동일** — READ_SCOPE 3건·RPC_METHODS 5건·cap 1000·접미 8hex 그대로 | **확인 — 확장 0건** |
+| 테스트 | 58 = 46 + 12 | fresh clone → `Ran 58 tests / OK` | **재현** |
+| §1 판정 | 온체인 클레임 상태 = **BLOCKED** | 근거 타당: 8개 프로덕션 호출부는 위 3개 항목만 읽고 claim 상태를 안 읽는다. `Staking/Ledger` 키는 prefix + 96hex라 **추인된 map 규칙(8hex)으로 표현 불가** → 확장이 아니라 로컬 대장 갈래로 간 것이 맞다 | **수용** |
+| 대장 유출 방지 | ls-tree 0건·check-ignore 3경로 무시 | 동일 확인 + **잔여 갭 재현**: `claim_ledger.json.bak`는 당시 규칙(정확 파일명)에 안 걸림 | ** 갭 확인 → 제가 해소** |
+| 해소 (제 커밋) | — | `.gitignore`를 `claim_ledger*`로 확장. **긍정 대조군**: `claim_ledger.json.bak`·`claim_ledger.tmp`·`vis/claim_ledger.json`·`vis/claim_ledger.json.swp` 전부 무시. **부정 대조군**: `README.md`·`docs/BASELINE.md`·`vis/modules/rewards.py`·`claims_note.md`는 무영향(과잉 무시 아님) | **완료** |
+| 변경 파일 blob | — | `report.py` `1d1b1d8b…` (5,406) · `rewards.py` `cb711897…` (6,943) · `test_rewards.py` `1432003e…` (11,932) · `.gitignore` `611e317a…` (505, 제 확장 전) | 확인 |
+
+**남은 관찰 (CODELI 범위 밖 보고, 제가 과제화):** 클레임 확인된 era가 **만료 경보 경로에는 여전히 공급**된다 — claimable에서는 빠지지만 alert가 같은 목록을 읽으면 "곧 만료"를 이미 받은 것에 대해 울린다. → 별도 결함 트랜잭션(item 28). 대장 완전성은 보장되지 않으며(기록 없는 era는 미상으로 표시, 0이 아님) 이 설계는 과대계상 금지 요건을 만족한다.
+
+**정류장:** V2-1은 코드로 들어왔고 **온체인 대조 자체는 여전히 BLOCKED**(방법/scope를 늘리지 않기로 한 결정의 결과). payout 회계의 마지막 공백은 "미상 era를 미상으로 드러내는" 형태로 해소됐지, 체인에서 클레임 여부를 읽는 형태로 아니다 — 이 구별을 원장과 판정문에 그대로 쓴다.
 
 ## P0-E 화이트리스트 반증 (실측 2026-12-09 11:0x, 격리 worktree, 원격 접촉 0)
 
