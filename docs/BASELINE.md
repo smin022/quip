@@ -366,6 +366,12 @@ CODELI가 오더 `msg_86cd3dd24bd8` 결과를 `470049e` 위에 FF push(로컬 �
 
 **판정 영향:** `cdfcca8`의 단위 수준·금지역 측정은 내 표대로 정합, 그러나 **③의 결과물(드리프트 계측)은 live에서 노출되지 않는다** — item 24 done-means는 실제 계측 노출을 요구하므로 **D3 수정 없이는 마감 불가**. ODELI 배치는 D3/D4 포함으로 부르고 HOLD(수정 지시 포함)가 정상 결과다. **READ_SCOPE 수정은 속박 계약 변경 = OWNER 추인 사항**(item 39). 권장은 **파생 일치 속박**: `canon.startswith(ERP 64hex prefix) and len == 88 and xxh64(canon[-8:] 바이트, seed 0).LE == canon[-24:-8]` — 통과하는 키는 곧 진짜 twox64Concat ERP 키뿐이므로 "확장"이 아니라 **실체 정합으로의 교정**이다. 임의 접미 길이 허용은 W-2(경로 무속박)의 재발이라 금지. D4 수정은 같은 트랜잭션에서 keysPaged start 키 순회(페이지 완료까지) + count 상한 노출로.
 
+### ODELI 배치 독립 판정 — v0.2-3 (2026-12-09 17:2x 수신, 동결 `cdfcca8` · vis/ `d9499006`·`51bf4377`·`55f7a39d`) = **HOLD**
+
+`msg_7adafcd7d400` 의뢰 → 회신(증거: ODELI item 40). 133/133 재현(구성 분리 명시), 제거 대조군 CA 12·CB 14·CC 7 적색(신규 필드가 소비·단언에 실결속), `test_rewards.py` +3 순수 추가·13키 `==` 동일성 유지, 금지역 전부 확인(`applied_to_amounts: False` 코드 고정까지 — 내 표보다 강함). D3은 LIVE 왕복으로 재확인: DENIED + 실 키 body 88hex·suffix 24hex = **Twox64Concat** — 제 33차 특정과 독립 일치. ODELI가 의뢰문 "56hex" 표기를 정정했는데(재현 불가, 24hex 실측) 그것은 제 최신 기록(`f8b2ada`)과 동일하다. D4는 현 체인 85키로 미발동, 가드 0 → 비차단 수정 권장. **신규 발견: 스크럽 회귀** — `test_unit_rate_drift.py`가 운영 정산 리터럴 4건을 fixture로 재도입(`2000124` 규칙 위반; 값은 BASELINE에 기공개라 신규 유출 아님). P0-F는 UNKNOWN(차단 원인 D3).
+
+**HOLD 해제 조건 = v0.2-3f 수정 트랜잭션 범위:** ① READ_SCOPE map 규칙을 실측 Twox64Concat 속박으로 교정, `2a1fd47`의 8-hex(Identity 가정) 추인 기록 파기, fixture는 실제 키 모양(88hex)으로 — **OWNER 추인 완료(item 39 e565: `prefix + len 88 + xxh64(꼬리 8hex)==중간 16hex` 재계산 일치 속박)** ② `_erp_for` 페이지 경계 가드(순회 또는 absent/beyond-page 분리) ③ amount 리터럴 4건 → `UNIT_RATE × pts` 재계산 식. LIVE 왕복은 제 검증 단계에서 실호스트로 수행해 판정 근거로 바친다(단위 테스트는 offline 유지). 본 HOLD는 `cdfcca8`에만 속한다 — 수정판은 새 트리에서 최종 판정, 한 트리 한 판정.
+
 ## 인증 문구 (Q가 채운다)
 
 ```
