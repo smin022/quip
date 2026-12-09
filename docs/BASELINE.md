@@ -120,7 +120,7 @@ OK
 | ODELI 항목 | ODELI 결과 | JAESUN 처분 |
 |---|---|---|
 | (1) 테스트 재현 | **PASS** — 12/12 OK | 내 결과와 일치 |
-| (2) P0-D LIVE audit | **불가** — 접속 시도한 `34.22.100.175`(공개 IP) ping 100% loss · SSH timeout | **endpoint 오기로 판정** — 실측 작동 endpoint는 사설망 호스트(v0.1 기본값, BatchMode 키 인증). 내 12:44 실행이 그것으로 성공. ODELI에 정정 전달 완료 — 동일 --host로 재실행 예정 (era 경계 17:00 우회) |
+| (2) P0-D LIVE audit | **불가** — ODELI가 시도한 대상은 **노드가 없는 다른 LAN 호스트**와 **도달 불가한 공개 IP**였다(ping 100% loss · SSH timeout; 리터럴 값은 내부 원장) | **endpoint 오기로 판정** — 실측 작동 endpoint는 사설망 validator 호스트(BatchMode 키 인증, RPC는 localhost 전용이라 원격 ss에 안 보이는 것이 정상). 내 12:44 실행이 그것으로 성공. ODELI에 정정 전달 → 2차에서 관측 완료 |
 | (3) payout 수식 | **PASS** — 1,938.5715 수렴 | 내 결과와 일치 |
 | (4) W-2 반증·심화 | **재현 + 심화 — ALLOWED 8건** (내 5건보다 많다: 경로 미속박이 더 넓다) | 수용 — W-2 범위 확대를 v0.2 요구에 반영 |
 | (4) W-3 확인·심화 | **severity 상향 — `author_submitExtrinsic` 통과 실증** | 수용 — RPC 채널이 변형 계열 extrinsic 제출까지 허용한다는 것. 수정 오더 발행: `rpc()` 메서드 allow-list (CODELI, msg_d1398e779352) |
@@ -152,6 +152,25 @@ OK
 - `proj_17` vis/ 내 0건, `RPC_METHODS` 게이트 구조 확인
 - **잔존(의도된 v0.2 범위):** W-2 params 차원(`state_getStorage` 임의 key, `state_getKeysPaged` 임의 prefix/count — CODELI 관찰 3과 동일) · W-1의 운영자 홈 경로 리터럴은 v0.1.2에서 미변경(transport.py:26 계열 — ODELI 1차 지적분)이며 CODELI가 별도 커밋으로 정리 예외 없이 처리할 것
 - **신규 거버넌스 발견(CODELI 관찰 2, 조치 필요):** `gate_payload()` 가 status `'PASS'`·agent `'CODELI'`·verification `'[VERIFIED]'` 를 고정 출력한다 — **구현자 자체 PASS가 정본 채널에 실리는 구조**다. 호출부 0건이라 현재 실행 결과에는 무영향이지만, 판정 채널 규칙이 필요하다 → GL/OWNER 정책 과제로 등록
+
+## v0.2-1 W-2 경로·params 속박 — JAESUN 재검증 (2026-12-09 14:1x, 기준 `2a1fd47`)
+
+| 항목 | CODELI 보고 | JAESUN 재측정 | 판정 |
+|---|---|---|---|
+| 체인 | `origin/main = 2a1fd47`, 부모 단일 `420d088`, FF | ls-remote `2a1fd47d03c42ef5364a921fd76e8a1f0d76985d` 동일, `merge-base --is-ancestor` yes, `git diff --name-only` = `vis/core/transport.py` · `vis/tests/test_transport.py` **2건뿐**, docs 0건 | **확인** |
+| diff 규모 | +126/−5 · +286/−2 | +412/−7 합계 일치 | **확인** |
+| 테스트 | 46 = 24 + 22 (워커 보고치) | fresh clone `python -m unittest discover -s vis/tests -t .` → **Ran 46 tests / OK** | **재현** |
+| READ_SCOPE | 3건 (호출부 전수 enumeration으로 도출; 오더 예시 5~6과 다름) | 실측: `Session/Validators (plain)` · `Staking/CurrentEra (plain)` · `Staking/ErasRewardPoints (map)` — 근거는 health/rewards 호출부. **오더의 예시 나열은 예시였고, 실호출 집합이 기준이라는 CODELI 판단이 옳다** | **확인** |
+| 속박력 반증 (14 클래스) | 26 probe 우회 0건 (워커 실행) | 내 별도 probe: 미등록 prefix / map 접미 7·9 hex / **접미 없는 prefix 단독** / 단독 suffix / raw hex / 2-arity / 무인자 / dict params / method 대소문자·여백·None / 변형 계열 메서드 / odd length / 내부 여백 / unicode 유사 문자 / bare hex / empty / None·int·list 키 → **전부 PermissionError**, 허용 경로는 ssh 단계 도달(=게이트 통과) | **재현 — 우회 0건** |
+| 정규화 안전성 | docstring: 표기 접음만, 새 경로 금지 | `_canonical_hex`는 `0x`/`0X`·hex 대소문자만 접고, **0X 단독·double prefix·odd length·여백·unicode·bare hex는 DENIED**. 즉 "대문자 허용"은 신규 경로가 아니라 **같은 키의 다른 표기**였다 — 처음 내 기대값 라벨이 틀렸었고 여기 정정 | **확인 (내 probe 오독 시정)** |
+
+**잔존 결함 (CODELI가 범위 밖으로 남긴 4건 — 판정·분류는 나):**
+1. `health.py:33` 의 `except Exception` 이 이번 **거부를 era_note로 삼켜** 출력에서 지운다 → 판독성 결함. **별도 트랜잭션 필요** (V2-1보다 먼저일 수 있음 — 보안 거부가 숨으면 관측 자체가 불가능)
+2. `health.py:3` 미사용 import
+3. 2-arity `getStorage` 호출이 거부됨 — 트리 내 호출부 0건이지만 외부 사용자에게는 **breaking change** (릴리스 노트 필요)
+4. docs의 IPv4·계정 핸들 형태 → **제 영역**: 이번 측정에서 확인된 잔존 1건(BASELINE 내 ODELI endpoint 서술)을 리터럴 없이 일반화 완료. 스캔 재실행 결과 0건
+
+**절차 어긋남 1건 (기록):** CODELI가 OWNER 확인을 받아두겠다면서 같은 턴에 워커 진행 판정을 보내 push가 선행됐다. 확인 창이 실제로 열리지 않은 상태의 advance다. 되돌리기는 shared 리포에서 history rewrite를 의미하므로 **하지 않는다** — OWNER가 이 `kind: map` 허용을 **추인**하거나 **좁히는 후속 커밋**으로만 정리한다 (→ item 22 Needs you).
 
 ## P0-E 화이트리스트 반증 (실측 2026-12-09 11:0x, 격리 worktree, 원격 접촉 0)
 

@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-09 13:4x (KST) · **18차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-09 14:1x (KST) · **19차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **18차 고정**
+## 1. 이 저장소의 파일 — **19차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **27개** (본 문서 제외 **26개**, 총 **138,707 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **27개** (본 문서 제외 **26개**, 총 **161,761 B**):
 
 **내 문서·설정 9개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단 병합) | 399 | `A054E38250378EB5BD007312F77AF41F85C387FE388DDE8F4C9ABE95E5B17965` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (v0.2 착수 상태 반영) | 18,608 | `85E43F38C6DC4E248A8B99248C9CF2139769BCD68687829B2C3105AE00A42DE5` |
+| `docs/BASELINE.md` (v0.2-1 재검증 기록) | 21,848 | `BC6461BDD6A6D8DC1CF97EE3393F6B6110B775FDAF9E42CBFAAFFFF6EB6B6CA8` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
@@ -25,7 +25,9 @@
 
 **15차→16차:** `BASELINE.md` 15,575→17,477 — **v0.1.2 패치 독립 검증 절 추가**: fresh clone `a4f070a`에서 24/24 테스트, allow-list probe로 **W-3 봉합 확인**(`author_submitExtrinsic` 등 7종 DENY, 게이트가 network 이전 발화), `proj_17` 코드 내 0건, vis/ 17파일·blob 매니페스트 재실측, CODELI 관찰 2(gate_payload 자체-PASS 채널)를 GL/OWNER 정책 과제로 등록. CODELI v0.1.2 커밋: `9d94401`(패치) + `a4f070a`(docstring), f288d47에서 fast-forward.
 **16차→17차:** `BASELINE.md` 17,477→18,590 — **ODELI 2차 독립 판정 PASS 기록** (기준 `89f6977`): 24/24, LIVE audit 정상 관측(작동 endpoint로 재실행 — 1차의 endpoint 오기 해소), payout 1,938.5715 수렴, **allow-list 26종 probe 우회 0건(W-3 봉합 독립 확인)**, W-2는 v0.2 합의 범위로 유지. 나머지 문서 불변.
-**17차→18차:** **OWNER가 v0.2 착수를 승인**(우선순위 ① W-2 ② V2-1 ③ UNIT_RATE·traffic) — `PACKAGE.md` 27,496→28,104 (§3.3 아래 승인·트랜잭션 규칙·배정·item 22~24), `BASELINE.md` 18,590→18,608(한계 절 제목에 승인 상태). 이번 측정부터 **상류 코드 파일의 SHA256도 같이 취득**했다: `LICENSE` `B16FCC6B4891132371DB2136F9DEB614893893216037C936E42121510854C2AC` (34,527 B), `vis/core/transport.py` `43D50A296D8926A69D943E02A8F227BADCB4FCF23CCAC0CBF7E40321241F0E8D`, `vis/modules/report.py` `B1FFFB95893B268DE48D2C5CB3CD2AD99D99A95D6C77619D4811A8B7D763CA3E`, `vis/tests/test_transport.py` `6FDE2B71BBE8A5F34FBAB118B3C2227441A049D9A4B85487874274164F7A8D7E` — v0.2-1 기준선 스냅샷으로, CODELI 패치 후 이 값이 움직이는 것으로 변경 범위를 판정한다.
+**17차→18차:** OWNER가 **v0.2 착수를 승인**(① W-2 ② V2-1 ③ UNIT_RATE·traffic) — `PACKAGE.md` 27,496→28,104(승인·트랜잭션 규칙·배정·item 22~24), `BASELINE.md` 18,590→18,608(승인 상태). 이 측정부터 상류 코드 SHA256도 취득(`LICENSE` `B16FCC6B4891132371DB2136F9DEB614893893216037C936E42121510854C2AC`·`vis/core/transport.py` `43D50A296D8926A69D943E02A8F227BADCB4FCF23CCAC0CBF7E40321241F0E8D`·`vis/modules/report.py` `B1FFFB95893B268DE48D2C5CB3CD2AD99D99A95D6C77619D4811A8B7D763CA3E`·`vis/tests/test_transport.py` `6FDE2B71BBE8A5F34FBAB118B3C2227441A049D9A4B85487874274164F7A8D7E`) — 패치 후 이동 폭으로 변경 범위를 판정하는 기준선 스냅샷이다.
+**18차→19차:** CODELI **v0.2-1 push**(`2a1fd47`, 부모 `420d088` 단일·FF·vis 2파일만 변경)에 대한 제 재검증 기록 — `BASELINE.md` 18,608→21,848: 테스트 46/46 재현, READ_SCOPE 3건 실측, 14개 클래스 반증(우회 0건), 정규화 접음 안전성 확인(제 1차 probe의 기대값 라벨 오류를 명시 정정), 잔존 결함 4건 분류, 그리고 docs에서 **공개 IPv4 리터럴 1건 제거**(CODELI 지적 #4, 제 영역). 이번 스캔에서 docs의 IPv4·계정·경로 형태는 0건.
+**v0.2-1 이동폭 실측 (rebase 후 트리 기준, 18차 스냅샷 대비):** `vis/core/transport.py` 4,278→**10,392** (SHA256 `43D50A29…`→`BB1E778AF56BDB32363274E7477C9B070B22B75D62D2E74D0FEE5DEAAE65B794`) · `vis/tests/test_transport.py` 5,379→**19,079** (→`8F3AE5DC5CCE7DB4D40FB87BDDE16E5D051D1275BA215E632F74AEE62155A258`). 나머지 코드 파일은 불변 — 즉 변경이 오더 범위로 좁혀졌다는 증거다.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).
