@@ -1,4 +1,4 @@
-"""Encoding regression tests — every vector is MEASURED ground truth from 12-08/12-09 audits."""
+"""Encoding regression tests ??every vector is MEASURED ground truth from 12-08/12-09 audits."""
 import unittest
 from vis.core.encoding import (twox128, compact, era_from_raw, decode_account, decode_ledger,
                                decode_session_validators, decode_era_reward_points, ss58,
@@ -47,7 +47,7 @@ class TestVectors(unittest.TestCase):
         self.assertAlmostEqual(d["active_agls"], 8.0, places=6)
         self.assertEqual(d["unlocking_count"], 0)
 
-    def test_ss58_identity(self):  # QUIPSTASH(portal) = 5Cb42v(on-chain) proven 12-09
+    def test_ss58_identity(self):  # ss58 derivation vector from public chain data
         self.assertEqual(ss58(QUIPSTACY), "5Cb42v5hQPY6QvEisUPTWmk2KZXnFrkmShtCX5rFZdHXNwQF")
 
     def test_erp_layout(self):

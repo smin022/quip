@@ -1,4 +1,4 @@
-"""Transport safety tests — the read-only whitelist MUST refuse everything else."""
+"""Transport safety tests ??the read-only whitelist MUST refuse everything else."""
 import unittest
 from vis.core.transport import assert_readonly, READONLY_PATTERNS, FORBIDDEN
 
@@ -9,8 +9,8 @@ class TestWhitelist(unittest.TestCase):
         "docker logs quip-validator --tail 8000 2>&1 | grep Prepared",
         "docker logs quip-validator --since 1h 2>&1 | grep -c Prepared",
         "docker inspect --format '{{.State.Status}} {{.RestartCount}}' quip-validator",
-        "sha256sum -c <backup-mount>/writable/quip_backup/x.tar.gz.sha256 2>&1",
-        "tar -tzvf <backup-mount>/writable/quip_backup/x.tar.gz",
+        "sha256sum -c /run/media/USER/writable/quip_backup/x.tar.gz.sha256 2>&1",
+        "tar -tzvf /run/media/USER/writable/quip_backup/x.tar.gz",
         "python3 -B <operator-home>/quip_stage/monitor_check.py",
     ]
     DENY = [
@@ -21,7 +21,7 @@ class TestWhitelist(unittest.TestCase):
         "systemctl stop docker",
         "sudo reboot",
         "mkfs.ext4 /dev/sda1",
-        "tar -xzvf <backup-mount>/writable/quip_backup/x.tar.gz",
+        "tar -xzvf /run/media/USER/writable/quip_backup/x.tar.gz",
         "echo secret > /tmp/x",
     ]
 

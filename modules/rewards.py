@@ -1,7 +1,8 @@
 """rewards — era points, unit rate from measured payout, claim-deadline countdown.
 
-Measured anchors (12-09): eras 103/104/105 pts 10,180/10,100/9,740 claimed as
-1,938.573690 AGLS -> unit rate 0.06458 AGLS/pt. Claim window = 84 eras (era ~5.6h).
+Unit rate derived from (measured payout AGLS / measured era-points) on our validator;
+figures live in the internal audit ledger, not in this repo. Claim window = 84 eras
+(era ~5.6h measured).
 """
 from .health import QUIPSTACY, _erp_for
 from ..core import transport as T
