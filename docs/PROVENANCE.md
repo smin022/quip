@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-09 16:0x (KST) · **28차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-10 00:3x (KST) · **29차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **28차 고정**
+## 1. 이 저장소의 파일 — **29차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **31개** (본 문서 제외 **30개**, 총 **239,015 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **31개** (본 문서 제외 **30개**, 총 **240,285 B**):
 
 **내 문서·설정 9개:**
 
@@ -15,13 +15,13 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`까지 3회 확장) | 740 | `279E7F44BE73170C402D19A2D1E2468AED6AF2ECA1719D62CD412D3247BC0421` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (v0.2-2c-1 검증 + C1/C2/C3 대조군) | 38,371 | `862E7DE1465AFDF2B5F023C8732565B2E669C6801800555700C1089E73506781` |
+| `docs/BASELINE.md` (ODELI 배치 판정 PASS 반영 · 알려진 한계 v0.2 현황화) | 39,641 | `166C0E77868FB1DF9CA955C588E604AA8FE73B384BB436EF4FBCA5674CD640C7` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
 | `vis/README.md` | 1,214 | `D48466EFD02B803620DB13C839D02356890EAF2ACEA60AAF9BB848E180BE598B` |
 
-**상류 소스 18개:** `LICENSE`(AGPL-3.0 전문, 34,527 B) + `vis/` 18개(17개 `.py` — `test_report.py`·`test_alert_claim_filter.py` 신설 — + README.md). **blob SHA-1 매니페스트(v0.2-2b 재실측: alert `6eb63048f6d965f05b14daf7096dc0969b7d1d49`, rewards `2e58a6923ddf92c74a40dc292b564457a58e53f0` 변경, **transport `f364fd8f167ece9b5f8c2cf448ff41f98bd89d57` 무변경**)는 [BASELINE.md](BASELINE.md)가 정본**이다.
+**상류 소스 18개:** `LICENSE`(AGPL-3.0 전문, 34,527 B) + `vis/` 18개(17개 `.py` — `test_report.py`·`test_alert_claim_filter.py`·`test_ledger_schema_binding.py`·`test_reject_telemetry_wiring.py` 신설 — + README.md). **blob SHA-1 매니페스트(v0.2-2c-1 재실측: rewards **`611b5c238db971886172734c3a264d2a0b016f61`**, **transport `f364fd8f167ece9b5f8c2cf448ff41f98bd89d57`·alert `6eb63048f6d965f05b14daf7096dc0969b7d1d49` 5커밋 연속 무변경**)는 [BASELINE.md](BASELINE.md)가 정본**이다.
 
 **15차→16차:** `BASELINE.md` 15,575→17,477 — **v0.1.2 패치 독립 검증 절 추가**: fresh clone `a4f070a`에서 24/24 테스트, allow-list probe로 **W-3 봉합 확인**(`author_submitExtrinsic` 등 7종 DENY, 게이트가 network 이전 발화), `proj_17` 코드 내 0건, vis/ 17파일·blob 매니페스트 재실측, CODELI 관찰 2(gate_payload 자체-PASS 채널)를 GL/OWNER 정책 과제로 등록. CODELI v0.1.2 커밋: `9d94401`(패치) + `a4f070a`(docstring), f288d47에서 fast-forward.
 **16차→17차:** `BASELINE.md` 17,477→18,590 — **ODELI 2차 독립 판정 PASS 기록** (기준 `89f6977`): 24/24, LIVE audit 정상 관측(작동 endpoint로 재실행 — 1차의 endpoint 오기 해소), payout 1,938.5715 수렴, **allow-list 26종 probe 우회 0건(W-3 봉합 독립 확인)**, W-2는 v0.2 합의 범위로 유지. 나머지 문서 불변.
@@ -43,6 +43,8 @@
 
 **27차→28차:** CODELI **v0.2-2c-1 push** = `a9b83ed` (부모 `5fe8da4` 단일·FF, 3 files +317/−2). `BASELINE.md` 36,320→**38,371** — v0.2-2c-1 검증 표 + 대조군 **C3 신설**. 총합 221,511→**239,015 B**, 추적 30→**31**(`vis/tests/test_reject_telemetry_wiring.py` 신설). 코드: `rewards.py` `2d975384…`→**`611b5c238db971886172734c3a264d2a0b016f61`**, `transport.py` `f364fd8f…`·`alert.py` `6eb63048…` **5커밋 연속 무변경**. 제 재측정: fresh clone **Ran 89 tests / OK**, **C2 = 25건 적색**(21+4), **C3(필드만 제거) = 8건 적색**(1+7 — 단언이 필드에 결속되어 있고 약화되지 않음), `<=`/`>=` 4건은 신규 테스트의 예측 출력 문자열로 단언이 아님을 줄 번호로 확인. **측정 순서 교훈:** 처음 셸 때는 제 워크트리가 FF 전이라 추적이 30개(신규 테스트 미반영)였다. FF 후 실측이 31 / 239,015 B이므로, **고정 수치는 원격 선혈에 올린 뒤에만 측정한다.**
 **정정 2건 (자기 기록):** ① 이 표의 `.gitignore` 행이 20차~22차 동안 **399 B / `A054E382…`에 고착**돼 있었다. 파일은 그 사이에 두 번 바뀌었는데(상류 병합→CODELI `claim_ledger.json`→제 `claim_ledger*`) 행을 갱신하지 않은 benim 놓침이다. 규칙 자체의 동작은 매번 새로 측정했으므로 검증 결론은 그대로이고, **표의 수치만 틀렸었다** — 지금 바로잡는다. ② 지난 턴에서 "CODELI가 alert 수정 커밋을 push했다"고 썼으나 **그건 잘못된 읽기**였다: 원격에는 `refs/heads/main = b9468c3` 하나만 있고 그 브랜치 ref는 아직 이 커밋을 가리킨다(수정 커밋 0건, 작업 진행 중). 따라서 v0.2-2b에 대한 검증은 아직 할 대상이 없다.
+
+**28차→29차:** ODELI **배치 독립 판정 PASS**(`msg_2f28d34f7dd8`, 2026-12-10 00:2x, 동결 `a9b83ed` · vis/ `611b5c23…`)를 BASELINE에 기록 — v0.2-2c + 2c-1 단일 판정, 89/89·C2 표준·C3 결속·corrupt→UNKNOWN·순수 tuple 재구성 없음·자선 canary 스캔. **v0.2 코어 ①·② 폐합.** 바뀐 행은 `docs/BASELINE.md` 38,371→**39,641**(판정 절 + 알려진 한계 갱신) 하나뿐, 추적으로는 **코드가 0건**(`git diff --cached --stat` = 1 file, 21+/5−). 총합 239,015→**240,285 B**, 트래킹 31개 그대로. **계측법 변경 기록:** 이번부터 PowerShell `Get-FileHash`가 아니라 **staged index의 blob을 Python으로 읽어** SHA256을 냈다(개행 정규화·리다이렉트 오염이 원천 차단되고, 커밋될 바이트를 그대로 재는 방식). **정정 1건(내 표):** 28차 노트는 "PROVENANCE 12,454→28차 약 13,0xx B"로 적었다. 실측은 **22,670 B**였다 — 27차 테이블 행에 있던 값(12,454)을 28차 크기처럼 인용하고 나머지(13,0xx)는 추정치로 썼다. 합계 규칙이 처음부터 "본 문서 행 제외"였으므로 **표와 총합은 전부 정확하고, 노트 한 줄이 틀렸었다.** 추정치를 표에 적는 실수 자체를 금지한다 — 측정하지 않은 수는 빈칸으로 남긴다.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).

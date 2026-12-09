@@ -268,6 +268,19 @@ ODELI가 별도 기재한 결함 2건 (비차단, v0.2.1 교정 권고):
 
 C2가 기존 서브케이스까지 무너뜨린다는 것은 **스키마 속박이 신규 회귀에만 부하된 게 아니라 v0.2-2의 대장 로더 회귀 3개에도 걸려 있다**는 뜻이고, 이 사실은 CODELI 원보고에 없었다. 동결 트리에서는 **C2를 표준 대조군**으로 ODELI가 한 번 재고, C1은 참조로 남긴다 — 한 트리, 한 판정.
 
+### ODELI 배치 독립 판정 — v0.2-2c + 2c-1 (2026-12-10 00:2x, 동결 `a9b83ed` · vis/ `611b5c23…`) = **PASS**
+
+`msg_7c22541614db` 의뢰 → `msg_2f28d34f7dd8` 회신. 한 트리, 한 판정. 제 재검증 표와 ODELI 판정이
+모순하지 않는다 — 89/89(구성 46+12+11+11+9), C2 표준·C3 결속, 완전일치 단언이
+`ledger_rejected_count`·`ledger_reject_reasons`에 부하됨, corrupt→UNKNOWN, 호출부의 순수 tuple
+재구성 없음, 자선 canary로 자격을 만든 스캔. `transport.py` `f364fd8f…`는 5커밋 연속 무변경.
+
+**v0.2 코어 ①·② 폐합:** ① W-2 경로·params 속박(`2a1fd47`)과 ② V2-1 클레임 레지스트리
+(`7d36903`→`79133c1`→`726bac6`→`a9b83ed`) 전 트랜잭션이 ODELI PASS로 종결. item 24(③)·item 27
+(health 관측성)·item 33(온체인 클레임 읽기, OWNER 판정 대기)만 남는다.
+**교전 규칙:** 판정 PASS는 **판정 시점의 트리**에만 속한다. 이후 push는 새 판정 대상이며
+요약·인용 시 기준 SHA와 판정 대상 파일을 함께 적는다.
+
 ### 관측 정정 2건 (내 쪽)
 
 1. **ref 출처:** `smin022/vis_v022*`는 **원격이 아니라 로컬 브랜치**다. `git ls-remote --heads`는 `refs/heads/main` 하나만 반환하고, `git branch -a`의 `+` 접두는 "다른 워크트리에 체크아웃됨"을 뜻할 뿐 원격 반영을 뜻하지 않는다.
@@ -301,12 +314,15 @@ C2가 기존 서브케이스까지 무너뜨린다는 것은 **스키마 속박�
 단, **현재 배포된 코드가 실제로 부르는 메서드는 전부 읽기다** (실측: `chain_getHeader`, `chain_getFinalizedHead`, `system_health`, `state_getStorage`, `state_getKeysPaged` — 변형 계열 호출 0건). 따라서 이건 **지금 동작하는 위험이 아니라 다음 모듈이 만들 수 있는 문**이다.
 **v0.2 요구:** `rpc()` 에 메서드 allow-list (get/Query/head 계열만) 도입, 그 전에는 새 모듈이 `rpc` 를 직접 호출하지 않는다.
 
-## 알려진 한계 — **v0.2 착수 승인됨 (OWNER 2026-12-09 13:4x)**
+## 알려진 한계 — v0.2 진행 상황 반영 (2026-12-10)
 
-1. 클레임 이력 추적 없음 → 이미 지난 era를 claimable로 **재계상**할 수 있음 (금액 정확도 결함, 1순위). 대상 era 목록은 내부 원장
-2. `UNIT_RATE` 상수 고정 → era 종료 시 자동 재보정 필요
-3. traffic 평균이 윈도우 민감 (3.9↔8.49) → 샘플 크기 병기 필요
-4. alert→스케줄러 미배선 (P0 범위 의도적 제외)
+1. 클레임 이력 추적 — **로컬 대장 갈래로 해소**(`7d36903`~`a9b83ed`, ODELI PASS). 온체인
+   `Staking/Ledger` 직접 읽기는 키 스키마 확장 판정이 남아 item 33 = OWNER 대기
+2. `UNIT_RATE` 상수 고정 — **item 24로 착수(③)**
+3. traffic 평균 윈도우 민감 — **item 24로 착수(③)**
+4. alert→스케줄러 미배선 — **2c-1로 telemetry 배선 완료**(거부 count/reasons가 run() 출력에
+   결속, ODELI PASS). 스케줄러 자체는 P3 범위
+5. (신규) `health.py:33` except가 transport DENIED를 UNKNOWN으로 삼킴 — item 27
 
 ## 인증 문구 (Q가 채운다)
 
