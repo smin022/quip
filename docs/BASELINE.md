@@ -47,7 +47,7 @@
 
 ## 재현 판정 (2026-12-09 11:2x, JAESUN)
 
-**custody 조건:** 아래는 **구현자 측 자체 확인**이다. 조직 헌장상 독립 판정은 ODELI(또는 Q)의 몫이며, **ODELI 1차 판정이 도착했다: HOLD** (2026-12-09 12:5x — 아래 §ODELI 1차 판정 절). 여기의 "PASS"를 독립 인증이나 LIVE 승인으로 읽지 않는다.
+**custody 조건:** 구현자 측 자체 확인(아래)과 **ODELI 독립 판정(2차, PASS — 2026-12-09 13:2x, 아래 §ODELI 판정 절)** 이 모두 있다. 독립 PASS여도 LIVE·배포 승인은 OWNER의 몫이다.
 
 - fresh clone(`b7aca21`) → `python -m unittest discover -s vis/tests -t .` = **Ran 12 tests / OK / exit 0** (재현 12/12)
 - `python -m vis --help` = 정상, 기본값에 내부 엔드포인트 없음 (`QUIP_HOST` env 또는 flag)
@@ -128,6 +128,21 @@ OK
 | 신규 지적 | vis/ 파일 수 16 vs BASELINE 15 불일치 | **계산 차원 차이** — ls-tree 실측 16 = 15 `.py` + README.md; BASELINE 표는 .py blob 매니페스트만 수록. 위 표에서 16개로 정정 |
 
 **종합:** 기능 정확성(디코더·수식·테스트)은 독립적으로도 재현됐다. HOLD의 사유는 (a) LIVE 관측 미달(ODELI endpoint 문제 — 해제 조건: 작동 endpoint로 재실행)과 (b) W-3·W-2 구멍의 존재다. → **처리 순서: CODELI v0.1.2 패치(rpc allow-list + proj_17) → ODELI 재판정(LIVE 포함) → HOLD 해제 여부 결정.**
+
+## ODELI 2차 독립 판정 (2026-12-09 13:2x, 기준 `89f6977`) — **PASS**
+
+1차 HOLD의 해제 조건 두 가지가 모두 충족됐고, ODELI가 재판정했다 (증거: ODELI item 20):
+
+| 항목 | ODELI 2차 결과 | 판정 |
+|---|---|---|
+| (1) 테스트 | **24/24 OK, exit 0** | PASS |
+| (2) **P0-D LIVE audit** — 1차 불가(공개 IP 오기) | **정상 관측**: 5종 RPC + docker 명령으로 체인 읽기 — era 107 · 18.5% · lag 3 · peers 9 · container running · restarts 0 | **PASS** — 시간 경과(내 12:44의 7.9% → ODELI의 18.5%)와 정합 |
+| (3) payout 수식 | era 103-105 재계산 **1,938.5715**, LIVE 관측 데이터와 수렴 | PASS |
+| (4) rpc allow-list 반증 시도 | **26종 probe — 우회 0건** (대소문자·공백·unicode·null·타입 혼입 전부 DENIED) | **PASS — W-3 봉합 독립 확인** |
+| proj_17 | 코드 내 0건 (v0.1.2 제거) | PASS |
+| W-2 (경로·params 미속박) | 존재 확인 — **v0.2 scope로 합의됨** | 열어둠 (의도된 범위) |
+
+**ODELI 경구 그대로: PASS는 LIVE 승인이 아니다.** v0.1.2는 독립 검증을 통과한 제품 기준선이며, 운영 판단·배포 결정은 OWNER에게 있다.
 
 ### v0.1.2 패치 검증 (2026-12-09 13:0x, JAESUN 독립 probe — fresh clone `a4f070a`)
 
