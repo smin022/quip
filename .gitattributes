@@ -1,0 +1,4 @@
+# 개행 정규화 금지
+# PROVENANCE.md 의 바이트 고정표가 유효하려면 워킹트리 bytes == 커밋 blob bytes 여야 한다.
+# git config core.autocrlf 가 켜져 있어도 이 설정이 우선한다.
+* -text

@@ -1,0 +1,144 @@
+# 기준선 대장 — vis v0.1.0 (P0)
+
+**상태: 미인증.** 아래 값은 전부 CODELI 보고에서 옮긴 것이고, 이 저장소에서 재현·재계산한 것이 없다. 재현된 칸만 "확인"으로 바꾼다.
+
+## 식별
+
+| 항목 | 값 | 상태 |
+|---|---|---|
+| 버전 | vis v0.1.0 | 확인 |
+| 공개 정본 커밋 | `b7aca2196b3b4da85decbb438d6b03c8af6ce319` (`origin/main`) | **확인** |
+| 히스토리 | `288d8ca` (P0) → `98e8424` (public-1) → `2000124` (public-2) → `b7aca21` (PUB-1 layout fix) — filter-repo 재작성으로 전 커밋에서 유출 형태 제거 | **확인** |
+| 재작성 전 SHA | `db3d63a8…` / `135c39b` / `54feb89` — 브랜치에서 제거됐지만 **서버가 여전히 SHA로 서빙** (아래 잔존 위험) | 확인 |
+| 파일 수 (공개) | `vis/` 아래 15개 트래킹 파일 | **확인** |
+| 작업 주체 | CODELI (구현) · JAESUN (재작성·배치 수정) | — |
+
+## 커밋된 바이트 매니페스트 (`git ls-tree -r --long b7aca21 -- vis`, 2026-12-09 실측)
+
+| 경로 | bytes | blob SHA-1 |
+|---|---|---|
+| `vis/__init__.py` | 280 | `f027b5ddec8fbcbb59a0a61efa8cdc8c47307f60` |
+| `vis/__main__.py` | 2,083 | `354e50105c022ef231803e73286cc0ce92d54625` |
+| `vis/core/__init__.py` | 0 | `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391` |
+| `vis/core/encoding.py` | 5,456 | `6bb0ffd059ca2e942b6764d3c597bda79045e204` |
+| `vis/core/transport.py` | 3,063 | `7aacd0a5273abcd5181ab9f92c884217b3782e90` |
+| `vis/modules/__init__.py` | 0 | `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391` |
+| `vis/modules/alert.py` | 1,157 | `304bcb8fdcc3c2ba4775545eb03dfa03b56e7588` |
+| `vis/modules/health.py` | 3,039 | `d095ea51382f2b17ca73827dfa45d39f45eb2a06` |
+| `vis/modules/keys.py` | 2,922 | `abcc406b6e1539b09ac86fce226502731159ee4f` |
+| `vis/modules/report.py` | 3,743 | `3f27a293dca1a095ff6958c1d55456fdbba98c0e` |
+| `vis/modules/rewards.py` | 2,273 | `3243ddc5c73fba9a6c52f7916c65b08a7640efb1` |
+| `vis/modules/traffic.py` | 1,396 | `c57141e633aee1c4a47cdd4b2c62ad6d2db0f5ed` |
+| `vis/tests/__init__.py` | 0 | `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391` |
+| `vis/tests/test_encoding.py` | 3,586 | `870a07df613b663b5c4c35fe14719a52b4aa3cfd` |
+| `vis/tests/test_transport.py` | 1,499 | `1021f0bc7d66ff6e35a5b29103b8ddc2d4d9228a` |
+
+**주의 (실측):** blob 크기와 체크아웃 파일 크기가 differs (`vis/__init__.py` 280 vs 286) — 공개 리포에 `.gitattributes`가 없고 이 PC는 `core.autocrlf=true`라 **LF가 CRLF로 변환된 채 체크아웃**된다. 내 문서 커밋의 `.gitattributes`(`* -text`)가 함께 들어가면 이 지점이 해소된다. **기준선으로 삼을 값은 blob SHA-1**이다 (서버 바이트에 고정).
+
+## 잔존 위험 (OWNER 조치 필요)
+
+`git fetch --depth=1 origin db3d63a8…` 및 `…54feb89…` **성공** → 강제 push는 브랜치 ref만 고쳤고, **GitHub은 고아 객체를 GC 전까지 SHA로 계속 서빙**한다. 그 커밋에서 유출 형태 5건이 실제로 재검출됐다. 재작성으로 없앨 수 있는 것이 아니라 **서버 측 expunge**(GitHub 지원 요청) 또는 **리포 삭제·재생성**이 필요하다.
+
+## 로컬 파일 SHA256
+
+위 표의 blob SHA-1이 정본 식별자다. SHA256은 워킹트리 개행 상태에 따라 달라지므로(실측: 280→286 B 차이), **SHA256을 쓰려면 어느 체크아웃에서 측정했는지(저장소 바이트 vs 로컬 CRLF)를 함께 적어야 한다.** 아래 재현은 모두 fresh clone의 체크아웃에서 수행했다.
+
+## 재현 판정 (2026-12-09 11:2x, JAESUN)
+
+**custody 조건:** 아래는 **구현자 측 자체 확인**이며 독립 검증이 아니다. 조직 헌장상 독립 판정은 ODELI(또는 Q)의 몫이고, 그 판정문은 아직 없다. 여기의 "PASS"를 독립 인증이나 LIVE 승인으로 읽지 않는다.
+
+- fresh clone(`b7aca21`) → `python -m unittest discover -s vis/tests -t .` = **Ran 12 tests / OK / exit 0** (재현 12/12)
+- `python -m vis --help` = 정상, 기본값에 내부 엔드포인트 없음 (`QUIP_HOST` env 또는 flag)
+- 전 커밋 스캔(`288d8ca 98e8424 2000124 b7aca21`) = 유출 형태 **0건**
+- **미재현:** LIVE audit 수치 대조·payout 독립 재계산 → 운영 서버 접촉이 필요해 승인 없이 실행하지 않았다 (P0-D·P0-F 대기)
+
+## 테스트 — **재현 완료 (2026-12-09 10:5x, JAESUN 실측)**
+
+검증 대상: `origin/main` = `54feb892f6f67aaa7c8119e323547be306a3b0ba` (fetch 후 격리 detached worktree, 내 작업트리와 무관). 런타임: Python 3.12.10.
+
+| # | 테스트 ID (실제 수집명) | 결과 |
+|---|---|---|
+| 1 | `test_encoding.TestVectors.test_ss58_identity` | ok |
+| 2 | `test_encoding.TestVectors.test_era_raw_u32` | ok |
+| 3 | `test_encoding.TestVectors.test_compact_mode3_quirk` | ok |
+| 4 | `test_encoding.TestVectors.test_account_key_concat` | ok |
+| 5 | `test_encoding.TestVectors.test_decode_account_baseline` | ok |
+| 6 | `test_encoding.TestVectors.test_decode_ledger_baseline` | ok |
+| 7 | `test_encoding.TestVectors.test_erp_layout` | ok |
+| 8 | `test_encoding.TestVectors.test_session_validators_decode` | ok |
+| 9 | `test_encoding.TestVectors.test_storage_key_shape` | ok |
+| 10 | `test_encoding.TestVectors.test_twox128le_system` | ok |
+| 11 | `test_transport.TestWhitelist.test_allow` | ok |
+| 12 | `test_transport.TestWhitelist.test_deny` | ok |
+
+```
+Ran 12 tests in 0.068s
+OK
+```
+**재현 판정: 12/12 PASS (exit 0)** — 단 아래 배치 조건에서.
+
+### PUB-1 (결함): 공개된 리포는 그 자체로 테스트가 돌아가지 않는다
+
+같은 커밋, 세 가지 실행:
+
+| 배치·명령 | 결과 |
+|---|---|
+| 리포 루트에서 `-s vis/tests -t .` (CODELI 보고의 원본 명령) | `ImportError: Start directory is not importable: 'vis/tests'` — **그 디렉터리가 없다** |
+| 리포 루트에서 `-s tests -t .` (실제 트리 반영) | `Ran 2 tests ... FAILED (errors=2)` — `ModuleNotFoundError: No module named 'vis'` |
+| 코드를 `vis/` 패키지 아래에 두고 상위에서 `-s vis/tests -t .` | **`Ran 12 tests ... OK`** |
+
+**진단:** `ls-tree` 실측 — 공개 트리는 `__main__.py`·`core/`·`modules/`·`tests/` 가 **리포 루트에 평탄화**돼 있다. 그런데 테스트는 `from vis.core.encoding import ...` 로 **`vis.` 패키지를 import** 한다. 즉 push 과정에서 `vis/` 접두가 빠지면서 **코드는 온전하지만 import 경로가 깨졌다.** 결과: 공개 저장소를 clone한 사람은 자체 테스트를 실행할 수 없고, README에 적힌 `python -m vis audit` CLI도 성립하지 않는다.
+
+**수정:** 패키지를 `vis/` 아래로 되돌린다 (내부 정본 `db3d63a`의 레이아웃이 그 형태였다). 그러면 테스트·CLI·README가 동시에 맞는다. **이걸 고쳐야 P1("외부가 설치·실행 가능한 저장소")이 성립한다.**
+
+## 보고된 실측 수치 (독립 재계산 대기)
+
+| 항목 | 보고 | 재현 |
+|---|---|---|
+| LIVE audit | **공개 리포에 수치를 적지 않는다** — measured figures live in the internal ledger (비공개 운영 원장). 재현 시 원장 참조로 대조 | 미재현 |
+| payout 독립 재계산 | 재계산값과 온체인 지급값의 **오차 존재 여부**만 여기서 다룬다. 금액 자체는 내부 원장. 판정 기준: 오차가 재현 가능하면 확인, 못 하면 미검증 | 미재현 |
+| 화이트리스트 우회 시도 | docker inspect 템플릿 오버레이, twox64 해시 누락, tar -tzvf 구멍 — 테스트가 제품 전에 검출 | 미재현 |
+| 서버 변경 / 트랜잭션 / 키 수신 | 0 / 0 / 0 | 미재현 |
+
+## P0-E 화이트리스트 반증 (실측 2026-12-09 11:0x, 격리 worktree, 원격 접촉 0)
+
+`assert_readonly()` 에 문자열을 직접 넣어 시험했다. 네트워크·ssh 호출 없이 판정 함수만 실행했다.
+
+### 차단이 확인된 것 (12/12 거부)
+
+`docker restart` · `docker stop` · `mkfs.ext4` · `sudo rm -rf /` · `tar -xzvf` · `echo >> /etc/hosts` · `curl -X POST http://external` · `sed -i` · `chmod 777` · `truncate -s 0` · `systemctl stop` · `reboot` → **전부 PermissionError**.
+주입 시도도 전부 거부: `; ` chaining, `&&` 후속 명령, 파이프 뒤에 명령 추가. **fail-closed 동작 확인** — CODELI가 보고한 transport 3 테스트의 DENY 결과는 실측 재현된다.
+
+### W-1 — 공개 tip에 내부 계정 문자열이 남았다 (중요도: 상)
+
+`54feb89`(tip) 스캔에서 **운영자 계정명을 포함한 절대경로 문자열 3곳**이 검출됐다: `core/transport.py` 의 whitelist 패턴 1곳, `tests/test_transport.py` 2곳 (허용 케이스 1·거부 케이스 1).
+**왜 안 지워졌나:** 보고된 tip 스캔 패턴은 사설망 IP 접두 / 백업 마운트 경로 / 계정명@형식 / 지급 금액 네 가지였다. **운영자 홈 디렉터리 형태는 그 패턴 집합에 들어 있지 않아 통과했다.** → "tip CLEAN" 주장은 재현되지 않는다. 스캔 패턴 자체를 검증해야 하는 사례다.
+(이 문서에는 해당 문자열을 옮기지 않는다 — 옮기면 여기가 새 유출 지점이 된다.)
+
+### W-2 — whitelist가 "모양"은 묶지만 "경로"는 묶지 않는다 (중요도: 중)
+
+다음은 **허용**된다 (실측 ALLOWED): `/etc/shadow` 디렉터리 목록, `/root/.ssh/*` stat, `/etc/shadow` 대상 `sha256sum -c`, `/etc/passwd` 대상 `tar -tzvf`, `/root` 의 `ls -ld`.
+패턴이 명령 형태만 검사하고 **경로 허용범위(root jail)를 검사하지 않기** 때문이다. 운영 호스트에서 읽기 전용이라도 **민감 파일의 존재·크기·modified 시각을 탐색**하는 데 쓸 수 있다. `find` 패턴은 `-name \w+`라 점으로 시작하는 디렉터리(`.ssh`)만 우연히 막는다 — 의도된 경계 차단이 아니다.
+**v0.2 요구:** 허용 경로를 접두사 allow-list(예: 백업 디렉터리·docker 인스펙트 대상)로 제한.
+
+### W-3 — RPC 채널은 read-only가 "관례"다 (중요도: 상, 설계)
+
+`rpc(host, method, params)` 는 **method 이름을 전혀 검사하지 않는다** (실측: 필터 없음, 시그니처 `(host, method, params=None, timeout=25)`). 셸 명령 문자열은 whitelist에 묶인 localhost POST 로 고정이라 `assert_readonly` 를 통과한다. 즉 **read-only 보장은 셸 채널에서 강제되고, RPC 채널에서는 호출자의 양식에 의존**한다.
+단, **현재 배포된 코드가 실제로 부르는 메서드는 전부 읽기다** (실측: `chain_getHeader`, `chain_getFinalizedHead`, `system_health`, `state_getStorage`, `state_getKeysPaged` — 변형 계열 호출 0건). 따라서 이건 **지금 동작하는 위험이 아니라 다음 모듈이 만들 수 있는 문**이다.
+**v0.2 요구:** `rpc()` 에 메서드 allow-list (get/Query/head 계열만) 도입, 그 전에는 새 모듈이 `rpc` 를 직접 호출하지 않는다.
+
+## 알려진 한계 (v0.2 요구사항 — 상세 §3.3)
+
+1. 클레임 이력 추적 없음 → 이미 지난 era를 claimable로 **재계상**할 수 있음 (금액 정확도 결함, 1순위). 대상 era 목록은 내부 원장
+2. `UNIT_RATE` 상수 고정 → era 종료 시 자동 재보정 필요
+3. traffic 평균이 윈도우 민감 (3.9↔8.49) → 샘플 크기 병기 필요
+4. alert→스케줄러 미배선 (P0 범위 의도적 제외)
+
+## 인증 문구 (Q가 채운다)
+
+```
+검증 대상: 커밋 ____________ / 파일 ____________ 매니패스트
+재현 결과: ____________
+판정: PASS / HOLD  —  판정자 Q, 일시 ____________
+본 판정은 LIVE·공개 승인이 아니다.
+```

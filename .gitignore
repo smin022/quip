@@ -1,3 +1,30 @@
 __pycache__/
 *.pyc
 out/
+
+# secrets and operator material — never commit these (added by the docs pass, see docs/OPERATIONS.md)
+*.key
+*.pem
+*.p12
+*.pfx
+*.kdbx
+id_*
+*.sr25519
+*.ed25519
+*mnemonic*
+*seed*
+*.env
+.env*
+secrets*
+known_hosts*
+# backup archives may contain rotated keys per generation
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.sha256
+checksums*
+# local audit output beyond out/
+reports/local/
+*.jsonl
+

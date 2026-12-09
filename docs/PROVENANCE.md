@@ -1,0 +1,112 @@
+# PROVENANCE — 문서 출처·해시 대응표
+
+**고정 시점:** 2026-12-09 11:4x (KST) · **11차 고정 (최종)** · 계측: PowerShell `Get-FileHash -Algorithm SHA256` · **사본은 측정 전에 동기화했다**
+**유효 범위:** 아래 9개 바이트 (본 문서 제외). **본 문서 해시는 자기 참조라 기록하지 않는다.**
+
+## 1. 이 저장소의 파일 (본 문서 제외 9개, 총 57,979 B) — **11차 고정**
+
+| 파일 | bytes | SHA256 |
+|---|---|---|
+| `.gitattributes` | 224 | `610F32737B3629EDA6E43CE503AE615E72425F96FE516C956D34548E316D7FC0` |
+| `.gitignore` | 519 | `941E984EE965C16296A2E5330AE3B99668A27F1F1C1E857FF13700F05F37E5C9` |
+| `README.md` | 3,238 | `D641D2D42416E904BE3217E5439C63C3EC21066BC6FC8B9DF23AA2BF903F1CEA` |
+| `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
+| `docs/BASELINE.md` | 11,577 | `E204C238DA03721041F8490E174049445E47D9E73663BA6E9D8026E9DBAED784` |
+| `docs/GATES.md` | 8,829 | `46429583BA945DB72ABDEB8AA485297B826834BA4A52138227D80CF4B05FA42F` |
+| `docs/OPERATIONS.md` | 2,655 | `26ACF025183859718578FC7616F99B9E837E4F276C4A67A10533661E2333E9A0` |
+| `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 27,496 | `81C755657D9B7718A825DB0258479C6E4BCDEB8A5CCB5078E54A4790BBB9DDB9` |
+| `vis/README.md` | 1,214 | `D48466EFD02B803620DB13C839D02356890EAF2ACEA60AAF9BB848E180BE598B` |
+
+**10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 (blob 매니페스트·재현 판정·잔존 위험) · `GATES.md` 8,754→8,829 (5차 갱신 헤더) · `PACKAGE.md` 26,687→27,496 (§8 4버킷 재판정, G-12 신설) · `vis/README.md` 1,182→1,214 (자리표시자 → 실제 패키지 안내). 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
+**P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).
+
+**6차→7차로 바뀐 행:** 게이트 표 자체를 실측 상태에 맞춤 — `GATES.md` 4,951→5,040 (표제 G-1~G-11 정정, "차단됨" 오타 교정, G-1 상태를 "URL 수신·코드 미수신"으로, 헤더를 4차 갱신으로) · `PACKAGE.md` 25,635→26,307 (위험 R9·R10 추가: 공개 리포 전제 오류, 인증 도구≠방화선).
+
+**5차→6차로 바뀐 행:** 원격 리포가 **PUBLIC**으로 실측된 사건 기록 — `README.md` 2,956→3,177 (원격 후보 행) · `GATES.md` 2,818→4,951 (G-4 차단 + 대조군 probe 표). `PACKAGE.md`·`OPERATIONS.md`·`ACQUISITION.md`·`BASELINE.md`·`.gitignore`·`.gitattributes`·`vis/README.md` 는 변화 없음(해시 재확인).
+
+**4차→5차로 바뀐 행:** push 블로커 오기 정정 — 다른 사내 리포에 대한 자격증명 없는 `git ls-remote` 가 성공해 **git HTTPS transport(GCM)가 `gh` 와 별개로 유효**함이 확인됐다 (참조 리포명과 SHA는 내부 원장에 있다). `README.md` 2,834→2,956 · `GATES.md` 2,659→2,818 · `PACKAGE.md` 25,164→25,635.
+**3차→4차:** `.gitattributes` 추가(224 B). 이유 — 전역 `core.autocrlf=true` 실측. 이 설정이 없으면 `git add` 가 LF→CRLF 정규화를 적용해 **커밋 blob과 워킹트리 바이트가 달라지고**, 아래 §4의 blob 기준 대조와 이 표가 동시에 무너진다. `* -text` 로 금지 후 `git check-attr text -- README.md` → `text: unset`, 재스테이징 시 경고 0건으로 확인.
+
+## 2. 각 문서의 출처 (CODELI 질문 ④ — things_to_do 030/026-029 사본이 아니다)
+
+| 문서 | 원천 | 코드·원본 파일 인용 여부 |
+|---|---|---|
+| `QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | OWNER 오더 `QUIP-DEV-AUTOFLOW-001` 원문(채팅) + CODELI P0 완료 보고 원문(채팅) + 이 PC 실측 출력 | **CODELI 트리 파일 0개 읽음** (경로 미확인) |
+| `ACQUISITION.md` | 위 패키지의 §4 P0-A/B + §5.2 를 절차로 분리한 것 | 동일 |
+| `BASELINE.md` | CODELI **보고 텍스트**에서 옮긴 수치 + 미재현 칸 | 수치 출처 = 채팅 보고. 파일 무접촉 |
+| `GATES.md` | 패키지 §5.3 게이트 표 + OWNER 결정 필요 항목 | 파일 무접촉 |
+| `OPERATIONS.md` | OWNER 오더 §5 원문 10개 절 + 패키지 §3.2 | 파일 무접촉 |
+| `README.md` · `vis/README.md` · `.gitignore` | 위에서 도출 | 파일 무접촉 |
+
+**실측에 쓴 원천 (재현 가능):** `orca bot list` · `orca repo list` · `orca worktree ps --since 7d` · `orca bot connectors` · `cargo --version`(exit 1) · `python --version`(3.12.10) · `git --version`(2.55.0.windows.5) · `git config --get user.name/email`(공백) · `git check-ignore -v`(8/8 매칭) · `git for-each-ref`(0행) · `git rev-list --count --all`(0)
+
+## 3. 사본 관계 (실측)
+
+| 원본 | 사본 | 해시 / bytes | 판정 |
+|---|---|---|---|
+| `.orca\bots\jaesun\QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | `quip\docs\QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 양쪽 `96B950BD6D4485AC04DDD842DB5C2BFF4FE48B3FE3BCF02AB5073F1CE7E8D126` / 26,687 | **동일 바이트 (해시 재기 전에 동기화 후 실측)** |
+
+**정본 방향:** `C:\Users\user\quip\docs\` 가 정본. 봇 홈의 것은 작업 사본이며, 수정은 repo 쪽에서만 하고 repo→홈 단방향으로 복사한다.
+
+**같은 사고가 2회 반복됐고, 3회차는 예방했다.** 1차 고정에서 두 부는 `1617BDE1…`/23,652 B로 같았다. (1) repo 쪽만 §2.2·§3.4를 개정하고 홈을 안 갱신해 갈라졌고(25,164 vs 23,652), 재복사로 `A9B027B6…` 동일성을 되찾았다. (2) push 블로커 정정으로 repo만 다시 바뀌어 같은 갈라짐이 재발(25,635 vs 25,164)해 다시 재복사·재확인했다. (3) 이번 R9·R10 개정에서는 **해시를 재기하기 전에 복사를 먼저** 실행해 갈라짐이 생기지 않았다 — 순서를 바니 사고가 안 난다. 방향은 항상 "정본이 앞서감"이었다. 결론: **개정 → 동기화 → 재계측이 한 세트이고**, 이 세트가 §1 표를 7번 다시 고치게 만든 이유다(살아있는 트리에서 해시를 인용하는 비용).
+
+## 4. CODELI `vis/` 원본 해시 — **미수신**
+
+`BASELINE.md` 의 파일별 SHA256 표가 비어 있는 이유는 미루기가 아니라 **받을 수단이 없어서**다. `db3d63a8…` 은 커밋 객체의 해시이지 파일 content의 해시가 아니다. 대조표는 다음 한 번의 출력으로 완성된다 — CODELI 측 vis 리포에서:
+
+```
+git -C <vis repo> cat-file -t db3d63a8d1ab269ee63f7004202a1f255e852df9
+git -C <vis repo> ls-tree -r --long db3d63a8d1ab269ee63f7004202a1f255e852df9 -- vis
+```
+`ls-tree` 는 작업트리 편집과 무관하게 **커밋된 바이트**의 blob SHA를 주므로, 살아있는 트리의 해시보다 기준선으로 안전하다. 출력을 받으면 나는 같은 커밋에서 `git hash-object`로 재계산해 BASELINE.md에 대응표를 채우고, 그 뒤 Q가 파일을 재현한다.
+
+## 5. git 상태 (2026-12-09 실측, 질문 ①·②·⑤ 대응)
+
+**커밋 전 (문서 골격 확정 시점):**
+
+| 검사 | 출력 | 뜻 |
+|---|---|---|
+| `git for-each-ref` | **0행** | `refs/heads/*` 없음 (unborn `main`), **`refs/orca/checkpoints/*` 없음** |
+| `git rev-list --count --all` | `0` | 도달 가능한 커밋 0개 |
+| remote | 0건 | push 대상 없음 |
+| `git config --get user.name` (전역) | 공백 | → G-11 승인 후 **repo-local만** `smin022` 설정 |
+
+**주의해서 적는다:** "커밋 0건"은 위 두 실측으로 성립한다. Orca는 에이전트가 커밋하지 않아도 `refs/orca/checkpoints/<session>/turn-<id>` 체크포인트 커밋을 자동 생성한 전례가 있으므로(OPEN INTERIOR에서 관측), **"브랜치 커밋 0건"이라고만 말하면 부족하고 그 ref까지 0행임을 확인한 뒤에** 이 문구를 쓴다. `C:\Users\user\quip` 는 미충전이었다.
+
+**커밋 후 (2026-12-09 10:00 KST):** 1차 커밋 `9dc019aa6534d50a62d4fb242327c49177b1af8a` (`main`, 10 files / 674 insertions, author `smin022 <smin022@users.noreply.github.com>`, trailer `Executing-by: JAESUN (ORCA delegate)`). 워크트리 클린(`status --porcelain` 0행). remote 0건·push 0건 유지 — push 는 GitHub Private 리포 생성과 함께 **G-4 범위**다.
+>
+> 이 문서는 1차 커밋의 일부 버전을 담지 못한다(자기 해시 문제). 그래서 **1차 커밋의 SHA는 이 문서가 아니라 2차 커밋이 기록**한다 — 자기 참조를 피하는 표준적인 순서다. 재현:
+> ```
+> git -C C:\Users\user\quip log --oneline
+> git -C C:\Users\user\quip show --stat --format=fuller 9dc019aa
+> ```
+
+**CODELI 측에 되돌아가는 요구 1건:** "우리 `vis/` 는 금고 그대로"라는 무결성 주장도 같은 검사로 완전해진다 — CODELI vis 리포에서 `git for-each-ref`(체크포인트 ref 유무)와 `git status --porcelain`(작업트리 청정도) 출력을 남기면, 후일 P0 코드를 인도할 때 "그때 그 바이트"임을 다투지 않는다.
+
+## 6. GitHub 원격 자격 probe (2026-12-09 10:1x, 읽기 전용)
+
+| 명령 | 출력 | 해석 |
+|---|---|---|
+| `set GIT_TERMINAL_PROMPT=0&& git ls-remote https://github.com/smin022/quip` | exit 0, 0행 | 존재하되 ref 없음 = **빈 리포** |
+| `git ls-remote https://github.com/smin022/zz-nonexistent-control-9f3a` | exit 128, `Repository not found` | 대조군: 없음은 128로 구분된다 |
+| `Invoke-RestMethod https://api.github.com/repos/smin022/quip` (토큰 없음) | `private=False visibility=public size=0 default_branch=main created=2026-12-09T01:09:53Z` | **공개** |
+| `Invoke-RestMethod https://api.github.com/repos/octocat/Hello-World` | `private=False visibility=public` | 대조군: 200/public의 기준값 |
+| `git -C C:\Users\user\quip remote -v` | 0행 | 원격 미연결 → 실수 push 경로 자체가 없음 |
+
+**기록할 교훈 (내 이전 서술의 오류):** 나는 "push에는 OWNER의 `gh auth login`이 필요하다"를 안전장치처럼 적었다가, 같은 턴에 `ls-remote` 성공으로 그것을 정정했다. **인증 도구의 부재를 안전층으로 착각하면 안 된다** — 방화선은 승인 게이트뿐이고, 실제로 이번에는 "Private일 것"이라는 또 다른 전제가 무너졌다. 그래서 이번 probe는 항상 대조군(없는 리포 128 / 공개 리포 200)과 리포 자신의 `private`·`visibility` 필드를 같이 본다.
+
+## 7. fetch한 upstream 체인과 유출 잔존 (2026-12-09 10:4x, 읽기 전용)
+
+§6의 "원격 미연결"은 **이 시점에서 무효**다 — OWNER의 "의도된 공개·push 승인"을 받은 뒤 `git remote add origin` + `git fetch origin` 을 실행했다 (push 0건, 내 작업트리 미변경).
+
+| 항목 | 실측 |
+|---|---|
+| `origin/main` | `54feb892f6f67aaa7c8119e323547be306a3b0ba` |
+| `git rev-list --count origin/main` | **3** |
+| 체인 | `db3d63a` (P0 원본) → `135c39b` (env 플레이스처·공개 README·AGPL-3.0·runtime 산출물 추적 제외) → `54feb892` (지급 실금액·내부 경로 제거) |
+| 스캔을 `54feb892` 에 대해 | **0건** — tip은 깨끗함 |
+| 같은 스캔을 **`db3d63a`** 에 대해 | **10건 검출** — `README.md:15`·`__main__.py:19`(호스트 사용자명+사설망 IP 기본값), `modules/keys.py:12`·`tests/test_transport.py:12,13,24`(백업 마운트 경로), `out/audit_20261209.md:1,6,9,24,25`(감사 timestamp·블록 높이·lag·포인트·순위·authoring·era 테이블·claimable 추정액) |
+| 노출 지표 (토큰 없는 API) | `forks=0 · network_count=0 · stargazers=0 · open_issues=0 · pushed=2026-12-09T01:23:05Z` |
+| 접근 여부 | **UNKNOWN** — 접근 로그는 자격 없으면 확인 불가. "아무도 못 봤다"는 주장하지 않는다 |
+
+**핵심 사실:** sanitize가 후속 커밋에서 이뤄졌으므로 **tip만 깨끗하고 히스토리는 원래 값을 그대로 갖고 있다**. `db3d63a`가 이 공개 리포의 루트이므로 clone 또는 raw 경로로 되살아난다. 따라서 내 문서를 descendant push 하기 전에 **히스토리를 어떻게 처리할지**가 먼저 결정되어야 한다 → [GATES.md](GATES.md) INCIDENT 절.

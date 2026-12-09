@@ -1,0 +1,77 @@
+# OWNER 승인 게이트 G-1 ~ G-11
+
+**현재 (2026-12-09 11:3x, 5차 갱신): G-1 완료(vis 코드 공개 정본에 존재·재현됨) / G-2·G-6·G-11 승인 실행 / G-4 push 실행됨 — 단 서버 expunge 잔존 / PUB-1·W-1 해결 / 미승인 = G-3·G-5·G-7·G-8 / 기본 거절 = G-9·G-10.** 이 표의 "상태" 칸이 바뀌기 전에는 해당 행의 execution 이 없다.
+
+| 게이트 | 내용 | 승인 시 열리는 작업 | 상태 |
+|---|---|---|---|
+| **G-1** | vis/ 소스 소재 인도 | P0-A~F (인수·재현·독립검증 착수) | **완료 — 코드가 `origin/main = b7aca21` 에 있고(15 파일), fresh clone에서 12/12 재현 성공.** 매니페스트는 BASELINE.md |
+| **G-2** | 개발 정본 호스트 결정 | P1-E CI, P1-A 구조 확정 | **정정 2026-12-09 — 최초 "GitHub Private 정본" → OWNER가 `smin022/quip` 를 의도된 공개로 확인. 이 리포 = 정본이면서 공개** |
+| **G-3** | Rust 도구체계 설치 (`cargo` 미설치 실측) | P2-A~E | 미승인 (이 PC 변경) |
+| **G-4** | 실제 공개·push | P1 실행 → 외부 가시화 | **실행됨 2026-12-09 11:2x — 재작성 히스토리를 force-push (`54feb89… → b7aca21`), 전 커밋 스캔 0건. 잔존: 서버가 옛 커밋을 SHA로 여전히 서빙 → expunge 필요** |
+
+## 실측 차단 (2026-12-09 10:1x) — 원격 리포가 공개다
+
+OWNER가 G-1의 답으로 준 `https://github.com/smin022/quip` 를 자격증명 없이 probe했다:
+
+| 검사 | 출력 | 뜻 |
+|---|---|---|
+| `git ls-remote https://github.com/smin022/quip` | exit **0**, 출력 0행 | 리포 **존재**, ref **0개** = **빈 리포** |
+| `git ls-remote https://github.com/smin022/zz-nonexistent-control-9f3a` (대조군) | exit **128** `Repository not found` | 없는 리포는 128로 떨어진다 → 위의 0은 "존재"의 증거 |
+| REST `api.github.com/repos/smin022/quip` (토큰 없이) | **200** · `private=False visibility=public size=0 default_branch=main created=2026-12-09T01:09:53Z` | **공개 리포** |
+| REST `api.github.com/repos/octocat/Hello-World` (공개 대조군) | 200 · `private=False visibility=public` | "200 = public" 판정의 기준 |
+| `git -C C:\Users\user\quip remote -v` | **0행** | 로컬에 원격 미연결 — 실수 push 불가 |
+
+**판정:** G-2 결정("GitHub **Private** 정본")에 이 리포는 맞지 않는다. 지금 여기에 push 하면 이 문서들의 **운영 수치(블록 높이·포인트·순위·지급 추정)와 백업 세대의 키 보유 사실**이 즉시 공개되고 검색엔진에 색인될 수 있다. 수치의 실제 값은 이 리포가 아니라 비공개 운영 원장에 있으며, P1-D(비밀 스캔)를 통과하기 전에는 되돌릴 수 없는 종류의 손해다.
+
+**그래서 하지 않은 것:** 원격 연결 0·push 0·GitHub 쓰기 0. 읽기 probe만 실행했다.
+
+**해제 조건 (OWNER 조치 1개):** GitHub → `smin022/quip` → Settings → General → Danger Zone → **Change visibility → Private**. 끝나면 알려주세요. 그 다음에야 remote 를 붙이고 초기 push 를 한다 (push 자체는 G-4 승인으로 별도 취급). 또는 새 Private 리포 URL 을 주시면 그쪽으로 붙인다.
+
+**P0 코드는 여전히 없다:** `size=0`·ref 0개 = vis/ 소스가 그 리포에 없다. G-1의 답은 "저장소 위치"였지 "소스 인도"가 아니었다. P0-A~F는 여전히 코드(또는 `git ls-tree` 매니페스트) 수신 전까지 대기다.
+
+## INCIDENT (2026-12-09 10:3x) — 공개 히스토리에 내부 운영 데이터 잔존
+
+**사실:** 원격에 fetch한 체인은 `db3d63a → 135c39b → 54feb892` (rev-list 3, `origin/main` = `54feb892`). CODELI의 sanitize는 **135c39b·54feb892 에서** 이뤄졌다. 문제는 `db3d63a` 가 **이 공개 리포의 루트 커밋**이라는 점이다. `git grep` 실측으로 `db3d63a` 트리에 아래가 남아 있음을 확인했다 (값은 인용하지 않고 종류만 적는다):
+
+| 위치 | 남은 것 |
+|---|---|
+| `README.md`, `__main__.py` | 운영 호스트의 **사용자명 + 사설망 IP** 기본값, RPC 접속 방식 |
+| `modules/keys.py`, `tests/test_transport.py` | 백업 디스크 **마운트 경로**(사용자명 포함) |
+| `out/audit_20261209.md` | **LIVE 감사 산출물 전체** — 블록 높이·lag·동료 수·포인트·순위·15분 authoring·era 테이블·**지급 추정액**·감사 timestamp |
+
+**왜 지워지지 않는가:** 후속 커밋에서 값을 빼면 **tip만 깨끗해진다**. 히스토리의 blob은 그대로 도달 가능하므로, clone 하거나 `db3d63a` 경로로 원 파일을 읽으면 나온다. `git rm` / 후속 scrub 은 과거를 고치지 않는다.
+
+**확산 지표 (실측):** `forks=0 · network_count=0 · stargazers=0 · open_issues=0`. push 시각 `2026-12-09T01:23:05Z` (10:23 KST). **지금 시점까지 fork 확산은 관측되지 않았다** — 다만 접근 로그는 자격 없이 확인할 수 없으므로 "누가 봤는지"는 **UNKNOWN**이다. 없었음을 주장하지 않는다.
+
+**내 행동:** push 하지 않았다. `remote add origin` + `fetch` 는 읽기 전용이라 부작용이 없지만, 이 상태로 내 문서를 descendant push 하면 **유출이 정본 히스토리에 굳어지는 판에 참여**하게 된다. 내 문서의 운영 수치는 A7 기준으로 일반화했고, 아래 스캔에서 0건이다.
+
+**내 문서 A7 스캔 (재현 가능):**
+```
+git -C C:\Users\user\quip grep -nE "192\.168|media/sung|sung@|1938\.57|1,938|365,?783|5,?720 ?pts|rank ?#1|best=|peers=|22:57|0\.0022|era 10[0-9]|open-interior|a84c7fa" -- . ":(exclude)docs/GATES.md"
+```
+결과 **0건**. 제외 없이 돌리면 1건이 잡히는데, 그것은 이 스캔 명령 텍스트 자기자신(`docs/GATES.md:50`)이지 유출 값이 아니다 — 패턴 목록을 문서에 적으면 unavoidable 이므로 위처럼 제외하고, 제외 대상이 숨기는 것이 없는지 한 번 더 눈으로 확인한다.
+**일반화 전 실측은 12건**이었다: README 1·PACKAGE 5·GATES 1·BASELINE 3·PROVENANCE 1·OPERATIONS 1. 운영 수치는 "내부 원장" 참조로 바꾸고, 사내 다른 리포의 이름·SHA도 여기서 제거했다.
+
+**OWNER 결정 필요 — 수정 방법 1개:**
+1. **리포 삭제 후 재작성 (권장)** — `54feb892` 트리만 단일 root 커밋으로 새 리포에 올리고 구 리포를 삭제·재생성. 커밋 3개뿐이라 비용 최소, 유출 경로를 원천 차단. GitHub 지원에 구 리포 완전 제거를 요청할 수 있다.
+2. **히스토리 rewrite + force push** — `git filter-repo` 등으로 db3d63a 를 깨끗한 루트로 재작성. 가능하지만 GitHub 캐시·피드에 잔존할 수 있고 "삭제됐다"를 증명하기 어렵다.
+3. **감내 + 로테이션** — 공개된 호스트 사용자명/IP/운영 지표를 사실상 무해하다고 판정하고, 사설망 접근이 외부에 닫혀 있음을 확인한 뒤 진행. (IP가 사설 주소라 직접 공격면은 좁으나, **수익·순위 데이터 공개**는 남는다.)
+
+권장 순서: ① 방법 결정 ② 재작성된 정본 확인 ③ 내 문서 push (1분) ④ P0 코드 인수·재현 (ODELI/Q).
+| **G-5** | 업스트림 MR 제출 | P2-G | 미승인 |
+| **G-6** | CODELI·ODELI 역할 처리 — 기존 5봇 매핑 vs 신규 등록 | §2 배정표 확정 | **승인 2026-12-09 — CODELI·ODELI 봇 신규 등록 (권장안 기각)** |
+| **G-7** | alert→스케줄러 자동화 배선 | V2-4 | 미승인 (스케줄 wake의 API 소모 약관 검토 후) |
+| **G-8** | P3 3영역(hashsigs·node-manager·xquad) 코드 착수 | P3 구현 | 미승인 (조사까지만 승인 범위) |
+| **G-9** | 운영 서버 변경 | — | **기본 거절** |
+| **G-10** | 검증 PASS → LIVE/운영 반영 | — | **기본 거절** (PASS ≠ 승인) |
+| **G-11** | 첫 커밋 작성자 (git identity 미설정 실측) | 초기 커밋·이후 모든 커밋 | **승인 2026-12-09 — `smin022`. 값은 원장에서 실측: `smin022 <smin022@users.noreply.github.com>` (open_interior·open_interior_dev 양쪽 커밋 03:58 일치) → repo-local 설정, 전역 `.gitconfig` 미변경** |
+
+## 게이트 설계 원칙
+
+- **G-1 없이 P1~P3를 진행하지 않는다.** 근거 없는 기준선 위에 계층을 쌓게 된다.
+- **준비 산출물은 게이트 없이 만든다.** 이 문서·로드맵·저장소 골격이 그 예다. 승인이 필요한 것은 실행(공개·제출·변경)이지 설계서가 아니다.
+- G-4·G-5는 되돌리기 어렵다(발행 후 색인·미러). **P1-D 비밀 스캔 PASS 없이는 G-4를 요청하지 않는다.**
+
+## 승인 요청 방식
+
+OWNER가 게이트 번호로 승인하면 해당 행의 작업만 오더로 승격한다. 범위는 표에 적힌 것까지이며 "그 정도는 포함"으로 확장하지 않는다.
