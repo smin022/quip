@@ -180,7 +180,7 @@ OK
 단, **현재 배포된 코드가 실제로 부르는 메서드는 전부 읽기다** (실측: `chain_getHeader`, `chain_getFinalizedHead`, `system_health`, `state_getStorage`, `state_getKeysPaged` — 변형 계열 호출 0건). 따라서 이건 **지금 동작하는 위험이 아니라 다음 모듈이 만들 수 있는 문**이다.
 **v0.2 요구:** `rpc()` 에 메서드 allow-list (get/Query/head 계열만) 도입, 그 전에는 새 모듈이 `rpc` 를 직접 호출하지 않는다.
 
-## 알려진 한계 (v0.2 요구사항 — 상세 §3.3)
+## 알려진 한계 — **v0.2 착수 승인됨 (OWNER 2026-12-09 13:4x)**
 
 1. 클레임 이력 추적 없음 → 이미 지난 era를 claimable로 **재계상**할 수 있음 (금액 정확도 결함, 1순위). 대상 era 목록은 내부 원장
 2. `UNIT_RATE` 상수 고정 → era 종료 시 자동 재보정 필요
