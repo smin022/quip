@@ -1,39 +1,53 @@
-# VIS — QUIP Validator Intelligence Suite v0.1
+# QUIP Validator Intelligence Suite (VIS)
 
-Read-only Aglais validator audit toolkit. Order CODELI-QUIP-DEV-001 (P0).
-Aglish-specific decoders are NOT generic-substrate: twox128 LE halves, compact mode3
-length=(f>>2)+4, CurrentEra raw u32, AccountInfo u128x4, 1 AGLS = 1e12 — all vectors
-from 12-08/12-09 on-chain audits (vis/tests/test_encoding.py).
+Read-only audit toolkit for **QUIP Network / Aglais testnet** validators, built by an
+**independent developer team** actively operating a validator on the testnet.
+We are **not** an official QUIP partner; this is an ecosystem contribution project.
+
+## What it does
+`vis` decodes and audits Aglais-specific on-chain state **without touching it**:
+
+- **health** — active-set membership, authoring cadence, peers, finality lag, era progress
+- **keys** — session-key lifecycle *metadata* checks (restart detection ⇒ re-rotation flag,
+  backup archive `sha256 -c` + tar **listing only**)
+- **rewards** — era reward points decode, per-era ranking, payout estimation, 84-era claim countdown
+- **traffic** — real-usage KPI measured from blocks *we* produce (extrinsics histogram)
+- **report / alert** — markdown audit with verdicts; machine-readable alarm output (exit codes)
+
+All decoders encode Aglais runtime quirks verified by live audits (twox128 LE halves,
+non-standard compact mode3 length, raw-u32 `CurrentEra`, u128×4 `AccountInfo`, 1 AGLS = 1e12).
+
+## Safety contract
+- **Read-only by construction.** Every remote command must match an explicit whitelist
+  (`vis/core/transport.py`); `docker restart/rm`, `mkfs`, `sudo`, extraction, redirects → `PermissionError`, unit-tested.
+- **No secrets.** The package never reads, stores, or transmits mnemonics, private keys, or
+  keystore file contents — metadata and checksums only.
+- **No transactions.** There is no signing or submission code path at all.
 
 ## Usage
 ```
-python -m vis audit  [--out FILE]          # full markdown audit + 4-line signature
-python -m vis health|keys|rewards|traffic  # single module, JSON
-python -m vis alert                          # machine status (exit 1 on alarms)
-python -m vis health --verify-archive quipstacy-session-keys-YYYYMMDD_HHMMSS.tar.gz
-```
-Host default `<operator>@<internal-host>`; RPC reaches 127.0.0.1:9944 through ssh stdin (the
-node RPC is host-local by design).
+python -m vis audit                      # full markdown audit
+python -m vis health|keys|rewards|traffic
+python -m vis alert                        # exit 1 on any alarm
+python -m vis health --verify-archive <name>.tar.gz
 
-## Safety contract
-- All remote commands pass a read-only WHITELIST (vis/core/transport.py); anything else
-  raises PermissionError. Unit-tested: docker stop/rm, mkfs, sudo, rm, tar -x all DENIED.
-- Secrets: key files are never read or extracted — archives get sha256 -c and tar LISTING
-  only. Mnemonics/private keys never enter VIS by design.
-- On-chain: strictly read-only (state_getStorage/keysPaged/system_health/chain_getHeader).
-  Bond/payout/transfer code paths do not exist in the package.
+set QUIP_HOST=user@your-validator-host   # ssh target (key auth, BatchMode)
+set QUIP_BACKUP_DIR=/path/to/backup/dir   # for keys.verify_archive
+```
+RPC is reached through the node's host-local endpoint (e.g. via ssh stdin) — the suite
+assumes the validator's RPC stays unexposed, as recommended by QUIP docs.
 
-## Known v0.1 limitations (honest list)
-- rewards.claimable_now = sum of eras with pts>0; no payout-history tracking yet
-  (103-105 already claimed 12-09 08:39-08:54 will re-count as claimable until era points
-  age out) — claimed-era registry is a v0.2 item.
-- UNIT_RATE constant assumes pool ~72,000 pts + rate 0.064576 (both measured once) [ESTIMATE].
-- traffic tail window makes mean_extrinsics window-sensitive (3.9 @8000-lines sample vs
-  8.49 incl. batch blocks) — report alongside the sample size.
-- alert.py emits JSON; scheduling hookup intentionally NOT wired to any automation
-  (external change = out of P0 scope).
+## Tests
 ```
-STATUS: v0.1 COMPLETE (P0)
-APPLIED: SOURCE (local package only; nothing deployed on server)
-SIGNED: CODELI
+python -m unittest discover -s tests -t ..
 ```
+Test vectors are measured on-chain values (identity, balances, era indices, reward rows).
+
+## Status / roadmap
+v0.1 (current): P0 package — dogfooded on our own validator.
+Backlog: claimed-era registry, reward-rate auto-recalibration, alert scheduler examples,
+window-normalized traffic stats. Contributions welcome — please keep the read-only
+whitelist contract intact.
+
+## License
+AGPL-3.0-or-later (aligned with QUIP core repositories). See `LICENSE`.

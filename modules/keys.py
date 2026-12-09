@@ -6,10 +6,12 @@ Checks (all metadata-level):
   * backup archive existence + `sha256sum -c` integrity + tar LISTING ONLY (no extraction)
   * authoring continuity as live proxy for key validity
 """
+import os
+
 from .health import QUIPSTACY  # noqa (identity constant)
 from ..core import transport as T
 
-BACKUP_DIR = "<backup-mount>/writable/quip_backup"
+BACKUP_DIR = os.environ.get("QUIP_BACKUP_DIR", "/run/media/USER/writable/quip_backup")
 
 
 def run(host: str, container: str = "quip-validator") -> dict:

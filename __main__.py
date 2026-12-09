@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 import sys
 
 from .modules import health, keys, rewards, traffic, report, alert
@@ -16,7 +17,8 @@ def _run_all(host):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="vis", description="QUIP Validator Intelligence Suite v0.1 (read-only)")
     ap.add_argument("cmd", choices=["health", "keys", "rewards", "traffic", "audit", "alert"])
-    ap.add_argument("--host", default="<operator>@<internal-host>")
+    ap.add_argument("--host", default=os.environ.get("QUIP_HOST", "USER@QUIP-VALIDATOR-HOST"),
+                    help="ssh target; set QUIP_HOST env or flag (no built-in internal endpoint)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--out", default=None, help="markdown file for audit")
     ap.add_argument("--verify-archive", default=None, metavar="BASENAME", help="sha256 -c + tar listing (no extraction)")
