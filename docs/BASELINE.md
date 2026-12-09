@@ -10,10 +10,10 @@
 | 공개 정본 커밋 | `b7aca2196b3b4da85decbb438d6b03c8af6ce319` (`origin/main`) | **확인** |
 | 히스토리 | `288d8ca` (P0) → `98e8424` (public-1) → `2000124` (public-2) → `b7aca21` (PUB-1 layout fix) — filter-repo 재작성으로 전 커밋에서 유출 형태 제거 | **확인** |
 | 재작성 전 SHA | `db3d63a8…` / `135c39b` / `54feb89` — 브랜치에서 제거됐지만 **서버가 여전히 SHA로 서빙** (아래 잔존 위험) | 확인 |
-| 파일 수 (공개) | `vis/` 아래 16개 트래킹 파일 (15개 `.py` + README.md — ODELI 1차 판정에서 지적, ls-tree 실측 일치) | **확인** |
+| 파일 수 (공개) | `vis/` 아래 17개 트래킹 파일 (16개 `.py` — 테스트 추가 — + README.md; v0.1.2에서 `test_report.py` 신설) | **확인** |
 | 작업 주체 | CODELI (구현) · JAESUN (재작성·배치 수정) | — |
 
-## 커밋된 바이트 매니페스트 (`git ls-tree -r --long b7aca21 -- vis`, 2026-12-09 실측)
+## 커밋된 바이트 매니페스트 — **v0.1.2 (`git ls-tree -r --long a4f070a -- vis`, 2026-12-09 13:0x 재실측)**
 
 | 경로 | bytes | blob SHA-1 |
 |---|---|---|
@@ -21,23 +21,25 @@
 | `vis/__main__.py` | 2,083 | `354e50105c022ef231803e73286cc0ce92d54625` |
 | `vis/core/__init__.py` | 0 | `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391` |
 | `vis/core/encoding.py` | 5,456 | `6bb0ffd059ca2e942b6764d3c597bda79045e204` |
-| `vis/core/transport.py` | 3,063 | `7aacd0a5273abcd5181ab9f92c884217b3782e90` |
+| `vis/core/transport.py` | 4,278 | `17864019de765c40f55e130b8c14ab8a90302d8e` |
 | `vis/modules/__init__.py` | 0 | `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391` |
 | `vis/modules/alert.py` | 1,157 | `304bcb8fdcc3c2ba4775545eb03dfa03b56e7588` |
 | `vis/modules/health.py` | 3,039 | `d095ea51382f2b17ca73827dfa45d39f45eb2a06` |
 | `vis/modules/keys.py` | 2,922 | `abcc406b6e1539b09ac86fce226502731159ee4f` |
-| `vis/modules/report.py` | 3,743 | `3f27a293dca1a095ff6958c1d55456fdbba98c0e` |
+| `vis/modules/report.py` | 4,557 | `c4b12bb569f84149da378ae959b5b32e516fb782` |
 | `vis/modules/rewards.py` | 2,273 | `3243ddc5c73fba9a6c52f7916c65b08a7640efb1` |
 | `vis/modules/traffic.py` | 1,396 | `c57141e633aee1c4a47cdd4b2c62ad6d2db0f5ed` |
 | `vis/tests/__init__.py` | 0 | `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391` |
 | `vis/tests/test_encoding.py` | 3,586 | `870a07df613b663b5c4c35fe14719a52b4aa3cfd` |
-| `vis/tests/test_transport.py` | 1,499 | `1021f0bc7d66ff6e35a5b29103b8ddc2d4d9228a` |
+| `vis/tests/test_report.py` | 1,413 | `b668659655c7a45457cd76dccdf8ae31f3885e6b` |
+| `vis/tests/test_transport.py` | 5,379 | `d7d291ee18eb073934fcab6dd832a85c61474a9b` |
 
-**주의 (실측):** blob 크기와 체크아웃 파일 크기가 differs (`vis/__init__.py` 280 vs 286) — 공개 리포에 `.gitattributes`가 없고 이 PC는 `core.autocrlf=true`라 **LF가 CRLF로 변환된 채 체크아웃**된다. 내 문서 커밋의 `.gitattributes`(`* -text`)가 함께 들어가면 이 지점이 해소된다. **기준선으로 삼을 값은 blob SHA-1**이다 (서버 바이트에 고정).
+**v0.1.2 변경분 (12/12 → 24/24):** `transport.py` 3,063→4,278 (`RPC_METHODS` allow-list) · `report.py` 3,743→4,557 (proj_17 → env 파생) · `test_transport.py` 1,499→5,379 (rpc DENY 회귀) · `test_report.py` 신설 1,413. 불변: 나머지 13개.
+**주의 (해소됨):** 이 PC 전역 `core.autocrlf=true` 문제는 이 저장소의 `.gitattributes`(`* -text`, 문서 커밋 eaa0f3e에서 추가)로 해소됐다 — fresh clone에서 blob 바이트와 워크트리 바이트가 일치한다. **기준선 값은 blob SHA-1** (서버 바이트에 고정).
 
-## 잔존 위험 (OWNER 조치 필요)
+## 잔존 위험 — **OWNER 감내로 종결됨 (추적 아님, 기록만)**
 
-`git fetch --depth=1 origin db3d63a8…` 및 `…54feb89…` **성공** → 강제 push는 브랜치 ref만 고쳤고, **GitHub은 고아 객체를 GC 전까지 SHA로 계속 서빙**한다. 그 커밋에서 유출 형태 5건이 실제로 재검출됐다. 재작성으로 없앨 수 있는 것이 아니라 **서버 측 expunge**(GitHub 지원 요청) 또는 **리포 삭제·재생성**이 필요하다.
+`git fetch --depth=1 origin db3d63a8…` / `…54feb89…` 가 **성공**했다는 실측은 그대로 유효하며(강제 push는 ref만 고친다), OWNER가 2026-12-09 12:1x **감내를 선택**했다 — 지원 요청 미발송, 본 절은 기록 보존용. 유출 내용은 운영 수치·경로이고 비밀 클래스(키·시드·니모닉)는 체인 전역 0건이다.
 
 ## 로컬 파일 SHA256
 
@@ -122,10 +124,19 @@ OK
 | (3) payout 수식 | **PASS** — 1,938.5715 수렴 | 내 결과와 일치 |
 | (4) W-2 반증·심화 | **재현 + 심화 — ALLOWED 8건** (내 5건보다 많다: 경로 미속박이 더 넓다) | 수용 — W-2 범위 확대를 v0.2 요구에 반영 |
 | (4) W-3 확인·심화 | **severity 상향 — `author_submitExtrinsic` 통과 실증** | 수용 — RPC 채널이 변형 계열 extrinsic 제출까지 허용한다는 것. 수정 오더 발행: `rpc()` 메서드 allow-list (CODELI, msg_d1398e779352) |
-| 신규 발견 | `vis/modules/report.py:54` **`proj_17` 하드코딩** (실측 일치) | 수정 오더에 포함 (env 파생 또는 unknown) |
+| 신규 발견 | `vis/modules/report.py:54` **`proj_17` 하드코딩** (실측 일치) | **v0.1.2에서 제거 완료** — `QUIP_PROJECT_ID` env → unknown 파생. 코드 내 0건 재확인, 본 문서의 잔존 literal은 역사 기록 |
 | 신규 지적 | vis/ 파일 수 16 vs BASELINE 15 불일치 | **계산 차원 차이** — ls-tree 실측 16 = 15 `.py` + README.md; BASELINE 표는 .py blob 매니페스트만 수록. 위 표에서 16개로 정정 |
 
 **종합:** 기능 정확성(디코더·수식·테스트)은 독립적으로도 재현됐다. HOLD의 사유는 (a) LIVE 관측 미달(ODELI endpoint 문제 — 해제 조건: 작동 endpoint로 재실행)과 (b) W-3·W-2 구멍의 존재다. → **처리 순서: CODELI v0.1.2 패치(rpc allow-list + proj_17) → ODELI 재판정(LIVE 포함) → HOLD 해제 여부 결정.**
+
+### v0.1.2 패치 검증 (2026-12-09 13:0x, JAESUN 독립 probe — fresh clone `a4f070a`)
+
+- `python -m unittest discover -s vis/tests -t .` = **Ran 24 tests / OK** (기존 12 + 신규 12 — CODELI 보고치와 일치)
+- **allow-list probe**: `RPC_METHODS` = chain_getHeader · chain_getFinalizedHead · system_health · state_getStorage · state_getKeysPaged (5종, 정확 일치)
+- **DENY 7건 전부 차단** — `author_submitExtrinsic`(ODELI가 통과를 실증했던 바로 그 메서드)·`system_setCode`·`author_insertKey`·`state_call`·`state_trie_root`·`rpc_methods`·`chain_subscribeAllHeads` → **ssh 호출 전에 PermissionError** (게이트가 network 이전에 발화하는 것을 소스 순서로도 확인)
+- `proj_17` vis/ 내 0건, `RPC_METHODS` 게이트 구조 확인
+- **잔존(의도된 v0.2 범위):** W-2 params 차원(`state_getStorage` 임의 key, `state_getKeysPaged` 임의 prefix/count — CODELI 관찰 3과 동일) · W-1의 운영자 홈 경로 리터럴은 v0.1.2에서 미변경(transport.py:26 계열 — ODELI 1차 지적분)이며 CODELI가 별도 커밋으로 정리 예외 없이 처리할 것
+- **신규 거버넌스 발견(CODELI 관찰 2, 조치 필요):** `gate_payload()` 가 status `'PASS'`·agent `'CODELI'`·verification `'[VERIFIED]'` 를 고정 출력한다 — **구현자 자체 PASS가 정본 채널에 실리는 구조**다. 호출부 0건이라 현재 실행 결과에는 무영향이지만, 판정 채널 규칙이 필요하다 → GL/OWNER 정책 과제로 등록
 
 ## P0-E 화이트리스트 반증 (실측 2026-12-09 11:0x, 격리 worktree, 원격 접촉 0)
 
