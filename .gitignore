@@ -32,4 +32,9 @@ reports/local/
 # forms, including dot-prefixed ones (.claim_ledger.json.swp), are also blocked
 # (JAESUN, after CODELI's v0.2-2 measurement found the dot-prefixed gap)
 *claim_ledger*
+# local payout ledger (VIS v0.2-3): era keys + paid AGLS amounts — the drift input,
+# and operational money. Registered with the SAME leading-wildcard shape on purpose,
+# so the claim-ledger derivative gap (dot-prefixed / .bak / .swp forms) is not
+# re-opened by the new file name.
+*payout_ledger*
 

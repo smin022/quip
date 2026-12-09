@@ -177,6 +177,9 @@ class TestClaimFilter(unittest.TestCase):
                                     "ledger_rejected_count", "ledger_reject_reasons",
                                     "eras", "claimable_now_agls_est", "unknown_claim_eras",
                                     "unknown_claim_agls_est", "min_claim_days_left",
+                                    # v0.2-3 UNIT_RATE drift joined the same way: pure
+                                    # addition (+N, 0 deletions), == retained.
+                                    "unit_rate_drift",
                                     "verdict", "note"})
         self.assertEqual(set(out["eras"][1]), {"era", "network_total", "progress_pct",
                                                "ours_pts", "rank", "est_agls",

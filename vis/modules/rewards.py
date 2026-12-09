@@ -162,6 +162,196 @@ def load_claim_ledger(path=None):
     return LedgerRead("ok", frozenset(claimed))
 
 
+# --- v0.2-3 UNIT_RATE drift instrumentation (order VIS-V0.2-3 section 1) ------
+# MEASUREMENT ONLY.  The recompute opens no new chain path: it pairs era points that
+# run() ALREADY fetches through the ratified (Staking,ErasRewardPoints) map entry
+# with per-era paid AGLS from a LOCAL payout ledger — the same branch v0.2-2 took
+# for claim state.  No RPC method and no READ_SCOPE entry is added or widened here,
+# and no shell pattern is added.
+#
+# The prohibition is the point of this section: the recomputed rate is NEVER an
+# input to an amount.  est_agls and claimable_now_agls_est keep multiplying by the
+# configured UNIT_RATE, and test_unit_rate_drift.py pins that swapping the payout
+# ledger's contents moves unit_rate_drift and nothing else.  Adopting a recomputed
+# rate is an OWNER decision (section 1: "적용값을 바꾸는 것은 OWNER 결정"), not a
+# code change this transaction may pre-empt.
+PAYOUT_LEDGER_ENV = "QUIP_PAYOUT_LEDGER"
+PAYOUT_LEDGER_DEFAULT = "payout_ledger.json"
+
+# Closed amount grammar: canonical decimal, optional fraction, no sign.  Exponent
+# forms ("1.9e3"), thousands separators, leading zeros and blank strings are
+# rejected — a payout figure that cannot be read exactly is an evidence gap, never
+# a 0 and never a guess.
+_PAYOUT_CANONICAL_DECIMAL = re.compile(r"(?:0|[1-9][0-9]*)(?:\.[0-9]+)?\Z")
+
+
+def payout_ledger_path(explicit=None):
+    """Ledger path resolution order: explicit arg, QUIP_PAYOUT_LEDGER env, default name."""
+    return explicit or os.environ.get(PAYOUT_LEDGER_ENV) or PAYOUT_LEDGER_DEFAULT
+
+
+def load_payout_ledger(path=None):
+    """Read the local payout ledger (era -> paid AGLS for OUR validator).  NEVER raises.
+
+    Mirrors load_claim_ledger's distrust rules — closed grammar, per-item rejection,
+    ANY rejection downgrades the whole file to "corrupt", and a rejected value is
+    never echoed into telemetry (only the era key and the reason category ride on).
+
+      {"status": "ok",      "payouts": {era: float}, "rejected": {...}}
+      {"status": "empty",   "payouts": {},           "rejected": {...}}
+      {"status": "missing", "payouts": {},           "rejected": {...}}
+      {"status": "corrupt", "payouts": {},           "rejected": {...}}
+
+    Statuses other than "ok" carry NO payouts: an unreadable payout record decides
+    nothing, so the drift lands on UNKNOWN rather than on a fabricated rate.
+    """
+    p = payout_ledger_path(path)
+    empty = {"status": "missing", "payouts": {},
+             "rejected": {"count": 0, "reasons": {}, "items": ()}}
+    try:
+        with open(p, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except FileNotFoundError:
+        return empty
+    except (OSError, ValueError, UnicodeDecodeError):
+        return {"status": "corrupt", "payouts": {},
+                "rejected": {"count": 0, "reasons": {}, "items": ()}}
+    if not isinstance(data, dict):
+        return {"status": "corrupt", "payouts": {},
+                "rejected": {"count": 0, "reasons": {}, "items": ()}}
+
+    def reject(items):
+        reasons = {}
+        for _, category in items:
+            reasons[category] = reasons.get(category, 0) + 1
+        return {"status": "corrupt", "payouts": {},
+                "rejected": {"count": len(items), "reasons": reasons,
+                             "items": tuple(items)}}
+
+    payouts, rejected_items = {}, []
+    for era_key, paid in data.items():
+        key = era_key if isinstance(era_key, str) else repr(era_key)
+        if not isinstance(era_key, str) or not _ERA_KEY_CANONICAL.match(era_key):
+            rejected_items.append((key, "era_key"))
+            continue
+        # bool is an int subclass: it is a payout ledger's wrongest possible value.
+        # bool first: it is an int subclass and the wrongest value a payout
+        # ledger could carry.  Numbers are accepted only as int/float, strings
+        # only in the closed canonical-decimal grammar, everything else denied.
+        if isinstance(paid, bool) or not isinstance(paid, (int, float, str)) or paid is None:
+            rejected_items.append((key, "value_type"))
+            continue
+        if isinstance(paid, str):
+            if not _PAYOUT_CANONICAL_DECIMAL.match(paid):
+                rejected_items.append((key, "value_notation"))
+                continue
+            paid = float(paid)
+        elif paid != paid or paid in (float("inf"), float("-inf")):
+            # json.load accepts NaN/Infinity literals; neither is a payout.
+            rejected_items.append((key, "value_notation"))
+            continue
+        if paid < 0:
+            rejected_items.append((key, "value_range"))
+            continue
+        payouts[int(era_key)] = float(paid)
+    if rejected_items:
+        return reject(rejected_items)
+    if not payouts:
+        return {"status": "empty", "payouts": {},
+                "rejected": {"count": 0, "reasons": {}, "items": ()}}
+    return {"status": "ok", "payouts": payouts,
+            "rejected": {"count": 0, "reasons": {}, "items": ()}}
+
+
+def measure_unit_rate_drift(eras, current_era, payout, config_rate=None):
+    """Configured rate vs recomputed rate vs the difference, for settled eras only.
+
+    "Settled" = era below current_era, not pruned/absent, with a non-zero ours point
+    count — a live era's points are still moving, so its per-point value is not yet
+    a fact.  The aggregate is points-weighted (total paid / total points), not a mean
+    of per-era ratios, so a small era cannot dominate the drift figure.
+
+    Every "could not compare" case is ENUMERATED with its reason and never written as
+    0: points with no payout record, a payout record whose era has no points on chain,
+    and a payout ledger that is missing/empty/corrupt all land on status "unknown"
+    with recomputed_agls_per_pt = None.
+    """
+    if config_rate is None:
+        config_rate = UNIT_RATE
+    payouts = payout["payouts"] if payout["status"] == "ok" else {}
+
+    settled = {}
+    for e in eras:
+        era = e.get("era")
+        if era is None or era >= current_era or e.get("state", "ok") == "pruned/absent":
+            continue
+        pts = e.get("ours_pts", 0)
+        if pts:
+            settled[era] = pts
+
+    compared, unmeasured = [], []
+    for era in sorted(settled):
+        paid = payouts.get(era)
+        if paid is None:
+            unmeasured.append({"era": era, "ours_pts": settled[era], "reason": "payout_absent"})
+            continue
+        rate = paid / settled[era]
+        compared.append({"era": era, "ours_pts": settled[era], "payout_agls": paid,
+                         "recomputed_agls_per_pt": round(rate, 9),
+                         "delta_agls_per_pt": round(rate - config_rate, 9)})
+    for era in sorted(payouts):
+        if era not in settled:
+            unmeasured.append({"era": era, "payout_agls": payouts[era],
+                               "reason": "points_absent"})
+
+    total_pts = sum(r["ours_pts"] for r in compared)
+    total_paid = sum(r["payout_agls"] for r in compared)
+    full = bool(compared) and len(compared) == len(settled) and total_pts > 0
+    # A points-weighted aggregate over only SOME settled eras is not a rate that can
+    # be compared against a constant that applies to every era.  Measured 2026-12-09:
+    # feeding the published P0-F shape (a 3-era payout SUM recorded under era 103,
+    # with 104/105 absent) produced recomputed 0.190429636 and delta_pct +194.89 % —
+    # a fabricated drift presented as "measured".  Partial coverage therefore lands
+    # on status "partial" with NO aggregate; the per-era rows stay, because each one
+    # is a faithful reading of what the ledger claims for that era.
+    coverage = round(len(compared) / len(settled) * 100, 1) if settled else None
+    measured = full
+    recomputed = round(total_paid / total_pts, 9) if full else None
+
+    if full:
+        unknown_reason = None
+    elif not compared:
+        if payout["status"] != "ok":
+            unknown_reason = f"payout_ledger_{payout['status']}"
+        elif not settled:
+            unknown_reason = "no_settled_era_with_points_in_window"
+        else:
+            unknown_reason = "no_payout_record_for_any_settled_era"
+    else:
+        unknown_reason = "partial_payout_coverage"
+
+    return {
+        "config_agls_per_pt": config_rate,
+        "recomputed_agls_per_pt": recomputed,
+        "delta_agls_per_pt": round(recomputed - config_rate, 9) if measured else None,
+        "delta_pct": round((recomputed - config_rate) / config_rate * 100, 4) if measured else None,
+        "eras_compared": compared,
+        "eras_unmeasured": unmeasured,
+        "settled_eras_with_points": len(settled),
+        "coverage_pct": coverage,
+        "payout_ledger": payout["status"],
+        "payout_rejected_count": payout["rejected"]["count"],
+        "payout_reject_reasons": payout["rejected"]["reasons"],
+        "status": "measured" if measured else ("partial" if compared else "unknown"),
+        "unknown_reason": unknown_reason,
+        "applied_to_amounts": False,
+        "note": ("measurement only: est_agls and claimable_now_agls_est still use the "
+                 "configured UNIT_RATE; adopting a recomputed rate is an OWNER decision. "
+                 "payout_agls values come from the operator's local ledger — keep them "
+                 "out of any published artifact (the audit doc renders rates only)"),
+    }
+
+
 def classify_claim_state(era, ledger_status, claimed):
     """The single ledger verdict — (claim_state, claim_basis) for one era.
 
@@ -177,7 +367,8 @@ def classify_claim_state(era, ledger_status, claimed):
     return "unknown", "unknown"
 
 
-def run(host: str, lookback: int = 5, ledger_path: str = None) -> dict:
+def run(host: str, lookback: int = 5, ledger_path: str = None,
+        payout_ledger: str = None) -> dict:
     ce = T.rpc(host, "state_getStorage", [storage_key("Staking", "CurrentEra")])
     cur = era_from_raw(ce)
     ledger = load_claim_ledger(ledger_path)
@@ -224,6 +415,13 @@ def run(host: str, lookback: int = 5, ledger_path: str = None) -> dict:
     out["unknown_claim_agls_est"] = round(sum(e["est_agls"] for e in unknown), 4)
     expiring = min((e["claim_days_left"] for e in out["eras"] if e.get("claim_days_left")), default=None)
     out["min_claim_days_left"] = expiring
+    # v0.2-3 UNIT_RATE drift: MEASUREMENT ONLY, joined after every money field above
+    # is final, and computed from era points this function already read plus a LOCAL
+    # payout ledger.  Nothing below or above consumes it — est_agls and
+    # claimable_now_agls_est stay on UNIT_RATE.  This is a pure addition to the key
+    # set (order section 3: +N, deletion 0, == kept).
+    out["unit_rate_drift"] = measure_unit_rate_drift(
+        out["eras"], cur, load_payout_ledger(payout_ledger))
     watch = []
     if expiring is not None and expiring < 7:
         watch.append("claim window < 7d on some era")

@@ -28,6 +28,52 @@ def _claim_cell(e) -> str:
     return f"{st} [ledger-{'confirmed' if st == 'claimed' else 'absent'}]"
 
 
+def _drift_cell(rewards) -> str:
+    """UNIT_RATE drift line: configured vs recomputed vs difference. MEASUREMENT ONLY.
+
+    Renders rates only — the payout AGLS behind the recompute stay in the operator's
+    local ledger and are never copied into a publishable artifact.  An absent or
+    undecided recompute prints UNKNOWN, never 0.
+    """
+    d = rewards.get("unit_rate_drift")
+    if not isinstance(d, dict):
+        return ("- UNIT_RATE drift: not measured [no unit_rate_drift in this payload — "
+                "rewards.run() from v0.2-3 emits it]")
+    cfg = d.get("config_agls_per_pt")
+    if d.get("status") != "measured":
+        return (f"- UNIT_RATE drift: {str(d.get('status')).upper()} — configured {cfg} AGLS/pt, "
+                f"no comparable recompute (payout ledger {d.get('payout_ledger')}, "
+                f"reason {d.get('unknown_reason')}, coverage "
+                f"{d.get('coverage_pct')}% of {d.get('settled_eras_with_points')} settled "
+                f"era(s)) [MEASURED NOT APPLIED]")
+    rec = d.get("recomputed_agls_per_pt")
+    return (f"- UNIT_RATE drift: configured {cfg} vs recomputed {rec} AGLS/pt "
+            f"-> delta {d.get('delta_agls_per_pt')} ({d.get('delta_pct')}%) over "
+            f"{len(d.get('eras_compared') or [])} settled era(s), "
+            f"{len(d.get('eras_unmeasured') or [])} unmeasured "
+            f"[MEASURED NOT APPLIED — est_agls/claimable still use the configured rate]")
+
+
+def _traffic_rate(traffic, key: str) -> str:
+    """One normalised traffic rate, always with the window it was measured over."""
+    r = traffic.get(key)
+    if not isinstance(r, dict):
+        return f"{key}=UNKNOWN [field absent]"
+    if not r.get("measured"):
+        return f"{key}=UNKNOWN [{r.get('reason')}]"
+    return f"{key}={r.get('value')} [{r.get('unit')}, window metadata attached]"
+
+
+def _traffic_window(traffic) -> str:
+    w = traffic.get("window")
+    if not isinstance(w, dict):
+        return "- window: UNKNOWN [no window metadata in this payload]"
+    return (f"- window: {w.get('observations')} observations, blocks "
+            f"{w.get('block_range_first')}-{w.get('block_range_last')} "
+            f"(covers {w.get('blocks_covered')} blocks = {w.get('window_minutes')}min = "
+            f"{w.get('window_eras')}era), tail requested={w.get('requested_tail_lines')}")
+
+
 def audit_doc(host: str, health, keys, rewards, traffic) -> str:
     ts = datetime.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S %z")
     v = next((x for x in (health.get("verdict"), keys.get("verdict"), rewards.get("verdict"), traffic.get("verdict")) if x.startswith("FAIL")), None) \
@@ -65,9 +111,12 @@ def audit_doc(host: str, health, keys, rewards, traffic) -> str:
          + "; ".join(f"era {u['era']} est {u['est_agls']} AGLS" for u in unknown)
          + f" [sum {rewards.get('unknown_claim_agls_est', 0.0)} AGLS]") if unknown
         else "- UNKNOWN claim state: none",
+        _drift_cell(rewards),
         "",
         "## traffic",
-        f"- sampled={traffic.get('blocks_sampled')} empty={traffic.get('empty_share_pct')}% mean={traffic.get('mean_extrinsics')} max={traffic.get('max_extrinsics')}",
+        _traffic_window(traffic),
+        f"- sampled={traffic.get('blocks_sampled')} empty={traffic.get('empty_share_pct')}% raw mean={traffic.get('mean_extrinsics')}/proposed-block (window-sensitive) max={traffic.get('max_extrinsics')}",
+        f"- normalised: {_traffic_rate(traffic, 'tx_per_era')} | {_traffic_rate(traffic, 'tx_per_minute')}",
         f"- batch spikes: {traffic.get('batch_blocks_ge50')}",
         "",
         "STATUS: " + ("PASS" if v == "PASS" else "PARTIAL"),
@@ -92,7 +141,14 @@ def gate_payload(host, health, keys, rewards, traffic, event_id: str) -> dict:
         "pre_read_source": "vis/modules read-only suite output (whitelist enforced) — ssh RPC/docker-logs only",
         "verification": "[VERIFIED] " + str({k: health.get(k) for k in ("member", "peers", "era", "authored_15m", "lag")})
                         + f"; keys_live={keys.get('keys_live')} rotation_required={keys.get('rotation_required')}"
-                        + f"; claimable_est={rewards.get('claimable_now_agls_est')} AGLS; traffic empty={traffic.get('empty_share_pct')}% mean={traffic.get('mean_extrinsics')}",
+                        + f"; claimable_est={rewards.get('claimable_now_agls_est')} AGLS"
+                        # v0.2-3: the raw mean is never quoted without its window, and
+                        # the drift is quoted as measured-not-applied.
+                        + f"; unit_rate_drift={rewards.get('unit_rate_drift', {}).get('status', 'not_measured')}"
+                        + f"; traffic empty={traffic.get('empty_share_pct')}% "
+                        + f"raw_mean={traffic.get('mean_extrinsics')}/proposed-block "
+                        + f"[{_traffic_window(traffic).replace('- window: ', '')}] "
+                        + f"normalised={_traffic_rate(traffic, 'tx_per_era')}",
         "evidence": [f"vis audit run @ {now}", "modules: health/keys/rewards/traffic"],
         "blockers": [],
         "next_action": "see payload call-site",
