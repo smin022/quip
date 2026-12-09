@@ -180,9 +180,16 @@ def classify_claim_state(era, ledger_status, claimed):
 def run(host: str, lookback: int = 5, ledger_path: str = None) -> dict:
     ce = T.rpc(host, "state_getStorage", [storage_key("Staking", "CurrentEra")])
     cur = era_from_raw(ce)
-    ledger_status, claimed = load_claim_ledger(ledger_path)
+    ledger = load_claim_ledger(ledger_path)
+    ledger_status, claimed = ledger
     out = {"current_era": cur, "unit_rate_agls_per_pt": UNIT_RATE,
-           "claim_ledger": ledger_status, "eras": []}
+           "claim_ledger": ledger_status,
+           # v0.2-2C telemetry: moved out of LedgerRead.rejected verbatim — a
+           # re-tally here would put the rejection truth in two places.  Read
+           # before the result is unpacked: a tuple rebuild drops the attribute.
+           "ledger_rejected_count": ledger.rejected["count"],
+           "ledger_reject_reasons": ledger.rejected["reasons"],
+           "eras": []}
     for era in range(max(0, cur - lookback), cur + 1):
         try:
             total, rows = _erp_for(host, era)

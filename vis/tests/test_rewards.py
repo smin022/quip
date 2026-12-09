@@ -171,7 +171,10 @@ class TestClaimFilter(unittest.TestCase):
 
     def test_output_keyset_is_exact(self):
         out = self._run(json.dumps({"1": "t1"}))
+        # v0.2-2C telemetry fields joined this EXACT-equality pin (== kept, not
+        # weakened to a subset): dropping either key from run() reddens here.
         self.assertEqual(set(out), {"current_era", "unit_rate_agls_per_pt", "claim_ledger",
+                                    "ledger_rejected_count", "ledger_reject_reasons",
                                     "eras", "claimable_now_agls_est", "unknown_claim_eras",
                                     "unknown_claim_agls_est", "min_claim_days_left",
                                     "verdict", "note"})
