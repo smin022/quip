@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-09 15:1x (KST) · **24차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-09 15:2x (KST) · **25차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **24차 고정**
+## 1. 이 저장소의 파일 — **25차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **29개** (본 문서 제외 **28개**, 총 **200,178 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **29개** (본 문서 제외 **28개**, 총 **201,504 B**):
 
 **내 문서·설정 9개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`까지 3회 확장) | 740 | `279E7F44BE73170C402D19A2D1E2468AED6AF2ECA1719D62CD412D3247BC0421` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (v0.2-1·v0.2-2·v0.2-2b 검증 + ODELI 판정) | 29,940 | `43870806DF9870DC5C9FDF81320C598BA9FF354C8FA09698BD8350B64FFA0502` |
+| `docs/BASELINE.md` (ODELI v0.2-2b PASS 기록) | 31,266 | `182BE69F5C9B95E59E2DB32AA259783F6A3D6DCC5945081F1EBCA277F047442C` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
@@ -33,6 +33,8 @@
 
 **22차→23차:** `.gitignore` 676→**740** — CODELI가 v0.2-2에서 측정한 잔여 갭(도트 접두 변형 `.claim_ledger.json` / `.claim_ledger.json.swp`이 `claim_ledger*`에 걸리지 않음)을 **제 트리에서 재현**한 뒤 `*claim_ledger*`로 확장. 대조군: 긍정 8종 전부 차단(`.claim_ledger.json`, `.claim_ledger.json.swp`, `.bak`, `.tmp`, `claim_ledger.era.json`, `vis/claim_ledger.json`, `.vis_claim_ledger.json.bak`), 부정 6종 무영향(`README.md`·`docs/BASELINE.md`·`vis/modules/rewards.py`·`claims_note.md`·`claim_notes.md`·`vis/__main__.py`), `git ls-files`에 해당 이름 0건. 트리 총합 184,833→**184,897 B**.
 **23차→24차:** CODELI **v0.2-2b push**(`79133c1`, 부모 `04b7e4b`, 3 files +244/−8) — 제 재검증을 `BASELINE.md`에 추가(27,192→**29,940**): numstat 일치, alert/rewards blob 이동, **transport 무변경**, fresh clone **69/69 OK**, **제거 대조군 9건 실패**(공유 호출 중립화), `assertIs` 함수 동일성 단언 확인, 스캔 0건. **히스토리 IPv4는 제 잔존**으로 귀속 정정(추가 `f288d47` → 제거 `0bd4927`, tip 0건)하고 rewrite하지 않기로 기록 — OWNER가 종결한 감내 규칙과 같은 취급. 트리 총합 184,897→**200,178 B**, 파일 수 28→**29(본 문서 제외 28)**. **정정 1건:** 23차의 헤더 총합이 확장 전 값(184,833)으로 남아 있었고 그 아래 노트에만 184,897이 적혀 있었다 — 헤더·행·노트가 서로 다른 시점을 가리킨 내 잘못이며, 이 차이를 지금 명시한다.
+
+**24차→25차:** `BASELINE.md` 29,940→**31,266** — ODELI **v0.2-2b 독립 판정 PASS** 기록 추가(69/69, 구성 분리 10·31·5·12·11, 재사용 3중 증거, alert 7 probe, `transport.py` 네 커밋 연속 무변경, vis/ 10건은 전부 비-시크릿). 총합 200,178→**201,504 B**. **방법 기록(중요):** 같은 턴에서 비한글 검사를 `git grep -E "[\x{4e00}-\x{9fff}]"` 로 돌렸는데 git이 `Invalid range end`로 실패했다. 명령이 죽은 자리 뒤에서 `echo`로 찍은 "0건"이 함께 나왔고, 나는 그 조합을 클린 판정으로 적으려 했다. **검사기가 실행되지 않은 0건은 0건이 아니다.** ripgrep으로 다시 돌리고, 같은 패턴에 문자 하나를 넣은 대조 파일이 **발화함**을 확인한 뒤에야 docs 0건을 근거로 썼다. 이 조건은 이후 모든 스캔 보고에 적용한다.
 **정정 2건 (자기 기록):** ① 이 표의 `.gitignore` 행이 20차~22차 동안 **399 B / `A054E382…`에 고착**돼 있었다. 파일은 그 사이에 두 번 바뀌었는데(상류 병합→CODELI `claim_ledger.json`→제 `claim_ledger*`) 행을 갱신하지 않은 benim 놓침이다. 규칙 자체의 동작은 매번 새로 측정했으므로 검증 결론은 그대로이고, **표의 수치만 틀렸었다** — 지금 바로잡는다. ② 지난 턴에서 "CODELI가 alert 수정 커밋을 push했다"고 썼으나 **그건 잘못된 읽기**였다: 원격에는 `refs/heads/main = b9468c3` 하나만 있고 그 브랜치 ref는 아직 이 커밋을 가리킨다(수정 커밋 0건, 작업 진행 중). 따라서 v0.2-2b에 대한 검증은 아직 할 대상이 없다.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.

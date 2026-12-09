@@ -220,6 +220,12 @@ ODELI가 별도 기재한 결함 2건 (비차단, v0.2.1 교정 권고):
 
 **정류장:** 결함 A 해소. B(값 검증 미속박, item 31)·③(UNIT_RATE·traffic, item 24)·health 관측성(item 27)은 그대로 대기. ODELI 판정 대상 = `79133c1`.
 
+### ODELI 독립 판정 — v0.2-2b (2026-12-09 15:2x, 대상 `79133c1`) = **PASS**
+
+내 측정과 별도인 ODELI 자체 재현(증거: ODELI item 34): 69/69 OK 구성 분리(encoding 10·transport 31·report 5·rewards 12·alert_claim_filter 11), **재사용 3중 증거**(shared import + `assertIs` 양쪽 + 제거 대조군에서 신규 11 중 **8건 실패** — 제 스텁 지점과 달라 9건 vs 8건이지만 둘 다 "테스트가 판정에 묶여 있다"를 지지), alert 7 probe(claimed 제외 / unclaimed ACTION with `[ledger]` 근거 / missing·corrupt·empty 전부 UNKNOWN = 불신임 / `days=0` unclaimed는 후보 유지 = raw falsy 회피) → `claim_expiry`가 candidates·excluded_claimed·excluded_count·ledger 상태를 노출해 **silent reduction 없음**, `transport.py` blob `f364fd8f…` 네 커밋 연속 무변경, ODELI 패턴 7종 스캔에서 vis/ 10건은 전부 비-시크릿(127.0.0.1 loopback·storage key 4개 twox128 파생·온체인 공개 벡터 2개), 실 계정명·사설 IP·개인 경로·운영 금액 0건.
+
+**이 항목의 PASS 범위(그대로 쓴다):** alert 만료 경로의 클레임 필터가 동작하고 그 근거가 출력에 드러난다는 것까지. **LIVE·배포 승인이 아니며**, 결함 B·health 관측성·③은 이 판정에 포함되지 않는다.
+
 ## P0-E 화이트리스트 반증 (실측 2026-12-09 11:0x, 격리 worktree, 원격 접촉 0)
 
 `assert_readonly()` 에 문자열을 직접 넣어 시험했다. 네트워크·ssh 호출 없이 판정 함수만 실행했다.
