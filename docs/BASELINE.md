@@ -226,6 +226,21 @@ ODELI가 별도 기재한 결함 2건 (비차단, v0.2.1 교정 권고):
 
 **이 항목의 PASS 범위(그대로 쓴다):** alert 만료 경로의 클레임 필터가 동작하고 그 근거가 출력에 드러난다는 것까지. **LIVE·배포 승인이 아니며**, 결함 B·health 관측성·③은 이 판정에 포함되지 않는다.
 
+## v0.2-2c 결함 B (대장 값 스키마 속박) — JAESUN 재검증 (2026-12-09 15:3x, 기준 `726bac6`)
+
+| 항목 | CODELI 보고 | JAESUN 재측정 | 판정 |
+|---|---|---|---|
+| 체인 | 부모 단일 `364ef68`, push 15:29:50 | `ls-remote` = `726bac62cd2a4e40166b6adedbfa7166910ab4c5`, diff = **2 files +302/−13** (`rewards.py` +108, `test_ledger_schema_binding.py` +207 신설) | **확인** |
+| 무건드림 조항 | transport·alert blob 동일 | `transport.py` = `f364fd8f…`, `alert.py` = `6eb63048…` 모두 `364ef68`과 동일. 바뀐 것은 `rewards.py` `2e58a692…`→**`2d97538494ab2b2799af5e212141dfd77adbe3b2`**와 신규 테스트뿐 | **확인** |
+| 구현 형태 | 2-tuple 하위클래스 + `.rejected` 속성 | 실측: `LedgerRead(tuple)`이 `(status, claimed)` unpack 계약을 보존하고 telemetry는 속성으로 실음 → `alert.py` 무수정 통과가 구조적으로 성립. 거부 카테고리는 `era_key`·`value_type`·`value_amount`·`value_notation` 4종, **위반 항목은 개별 거부 + 파일 전체 corrupt 격하**, 거부된 **값은 어떤 산출물에도 재현하지 않음** | **확인** |
+| 테스트 | 80 = 46+12+11+11 | fresh clone → **Ran 80 tests / OK** | **재현** |
+| **제거 대조군** | "신규만 빨강, 기존 69 green" (14 failures) | 내 패치(3개 문법 정규식을 전부 통과시키고 금액 검사 무력화)에서는 **21건.red** — 신규 파일 18 + **기존 `test_rewards.TestLedgerLoader.test_corrupt_and_empty_forms_never_raise` 3 서브케이스**. 즉 **제 대조군에서는 기존 테스트도 일부 묶여 있었다**. 두 측정이 같지 않은 이유는 패치 폭 차이이고, 결론(스키마가 실제로 속박된다)은 동일 | **재현 + 불일치 기록** |
+| 스캔 | 8패턴 0건, 비한글 0건, canary 없음 | 나도 0건 확인. 단 **양성 대조군 없는 0건은 근거가 아니므로** 이 항목은 ODELI의 canary 발화를 기다린다 | **조건부** |
+
+**배선 판정 (제가 내린 것, 오더 2-항 대 4-항 충돌의 해소):** `rewards.run()` 출력에만 `ledger_rejected_count`·`ledger_reject_reasons`를 넣고 **`alert.py`는 건드리지 않는다.** 근거: 배선의 최소 이득은 "대장이 오염되어 거부되었다"가 운영자에게 보이는 것인데, alert는 이미 status로 corrupt/missing/empty를 UNKNOWN 근거로 노출한다(ODELI 7 probe 확인). 반대로 `run()`의 claimable 근거에는 거부 수가 없다. 기존 키셋 단언은 **완전 일치 상태로 확장**해야 하고 부분집합 단언으로 약화하면 그건 회귀 상실이라 HOLD 사유가 된다. → 오더 발행 `msg_230d0747a97a` (본문 어구 정정 `msg_c692c459aa75`).
+
+**ODELI 배치는 여기서 한 번으로 묶는다:** 배선 커밋이 `rewards.py`를 다시 움직이므로, 그 뒤에 **동결된 하나의 트리**에서 v0.2-2c + 2c-1을 한꺼번에 판정한다. 중간에 판정을 두 번 부르지 않는다.
+
 ## P0-E 화이트리스트 반증 (실측 2026-12-09 11:0x, 격리 worktree, 원격 접촉 0)
 
 `assert_readonly()` 에 문자열을 직접 넣어 시험했다. 네트워크·ssh 호출 없이 판정 함수만 실행했다.
