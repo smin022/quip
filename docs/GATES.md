@@ -1,13 +1,13 @@
 # OWNER 승인 게이트 G-1 ~ G-11
 
-**현재 (2026-12-09 11:5x, 6차 갱신 — CODELI CONDITIONAL ACCEPT 반영): G-1 완료 / G-4 push 실행 + expunge는 OWNER 발송 대기(G-12) / PUB-1·W-1 해결 / A7 스캔 패턴 scrub 완료 / P2 보류 확정 (cargo 미설치 유지) / CODELI·ODELI = 둘 다 Create 결정 (Orca 카드의 버튼은 OWNER가 누른다) / 미승인 = G-5·G-7·G-8 / 기본 거절 = G-9·G-10.** 이 표의 "상태" 칸이 바뀌기 전에는 해당 행의 execution 이 없다.
+**현재 (2026-12-09 12:1x, 7차 갱신 — OWNER 최종 결정 반영): G-1 완료 / G-4 push 실행 / G-12 = OWNER가 **감내** 최종 결정 (지원 요청 미발송, 기록 보존 후 추적 종료) / PUB-1·W-1 해결 / A7 스캔 패턴 scrub 완료 / P2 보류 확정 (cargo 미설치 유지) / CODELI·ODELI = 둘 다 Create 결정 (Orca 카드의 버튼은 OWNER가 누른다) / 미승인 = G-5·G-7·G-8 / 기본 거절 = G-9·G-10.** 이 표의 "상태" 칸이 바뀌기 전에는 해당 행의 execution 이 없다.
 
 | 게이트 | 내용 | 승인 시 열리는 작업 | 상태 |
 |---|---|---|---|
 | **G-1** | vis/ 소스 소재 인도 | P0-A~F (인수·재현·독립검증 착수) | **완료 — 코드가 `origin/main = b7aca21` 에 있고(15 파일), fresh clone에서 12/12 재현 성공.** 매니페스트는 BASELINE.md |
 | **G-2** | 개발 정본 호스트 결정 | P1-E CI, P1-A 구조 확정 | **정정 2026-12-09 — 최초 "GitHub Private 정본" → OWNER가 `smin022/quip` 를 의도된 공개로 확인. 이 리포 = 정본이면서 공개** |
 | **G-3** | Rust 도구체계 설치 (`cargo` 미설치 실측) | P2-A~E | **보류 확정 2026-12-09 — OWNER "P2 보류". 설치하지 않는다** |
-| **G-4** | 실제 공개·push | P1 실행 → 외부 가시화 | **실행됨 2026-12-09 11:2x — 재작성 히스토리를 force-push (`54feb89… → b7aca21`), 전 커밋 스캔 0건. 잔존: 서버가 옛 커밋을 SHA로 여전히 서빙 → expunge 필요** |
+| **G-4** | 실제 공개·push | P1 실행 → 외부 가시화 | **실행됨 2026-12-09 11:2x — 재작성 히스토리를 force-push (`54feb89… → b7aca21`), 전 커밋 스캔 0건. 잔존(서버가 옛 커밋을 SHA로 서빙)은 OWNER 감내 결정으로 추적 종료 — 기록은 INCIDENT 절에 보존** |
 
 ## 실측 차단 (2026-12-09 10:1x) — 원격 리포가 공개다
 
@@ -49,9 +49,9 @@ OWNER가 G-1의 답으로 준 `https://github.com/smin022/quip` 를 자격증명
 이 저장소에 push 되는 모든 커밋은 push 전에 leak scan 을 돌린다 (A7). 스캔 패턴의 **범주**는 ①사설망 IP 접두 ②운영자 계정명과 홈·마운트 경로 ③지급·포인트·블록·순위 수치 ④사내 다른 리포의 이름·SHA 다. **패턴의 구체 리터럴은 이 문서에 적지 않는다** — 리터럴을 적으면 "무엇을 감추는지"가 메타로 공개된다 (CODELI 판정 A7 잔여 1건, 2026-12-09 11:5x scrub). 리터럴 목록은 비공개 운영 원장의 스캔 노트에서 관리하고, 실행은 로컬 `git grep -nE "<patterns>" -- . ":(exclude)docs/GATES.md"` 형태로 한다.
 **결과 (실측):** 일반화 전 **12건** (README 1·PACKAGE 5·GATES 1·BASELINE 3·PROVENANCE 1·OPERATIONS 1) → 일반화 후 **0건**. 재작성 체인 4커밋(`288d8ca 98e8424 2000124 b7aca21`) 전수 스캔도 0건. `vis/modules/report.py` 의 `best=`·`peers=` 는 실행 시 값을 채우는 f-string 라벨이지 수치가 아니므로 유출이 아니다.
 
-**OWNER 결정 (2026-12-09 11:1x): (1) GitHub 지원 expunge 요청** — 요청 문안은 CODELI 초안을 그대로 쓴다: 리포 `smin022/quip`, history rewritten (filter-repo) and force-pushed, refs clean, but pre-rewrite commits remain fetchable by SHA (verified `git fetch --depth=1 origin db3d63a8…` succeeds), please expunge orphaned objects for `db3d63a8…`, `135c39b…`, `54feb89…` and any unreachable predecessors; no secrets (keys/mnemonics) were ever committed — the objects contain internal network paths and one operational snapshot. **발송은 OWNER 계정 행동이다** (`gh` 미인증·지원 폼은 웹).
-2. **filter-repo + force push** — 2026-12-09 11:2x **실행 완료** (`54feb89… → b7aca21`, 이후 문서 `eaa0f3e`). 그러나 재작성은 ref만 고치고 서버는 옛 객체를 SHA로 계속 서빙하므로(재검출 실측), **1의 expunge가 완료될 때까지 유출은 "봉인 대기" 상태다.**
-3. **감내** — 비권장으로 기각.
+**OWNER 결정 (2026-12-09 11:1x) → 정정 (12:1x, 최종): (1) GitHub 지원 expunge 요청은 철회 — 감내로 확정.** 지원 요청은 발송하지 않고, 이 사건은 아래 기록으로 종결한다. 이후 인용·추적은 하지 않는다. (당초 검토용 초안 문안은 git 이력과 아래 기록에 보존.)
+2. **filter-repo + force push** — 2026-12-09 11:2x **실행 완료** (`54feb89… → b7aca21`, 이후 문서 `eaa0f3e`). 그러나 재작성은 ref만 고치고 서버는 옛 객체를 SHA로 계속 서빙하므로(재검출 실측), **이 잔존은 OWNER 감내 결정으로 수용된다 — 더 이상 추적 과제가 아니다.**
+3. **감내** — **2026-12-09 12:1x OWNER가 이 방법을 최종 선택했다.** 근거: 공개 개발팀·공개 저장소라는 정체성 유지, 개발 속도 우선, 유출 내용이 자산 접근 가능 정보(키·시드·비밀번호)가 아니라는 실측(체인 전역에 키·니모닉 0건 — CODELI 재확인).
 **확정된 참고:** 재작성 이전 커밋 해시(`db3d63a8…` 등)는 공개 세계에서 **소진(burned)** 된 것으로 취급한다 — 이후 원장·문서 인용은 `288d8ca` 체인으로 한다. 내부 원본 사본은 CODELI 측에서 동결 보존 (삭제 없음).
 | **G-5** | 업스트림 MR 제출 | P2-G | 미승인 |
 | **G-6** | CODELI·ODELI 역할 처리 — 기존 5봇 매핑 vs 신규 등록 | §2 배정표 확정 | **승인 2026-12-09 — CODELI·ODELI 봇 신규 등록 (권장안 기각)** |

@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-09 12:0x (KST) · **12차 고정** · 계측: PowerShell `Get-FileHash` / `certutil` · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-09 12:1x (KST) · **13차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **12차 고정 (트리가 상류 코드를 포함한 공개 정본 전체가 됐다)**
+## 1. 이 저장소의 파일 — **13차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 26개 (본 문서 제외 25개, 총 110,693 B):
+`public-docs` 체크아웃 기준 트래킹 파일 26개 (본 문서 제외 25개, 총 111,346 B):
 
 **내 문서·설정 9개:**
 
@@ -16,14 +16,14 @@
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
 | `docs/BASELINE.md` | 11,577 | `E204C238DA03721041F8490E174049445E47D9E73663BA6E9D8026E9DBAED784` |
-| `docs/GATES.md` (A7 패턴 scrub 반영) | 9,571 | `A6C5DFDB39CE76C4F6B50EF388278102F2A9AF50CAB1B602EEE4E9F34EE34525` |
-| `docs/OPERATIONS.md` | 2,655 | `26ACF025183859718578FC7616F99B9E837E4F276C4A67A10533661E2333E9A0` |
+| `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
+| `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 27,496 | `81C755657D9B7718A825DB0258479C6E4BCDEB8A5CCB5078E54A4790BBB9DDB9` |
 | `vis/README.md` | 1,214 | `D48466EFD02B803620DB13C839D02356890EAF2ACEA60AAF9BB848E180BE598B` |
 
 **상류 소스 16개:** `LICENSE`(AGPL-3.0 전문, 34,527 B) + `vis/` 15개 `.py` — **blob SHA-1 매니페스트는 [BASELINE.md](BASELINE.md)가 정본**이다 (서버 바이트에 고정되는 식별자). SHA256은 이 PC의 `core.autocrlf=true` 체크아웃에서 값이 달라지므로(실측: 같은 파일 blob 280 B vs 워크트리 286 B) 여기에 적지 않는다.
 
-**11차→12차:** 내 문서 중 `GATES.md`만 바뀌었다 (8,829→9,571 — **A7 잔여 1건 scrub**: 스캔 패턴 리터럴을 문서에서 제거하고 범주만 남김 · G-3 보류 확정 · G-4 실행 기록 · expunge 요청 문안 등재). 트리 전체에 상류 코드가 합류해 총합이 57,979→110,693 B가 됐다. **전 트리 leak scan 0건 (제외 없이)** — GATES의 패턴 리터럴이 사라져 자기참조 히트도 없어졌다.
+**12차→13차:** OWNER의 **G-12 감내 최종 결정** 반영 — `GATES.md` 9,571→9,685 (expunge 요청 철회·추적 종료·burned 해시 규약 확정) · `OPERATIONS.md` 2,655→3,194 (**보호 우선순위 신설**: 별도 보호 대상은 자산 접근 가능 정보(키·시드·비밀번호)뿐, 운영 수치·경로는 공개 허용). 나머지 7개 문서는 바이트 불변(해시 재확인). **전 트리 leak scan 0건 (제외 없이)**, CJK 혼입 0건.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).
