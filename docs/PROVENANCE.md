@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-09 15:4x (KST) · **26차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-09 15:5x (KST) · **27차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **26차 고정**
+## 1. 이 저장소의 파일 — **27차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **30개** (본 문서 제외 **29개**, 총 **219,429 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **30개** (본 문서 제외 **29개**, 총 **221,511 B**):
 
 **내 문서·설정 9개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`까지 3회 확장) | 740 | `279E7F44BE73170C402D19A2D1E2468AED6AF2ECA1719D62CD412D3247BC0421` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (v0.2-2c 검증 + 배선 판정) | 34,238 | `E1F10290C89BE96C77654EDE571C5FA5DF3B2AEA7D9ECC39ACE61B5756671433` |
+| `docs/BASELINE.md` (v0.2-2c 검증 + 대조군 정의 C1/C2 + 관측 정정) | 36,320 | `37EF47CC4BF237B27AD8C2E03980CD36F41F0500A265F17F643021C1A9C92F44` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
@@ -38,6 +38,8 @@
 
 **25차→26차:** CODELI **v0.2-2c(결함 B) push** = `726bac6` (부모 `364ef68`, 2 files +302/−13). `BASELINE.md` 31,266→**34,238**(검증 + telemetry 배선 판정), 총합 201,504→**219,429 B**, 트래킹 30개(`test_ledger_schema_binding.py` 신설). 코드 이동: `rewards.py` `2e58a692…`→**`2d97538494ab2b2799af5e212141dfd77adbe3b2`**, `transport.py` `f364fd8f…`·`alert.py` `6eb63048…` **무변경**. 검증: fresh clone 80/80 OK, 내 제거 대조군(3개 문법 + 금액 검사 무력화)에서 **21건 적색 — 신규 18 + 기존 `test_rewards` 3 서브케이스**, CODELI가 보고한 "기존 69 green"과 내 수치가 다른 이유는 패치 폭 차이이며 두 측정 모두 스키마가 실제로 속박됨을 지지한다.
 **사고 기록(내 잘못, 원격은 무사):** 이 고정 직전 커맨드를 잘못 조립해(`commit -m … -b` 뒤 `|| … --amend`) **이미 push된 `364ef68`을 로컬에서 amend로 대체**했다(→ `7a76818`). 강제 push는 하지 않았으므로 원격 선혈은 온전했고, 복구는 ① 내 편집분을 임시 보관 ② `git reset --hard 726bac6` ③ 편집 복원 ④ 새 커밋 순서로 했다. 결과: 로컬 브랜치가 원격의 조상-자손 선혈에 다시 얹혔고, 잃은 변경은 없다. **교훈: push된 커밋에는 `--amend`를 쓰지 않는다. 새 변경은 항상 새 커밋.**
+
+**26차→27차:** `BASELINE.md` 34,238→**36,320** — 두 가지를 더해 ① **대조군 정의를 고정**(C1 = 스키마 검사만 제거 → 14, C2 = 전부 통과 → 21. 동결 트리에서는 C2를 표준으로 ODELI가 한 번 재고 C1은 참조로 남긴다. 한 트리·한 판정) ② **내 관측 오류 2건 정정**: `smin022/vis_v022*`는 원격이 아니라 로컬 브랜치(`ls-remote --heads`는 `refs/heads/main` 하나)이고, 브랜치 tip이 기준과 같다고 해서 "작업 없음"이 아니다 — 읽기 전용 `status`에서 배선 워크트리의 미커밋 작업(`rewards.py`·`test_rewards.py` 수정, `test_reject_telemetry_wiring.py` untracked 신설)이 확인됐다. **미커밋 워커 트리는 없는 작업이 아니라 아직 판정 대상이 아닌 작업**이다. 총합 219,429→**221,511 B**, 트래킹 30개 그대로.
 **정정 2건 (자기 기록):** ① 이 표의 `.gitignore` 행이 20차~22차 동안 **399 B / `A054E382…`에 고착**돼 있었다. 파일은 그 사이에 두 번 바뀌었는데(상류 병합→CODELI `claim_ledger.json`→제 `claim_ledger*`) 행을 갱신하지 않은 benim 놓침이다. 규칙 자체의 동작은 매번 새로 측정했으므로 검증 결론은 그대로이고, **표의 수치만 틀렸었다** — 지금 바로잡는다. ② 지난 턴에서 "CODELI가 alert 수정 커밋을 push했다"고 썼으나 **그건 잘못된 읽기**였다: 원격에는 `refs/heads/main = b9468c3` 하나만 있고 그 브랜치 ref는 아직 이 커밋을 가리킨다(수정 커밋 0건, 작업 진행 중). 따라서 v0.2-2b에 대한 검증은 아직 할 대상이 없다.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
