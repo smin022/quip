@@ -10,7 +10,7 @@
 | 공개 정본 커밋 | `b7aca2196b3b4da85decbb438d6b03c8af6ce319` (`origin/main`) | **확인** |
 | 히스토리 | `288d8ca` (P0) → `98e8424` (public-1) → `2000124` (public-2) → `b7aca21` (PUB-1 layout fix) — filter-repo 재작성으로 전 커밋에서 유출 형태 제거 | **확인** |
 | 재작성 전 SHA | `db3d63a8…` / `135c39b` / `54feb89` — 브랜치에서 제거됐지만 **서버가 여전히 SHA로 서빙** (아래 잔존 위험) | 확인 |
-| 파일 수 (공개) | `vis/` 아래 15개 트래킹 파일 | **확인** |
+| 파일 수 (공개) | `vis/` 아래 16개 트래킹 파일 (15개 `.py` + README.md — ODELI 1차 판정에서 지적, ls-tree 실측 일치) | **확인** |
 | 작업 주체 | CODELI (구현) · JAESUN (재작성·배치 수정) | — |
 
 ## 커밋된 바이트 매니페스트 (`git ls-tree -r --long b7aca21 -- vis`, 2026-12-09 실측)
@@ -45,7 +45,7 @@
 
 ## 재현 판정 (2026-12-09 11:2x, JAESUN)
 
-**custody 조건:** 아래는 **구현자 측 자체 확인**이며 독립 검증이 아니다. 조직 헌장상 독립 판정은 ODELI(또는 Q)의 몫이고, 그 판정문은 아직 없다. 여기의 "PASS"를 독립 인증이나 LIVE 승인으로 읽지 않는다.
+**custody 조건:** 아래는 **구현자 측 자체 확인**이다. 조직 헌장상 독립 판정은 ODELI(또는 Q)의 몫이며, **ODELI 1차 판정이 도착했다: HOLD** (2026-12-09 12:5x — 아래 §ODELI 1차 판정 절). 여기의 "PASS"를 독립 인증이나 LIVE 승인으로 읽지 않는다.
 
 - fresh clone(`b7aca21`) → `python -m unittest discover -s vis/tests -t .` = **Ran 12 tests / OK / exit 0** (재현 12/12)
 - `python -m vis --help` = 정상, 기본값에 내부 엔드포인트 없음 (`QUIP_HOST` env 또는 flag)
@@ -110,6 +110,22 @@ OK
 - **P0-D PASS** — 도구가 LIVE 체인 상태를 정확히 재현한다. 두 시점 스냅샷이 시간 경과 관점에서 모순 없고, era 전환·순위표·컨테이너 상태가 CODELI 보고와 정합.
 - **P0-F 재계산 PASS / 온체인 대조는 미검증** — 독립 재계산으로 CODELI와 동일한 1,938.5715를 얻었고 오차 0.0022(0.0001%)도 재현했다. 다만 **온체인 실지급 기록 자체는 여전히 CODELI 보고 인용**이다 — claim 이력 추적 부재가 v0.1의 한계(V2-1)로 남아 있어, 독립 검증자가 체인에서 직접 대조할 수 없다. V2-1이 이 마지막 구멍을 막는다.
 - 실행 조건: 격리 clone(`630a738`, tests 12/12 사전 통과) + 화이트리스트 읽기 명령만, era 경계(≈17:00)와 무간섭 시간대, 감사 전후 컨테이너 상태 동일.
+
+## ODELI 1차 독립 판정 (2026-12-09 12:5x) — **HOLD**
+
+의뢰: origin/main `87ef931` 전체 (msg_05840abce5e3). ODELI 결과와 내 처분:
+
+| ODELI 항목 | ODELI 결과 | JAESUN 처분 |
+|---|---|---|
+| (1) 테스트 재현 | **PASS** — 12/12 OK | 내 결과와 일치 |
+| (2) P0-D LIVE audit | **불가** — 접속 시도한 `34.22.100.175`(공개 IP) ping 100% loss · SSH timeout | **endpoint 오기로 판정** — 실측 작동 endpoint는 사설망 호스트(v0.1 기본값, BatchMode 키 인증). 내 12:44 실행이 그것으로 성공. ODELI에 정정 전달 완료 — 동일 --host로 재실행 예정 (era 경계 17:00 우회) |
+| (3) payout 수식 | **PASS** — 1,938.5715 수렴 | 내 결과와 일치 |
+| (4) W-2 반증·심화 | **재현 + 심화 — ALLOWED 8건** (내 5건보다 많다: 경로 미속박이 더 넓다) | 수용 — W-2 범위 확대를 v0.2 요구에 반영 |
+| (4) W-3 확인·심화 | **severity 상향 — `author_submitExtrinsic` 통과 실증** | 수용 — RPC 채널이 변형 계열 extrinsic 제출까지 허용한다는 것. 수정 오더 발행: `rpc()` 메서드 allow-list (CODELI, msg_d1398e779352) |
+| 신규 발견 | `vis/modules/report.py:54` **`proj_17` 하드코딩** (실측 일치) | 수정 오더에 포함 (env 파생 또는 unknown) |
+| 신규 지적 | vis/ 파일 수 16 vs BASELINE 15 불일치 | **계산 차원 차이** — ls-tree 실측 16 = 15 `.py` + README.md; BASELINE 표는 .py blob 매니페스트만 수록. 위 표에서 16개로 정정 |
+
+**종합:** 기능 정확성(디코더·수식·테스트)은 독립적으로도 재현됐다. HOLD의 사유는 (a) LIVE 관측 미달(ODELI endpoint 문제 — 해제 조건: 작동 endpoint로 재실행)과 (b) W-3·W-2 구멍의 존재다. → **처리 순서: CODELI v0.1.2 패치(rpc allow-list + proj_17) → ODELI 재판정(LIVE 포함) → HOLD 해제 여부 결정.**
 
 ## P0-E 화이트리스트 반증 (실측 2026-12-09 11:0x, 격리 worktree, 원격 접촉 0)
 

@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-09 12:5x (KST) · **14차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-09 13:0x (KST) · **15차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **14차 고정**
+## 1. 이 저장소의 파일 — **15차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 26개 (본 문서 제외 25개, 총 125,714 B):
+`public-docs` 체크아웃 기준 트래킹 파일 26개 (본 문서 제외 25개, 총 127,744 B):
 
 **내 문서·설정 9개:**
 
@@ -15,15 +15,15 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단 병합) | 399 | `A054E38250378EB5BD007312F77AF41F85C387FE388DDE8F4C9ABE95E5B17965` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (**LIVE 실측 재현 추가**) | 13,545 | `F73B1E0B3B0874122CC85C501F19114BF489935B6E47AAF4F6D869DD0CD07A67` |
+| `docs/BASELINE.md` (**ODELI 1차 판정 HOLD 기록**) | 15,575 | `8C0B81A3B2E7322AAA83A36644BD7722FBFA0D7D0E43706C3DA1AFF6AB4F8906` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 27,496 | `81C755657D9B7718A825DB0258479C6E4BCDEB8A5CCB5078E54A4790BBB9DDB9` |
 | `vis/README.md` | 1,214 | `D48466EFD02B803620DB13C839D02356890EAF2ACEA60AAF9BB848E180BE598B` |
 
-**상류 소스 16개:** `LICENSE`(AGPL-3.0 전문, 34,527 B) + `vis/` 15개 `.py` — **blob SHA-1 매니페스트는 [BASELINE.md](BASELINE.md)가 정본**이다 (서버 바이트에 고정되는 식별자). SHA256은 이 PC의 `core.autocrlf=true` 체크아웃에서 값이 달라지므로(실측: 같은 파일 blob 280 B vs 워크트리 286 B) 여기에 적지 않는다.
+**상류 소스 16개:** `LICENSE`(AGPL-3.0 전문, 34,527 B) + `vis/` 16개(15개 `.py` + README.md) — **blob SHA-1 매니페스트는 [BASELINE.md](BASELINE.md)가 정본**이다. SHA256은 이 PC의 `core.autocrlf=true` 체크아웃에서 값이 달라지므로(실측: 같은 파일 blob 280 B vs 워크트리 286 B) 여기에 적지 않는다.
 
-**13차→14차:** `BASELINE.md` 11,577→13,545 — **P0-D·P0-F LIVE 재현 섹션 추가** (OWNER 승인 "다 승인"으로 12:44 read-only 실행: CODELI 09:24 스냅샷과의 시간경과 대조, era 106 순위 3 확정, payout 재계산 1,938.5715 독립 재현, claimable_now 2,619.2025 신규 실측, WATCH verdict 기록). A7 스캔 기준은 OWNER 보호 우선순위 결정에 따라 **비밀 클래스(키·시드·니모닉·자격증명)로 축소** — 운영 수치는 공개 허용되어 문서에 실측값을 적는다. 비밀 클래스 스캔 0건, CJK 혼입 0건.
+**14차→15차:** `BASELINE.md` 13,545→15,575 — **ODELI 1차 독립 판정(HOLD) 절 추가**: 테스트·수식 PASS 재확인, W-2 8건·W-3 `author_submitExtrinsic` 통과 심화 수용, `report.py:54` proj_17 발견, vis/ 16파일 정정, P0-D는 ODELI의 endpoint 오기(공개 IP)로 판정. 수정 오더는 CODELI(msg_d1398e779352), ODELI 정정 회신(msg_0338b030aad2) 완료 — **CODELI 패치 push 후 ODELI 재판정이 HOLD 해제 절차다.** 비밀 클래스 스캔 0건, 운영 수치는 공개 허용 범위.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).
