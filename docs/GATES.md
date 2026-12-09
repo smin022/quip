@@ -1,12 +1,12 @@
 # OWNER 승인 게이트 G-1 ~ G-11
 
-**현재 (2026-12-09 11:3x, 5차 갱신): G-1 완료(vis 코드 공개 정본에 존재·재현됨) / G-2·G-6·G-11 승인 실행 / G-4 push 실행됨 — 단 서버 expunge 잔존 / PUB-1·W-1 해결 / 미승인 = G-3·G-5·G-7·G-8 / 기본 거절 = G-9·G-10.** 이 표의 "상태" 칸이 바뀌기 전에는 해당 행의 execution 이 없다.
+**현재 (2026-12-09 11:5x, 6차 갱신 — CODELI CONDITIONAL ACCEPT 반영): G-1 완료 / G-4 push 실행 + expunge는 OWNER 발송 대기(G-12) / PUB-1·W-1 해결 / A7 스캔 패턴 scrub 완료 / P2 보류 확정 (cargo 미설치 유지) / CODELI·ODELI = 둘 다 Create 결정 (Orca 카드의 버튼은 OWNER가 누른다) / 미승인 = G-5·G-7·G-8 / 기본 거절 = G-9·G-10.** 이 표의 "상태" 칸이 바뀌기 전에는 해당 행의 execution 이 없다.
 
 | 게이트 | 내용 | 승인 시 열리는 작업 | 상태 |
 |---|---|---|---|
 | **G-1** | vis/ 소스 소재 인도 | P0-A~F (인수·재현·독립검증 착수) | **완료 — 코드가 `origin/main = b7aca21` 에 있고(15 파일), fresh clone에서 12/12 재현 성공.** 매니페스트는 BASELINE.md |
 | **G-2** | 개발 정본 호스트 결정 | P1-E CI, P1-A 구조 확정 | **정정 2026-12-09 — 최초 "GitHub Private 정본" → OWNER가 `smin022/quip` 를 의도된 공개로 확인. 이 리포 = 정본이면서 공개** |
-| **G-3** | Rust 도구체계 설치 (`cargo` 미설치 실측) | P2-A~E | 미승인 (이 PC 변경) |
+| **G-3** | Rust 도구체계 설치 (`cargo` 미설치 실측) | P2-A~E | **보류 확정 2026-12-09 — OWNER "P2 보류". 설치하지 않는다** |
 | **G-4** | 실제 공개·push | P1 실행 → 외부 가시화 | **실행됨 2026-12-09 11:2x — 재작성 히스토리를 force-push (`54feb89… → b7aca21`), 전 커밋 스캔 0건. 잔존: 서버가 옛 커밋을 SHA로 여전히 서빙 → expunge 필요** |
 
 ## 실측 차단 (2026-12-09 10:1x) — 원격 리포가 공개다
@@ -45,19 +45,14 @@ OWNER가 G-1의 답으로 준 `https://github.com/smin022/quip` 를 자격증명
 
 **내 행동:** push 하지 않았다. `remote add origin` + `fetch` 는 읽기 전용이라 부작용이 없지만, 이 상태로 내 문서를 descendant push 하면 **유출이 정본 히스토리에 굳어지는 판에 참여**하게 된다. 내 문서의 운영 수치는 A7 기준으로 일반화했고, 아래 스캔에서 0건이다.
 
-**내 문서 A7 스캔 (재현 가능):**
-```
-git -C C:\Users\user\quip grep -nE "192\.168|media/sung|sung@|1938\.57|1,938|365,?783|5,?720 ?pts|rank ?#1|best=|peers=|22:57|0\.0022|era 10[0-9]|open-interior|a84c7fa" -- . ":(exclude)docs/GATES.md"
-```
-결과 **0건**. 제외 없이 돌리면 1건이 잡히는데, 그것은 이 스캔 명령 텍스트 자기자신(`docs/GATES.md:50`)이지 유출 값이 아니다 — 패턴 목록을 문서에 적으면 unavoidable 이므로 위처럼 제외하고, 제외 대상이 숨기는 것이 없는지 한 번 더 눈으로 확인한다.
-**일반화 전 실측은 12건**이었다: README 1·PACKAGE 5·GATES 1·BASELINE 3·PROVENANCE 1·OPERATIONS 1. 운영 수치는 "내부 원장" 참조로 바꾸고, 사내 다른 리포의 이름·SHA도 여기서 제거했다.
+**내 문서 A7 스캔 (절차만 공개, 패턴 리터럴은 비공개):**
+이 저장소에 push 되는 모든 커밋은 push 전에 leak scan 을 돌린다 (A7). 스캔 패턴의 **범주**는 ①사설망 IP 접두 ②운영자 계정명과 홈·마운트 경로 ③지급·포인트·블록·순위 수치 ④사내 다른 리포의 이름·SHA 다. **패턴의 구체 리터럴은 이 문서에 적지 않는다** — 리터럴을 적으면 "무엇을 감추는지"가 메타로 공개된다 (CODELI 판정 A7 잔여 1건, 2026-12-09 11:5x scrub). 리터럴 목록은 비공개 운영 원장의 스캔 노트에서 관리하고, 실행은 로컬 `git grep -nE "<patterns>" -- . ":(exclude)docs/GATES.md"` 형태로 한다.
+**결과 (실측):** 일반화 전 **12건** (README 1·PACKAGE 5·GATES 1·BASELINE 3·PROVENANCE 1·OPERATIONS 1) → 일반화 후 **0건**. 재작성 체인 4커밋(`288d8ca 98e8424 2000124 b7aca21`) 전수 스캔도 0건. `vis/modules/report.py` 의 `best=`·`peers=` 는 실행 시 값을 채우는 f-string 라벨이지 수치가 아니므로 유출이 아니다.
 
-**OWNER 결정 필요 — 수정 방법 1개:**
-1. **리포 삭제 후 재작성 (권장)** — `54feb892` 트리만 단일 root 커밋으로 새 리포에 올리고 구 리포를 삭제·재생성. 커밋 3개뿐이라 비용 최소, 유출 경로를 원천 차단. GitHub 지원에 구 리포 완전 제거를 요청할 수 있다.
-2. **히스토리 rewrite + force push** — `git filter-repo` 등으로 db3d63a 를 깨끗한 루트로 재작성. 가능하지만 GitHub 캐시·피드에 잔존할 수 있고 "삭제됐다"를 증명하기 어렵다.
-3. **감내 + 로테이션** — 공개된 호스트 사용자명/IP/운영 지표를 사실상 무해하다고 판정하고, 사설망 접근이 외부에 닫혀 있음을 확인한 뒤 진행. (IP가 사설 주소라 직접 공격면은 좁으나, **수익·순위 데이터 공개**는 남는다.)
-
-권장 순서: ① 방법 결정 ② 재작성된 정본 확인 ③ 내 문서 push (1분) ④ P0 코드 인수·재현 (ODELI/Q).
+**OWNER 결정 (2026-12-09 11:1x): (1) GitHub 지원 expunge 요청** — 요청 문안은 CODELI 초안을 그대로 쓴다: 리포 `smin022/quip`, history rewritten (filter-repo) and force-pushed, refs clean, but pre-rewrite commits remain fetchable by SHA (verified `git fetch --depth=1 origin db3d63a8…` succeeds), please expunge orphaned objects for `db3d63a8…`, `135c39b…`, `54feb89…` and any unreachable predecessors; no secrets (keys/mnemonics) were ever committed — the objects contain internal network paths and one operational snapshot. **발송은 OWNER 계정 행동이다** (`gh` 미인증·지원 폼은 웹).
+2. **filter-repo + force push** — 2026-12-09 11:2x **실행 완료** (`54feb89… → b7aca21`, 이후 문서 `eaa0f3e`). 그러나 재작성은 ref만 고치고 서버는 옛 객체를 SHA로 계속 서빙하므로(재검출 실측), **1의 expunge가 완료될 때까지 유출은 "봉인 대기" 상태다.**
+3. **감내** — 비권장으로 기각.
+**확정된 참고:** 재작성 이전 커밋 해시(`db3d63a8…` 등)는 공개 세계에서 **소진(burned)** 된 것으로 취급한다 — 이후 원장·문서 인용은 `288d8ca` 체인으로 한다. 내부 원본 사본은 CODELI 측에서 동결 보존 (삭제 없음).
 | **G-5** | 업스트림 MR 제출 | P2-G | 미승인 |
 | **G-6** | CODELI·ODELI 역할 처리 — 기존 5봇 매핑 vs 신규 등록 | §2 배정표 확정 | **승인 2026-12-09 — CODELI·ODELI 봇 신규 등록 (권장안 기각)** |
 | **G-7** | alert→스케줄러 자동화 배선 | V2-4 | 미승인 (스케줄 wake의 API 소모 약관 검토 후) |
