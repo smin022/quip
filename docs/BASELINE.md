@@ -204,6 +204,22 @@ ODELI가 별도 기재한 결함 2건 (비차단, v0.2.1 교정 권고):
 
 **판단:** 두 결함 모두 대장 기능이 **있는 상태에서** 정확성을 깎는 쪽이라 V2-1 PASS 자체는 유지한다. 다만 A는 운영자가 이미 받은 payout에 경보를 울리므로 승인된 ③(UNIT_RATE·traffic)보다 **먼저** 고친다 — 결함 단위 트랜잭션 규칙은 지키되 순서를 이렇게 바꾼 이유는 이 문서에 남긴다.
 
+## v0.2-2b 결함 A (alert 만료 경로) — JAESUN 재검증 (2026-12-09 15:1x, 기준 `79133c1`)
+
+| 항목 | CODELI 보고 | JAESUN 재측정 | 판정 |
+|---|---|---|---|
+| 체인 | 부모 단일 `04b7e4b`, push 15:01:48 | `ls-remote` = `79133c1f56c07ff315f15fa15ebe5049c77ff3e8`, `git diff --stat 04b7e4b..` = 3 files **+244/−8** (numstat 정확 일치) | **확인** |
+| 코드 변경 실재 | alert/rewards/test 변경 | blob 이동 확인: `alert.py` `304bcb8f…`→**`6eb63048f6d965f05b14daf7096dc0969b7d1d49`**, `rewards.py` `cb711897…`→**`2e58a6923ddf92c74a40dc292b564457a58e53f0`** | **확인** |
+| **복제 아닌 재사용** | 단일 구현 주장 | `alert.py:18`이 `from .rewards import classify_claim_state, load_claim_ledger`, 호출은 `alert.py:29`·`35`; 정의는 `rewards.py:44`·`83`, rewards 자기 경로(`101`·`112`)도 동일 함수. 게다가 `test_alert_claim_filter.py:154-155`가 **`assertIs`로 함수 동일성**을 단언 → 훗날 조용한 재복제가 테스트를 깬다 | **확인 (세 번째 증거)** |
+| 게이트 | transport 무변경 | `transport.py` = `f364fd8f167ece9b5f8c2cf448ff41f98bd89d57` (기준선과 동일) → READ_SCOPE·RPC_METHODS 확장 0 | **확인** |
+| 테스트 | 69 = 46+12+11, 2회 green (워커 실행) | fresh clone → **Ran 69 tests / OK** | **재현** |
+| **제거 대조군** | 격리 사본에서 신규 11 중 8 빨강 | 내가 만든 사본에서 `load_claim_ledger`만 중립화(`'ok', frozenset()`) → **69 중 9 실패**, 원본 트리는 69/69 green. 테스트가 실제 판정에 묶여 있음(항상 경보내는 구현이면 빨간다는 뜻) | **재현 (수치는 내 스텁이 더 좁게 건드려 9)** |
+| 시크릿 스캔 | 추가 244줄 8패턴 0건, 64hex 0건 | 내 패턴으로도 추가 라인 0건; tip grep 0건 | **확인** |
+
+**히스토리 잔존 — 귀속은 저입니다.** CODELI가 측정한 "운영 IPv4 형태가 git 히스토리에 남음"은 제 기록입니다: `git log --all -S` 결과 **`f288d47`(제가 넣음) → `0bd4927`(제가 제거, 커밋 메시지에 scrub 명시)**, tip `79133c1` grep 0건. 공개 리포라 과거 blob은 익명 열람 가능하지만, 지우려면 히스토리 rewrite가 필요하고 그건 이 리포의 모든 pinned SHA와 ODELI 판정 근거를 무효화합니다. **OWNER가 이미 "과거 커밋 문제는 기록만 남기고 추적하지 않는다"로 종결한 사안**(G-12 감내)과 같은 취급 — rewrite 하지 않는다. 남은 문서에는 리터럴을 적지 않고 이 문단으로 대체한다.
+
+**정류장:** 결함 A 해소. B(값 검증 미속박, item 31)·③(UNIT_RATE·traffic, item 24)·health 관측성(item 27)은 그대로 대기. ODELI 판정 대상 = `79133c1`.
+
 ## P0-E 화이트리스트 반증 (실측 2026-12-09 11:0x, 격리 worktree, 원격 접촉 0)
 
 `assert_readonly()` 에 문자열을 직접 넣어 시험했다. 네트워크·ssh 호출 없이 판정 함수만 실행했다.
