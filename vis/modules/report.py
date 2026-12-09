@@ -1,5 +1,19 @@
 """report — render audit markdown + 4-line signature + optional center_gate payload."""
 import datetime
+import os
+
+
+def resolve_project_id() -> str:
+    """Project identifier for the gate payload: QUIP_PROJECT_ID env, else "unknown".
+
+    There is no health-derived tier.  The health module's result dict carries no
+    project identifier (measured keys: best, finalized, lag, peers, syncing,
+    session_validators, member, alice_present, era, era_points_ours,
+    era_progress_pct, era_rank, authored_15m, container, restarts, verdict), so a
+    value derived from it cannot be read and is not faked here.  An unset or blank
+    environment falls to the literal "unknown" rather than a hard-coded project.
+    """
+    return os.environ.get("QUIP_PROJECT_ID") or "unknown"
 
 
 def audit_doc(host: str, health, keys, rewards, traffic) -> str:
@@ -51,7 +65,7 @@ def gate_payload(host, health, keys, rewards, traffic, event_id: str) -> dict:
     now = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     return {
         "event_id": event_id,
-        "project_id": "proj_17",
+        "project_id": resolve_project_id(),
         "agent": "CODELI",
         "event_type": "VIS_AUDIT",
         "status": "PASS",

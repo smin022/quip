@@ -29,6 +29,17 @@ READONLY_PATTERNS = [
 
 FORBIDDEN = re.compile(r"(rm |mv |cp |tee|>>|curl -X POST http(?!://127)|docker (stop|start|restart|kill|rm|create)|systemctl|reboot|mkfs|truncate|sed -i|chmod|chown|dd )")
 
+# Read-only RPC method allow-list, order VIS-V0.1.2-RPC-ALLOWLIST section 1.
+# Tuple, not set: membership is exact string equality against the caller's own
+# value, so an unhashable argument still reaches the PermissionError below.
+RPC_METHODS = (
+    "chain_getHeader",
+    "chain_getFinalizedHead",
+    "system_health",
+    "state_getStorage",
+    "state_getKeysPaged",
+)
+
 
 def assert_readonly(cmd: str):
     if FORBIDDEN.search(cmd):
@@ -48,6 +59,22 @@ def ssh_run(host: str, cmd: str, stdin_data: bytes = None, timeout: int = 25) ->
 
 
 def rpc(host: str, method: str, params=None, timeout: int = 25):
+    """Send a JSON-RPC call, gated on RPC_METHODS.
+
+    Allowed methods (read-only channel, order VIS-V0.1.2-RPC-ALLOWLIST section 1):
+      chain_getHeader, chain_getFinalizedHead, system_health,
+      state_getStorage, state_getKeysPaged.
+    Anything else raises PermissionError.  The reason for pinning the set is that
+    the RPC endpoint is reachable for reads only; submission and code-change
+    methods must not be callable from this suite at all.
+
+    The guard binds the method-name dimension only.  It compares the caller's
+    string verbatim (no strip, no casefold) and constrains nothing else: params,
+    the chosen host, and the underlying command remain subject to their own
+    checks, not to this one.
+    """
+    if method not in RPC_METHODS:
+        raise PermissionError("VIS rpc method not on read-only allow-list")
     payload = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params or []}).encode()
     out = ssh_run(host, "curl -s -m 8 -X POST -H Content-Type:application/json --data-binary @- http://127.0.0.1:9944",
                   stdin_data=payload, timeout=timeout)
