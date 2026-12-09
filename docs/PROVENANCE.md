@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-10 01:1x (KST) · **42차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-10 01:2x (KST) · **43차 고정(최종)** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **42차 고정**
+## 1. 이 저장소의 파일 — **43차 고정(최종)**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **36개** (본 문서 제외 **35개**, 총 **367,423 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **36개** (본 문서 제외 **35개**, 총 **368,851 B**):
 
 **내 문서·설정 9개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (범위 재개정 C7 — C6 의뢰, C3 범위 제외 해석) | 63,970 | `CC47DB8B7FA900BE63001676426DF6466BDBC215AEC427CB03A566870476305A` |
+| `docs/BASELINE.md` (C6 PASS + C7 태그 — v0.2 닫힘) | 65,398 | `EE83E776752901948577E699DEC1CCB446DCBAAAC704307F0438E5F52D62280A` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
@@ -73,6 +73,8 @@
 **40차→41차:** C2~C5 실행 반영 — BASELINE 60,935→**63,223**, 총합 357,050→**366,676 B**, 추적 35→**36**(CODELI `vis/tests/test_claimable_era_regression.py` +150 신규, 부모 `18c0ef1`). 제 재검증: fresh clone **158 OK**(=156+2), 순수 추가·`vis/core`·`vis/modules` 무접촉(`--name-only` 빈 결과), 신규 파일 audit(def test 2/금액 리터럴 0/issubset 0/비한글 0/subprocess mock+env clear/정확 집합 `{106}`·`{108}`), 케이스 A의 "fixture 전용" 구분 표기 인수. C4·C5 LIVE 왕복(동 트리): rewards DENIED 0·drift honest unknown, traffic 13.96 tx/min 윈도우 메타 전부. **C5 = 정지선** — ODELI 재판정·태그 미실행이므로 v0.2는 **미완결(C3 확인원 대기 + C6/C7 보류)**. 코드 기준선 라벨은 제 규약대로: `85d40fb`(C1부터 불변) + `18c0ef1`은 docs+테스트 전용 추가.
 
 **41차→42차:** OWNER 범위 재개정 **"c7까지 진행"**(12-10 01:1x) — C6·C7 재개, C3는 **범위 제외로 집행**(확인원 별도 도착 시 v0.3/추가 판). BASELINE 63,223→**63,970**, 총합 366,676→**367,423 B**, 추적 36·코드 0건. **C6 ODELI 의뢰** `msg_d138e48738b9`(동결 `18c0ef1`): v0.2-3f 3조건 + 상속-거부 제거증명 + D3 live 왕복 + D4 합성 honesty + C2 fixture-only 구분 + 158·순수 추가 + hasher 선행조항 수록 + C3 제외 명시. PASS 시 C7 `v0.2.0` 태그 push(재명령이 태그 승인). 회신까지 코드·문서 락.
+
+**42차→43차(최종):** **ODELI C6 판정 PASS**(`msg_ec189ab384b7` 회신, 증거 item 45 — 동결 `18c0ef1`·vis `85d40fb`): CA12·CB14·CC7 재현 + CD 상속-거부 제거증명 1 ERROR, D3 live 왕복 관철(88-hex 5건 → getStorage PASSED), axis 인코딩 5, D4 합성 전용(honesty 명시), 158·계보(133→156→158), transport 10 심볼 byte-identical·MOVED 2, alert 3-tree 불변, canary 7/7 스캔 vis/ 0. → **C7 태그 `v0.2.0` = `18c0ef1`** 부여·push. BASELINE 63,970→**65,398**, 총합 367,423→**368,851 B**, 추적 36·코드 0건. **v0.2 CLOSED**(명시 제외: C3 교체·P0-F era103 live — OWNER 결정, 기록만). 이 표는 v0.2 기준선의 최종 고정이고, 이후 변경은 v0.3 계보에서 새 계대로 이어진다. PASS ≠ LIVE 운영 승인.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).

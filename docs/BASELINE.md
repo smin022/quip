@@ -433,6 +433,12 @@ C1~C7이 v0.2의 전부이며 **직렬(C1→중간확인→C2→C3·C4→C5→C6
 
 C5 정지선이 C7로 재확대됐다. 해석 기록: C3 확인원 질문은 **"범위 제외"**로 집행(확인원이 별도로 오면 v0.3/추가 판) — 즉 v0.2는 UNIT_RATE 교체 없이 닫힌다. **C6 ODELI 최종 판정 의뢰**(`msg_d138e48738b9`, 동결 `18c0ef1`): v0.2-3f 3조건(CA/CB/CC + 상속-거부 제거증명 + D3 live 왕복 + D4 합성구간 honesty + 스크럽 잔존의 코멘트 계열 명시), C2 회귀의 "fixture-only" 구분 수록, 158 재현+순수 추가, hasher 등록 선행조항의 판정문 수록, C3 제외 명시. PASS 시 **C7 `v0.2.0` 태그**를 내가 push한다(OWNER 재명령이 태그 승인). 회신 전까지 코드·문서 락.
 
+### C6 최종 판정 — ODELI **PASS** + C7 태그 (`v0.2.0` @ `18c0ef1`) (2026-12-10 01:1x, 증거 ODELI item 45)
+
+`msg_d138e48738b9` 의뢰 → **PASS**(동결 `18c0ef1` · vis 코드 `85d40fb`). 요지: HOLD 3조건 재현(CA12·CB14·CC7) + **CD 신규**(`binding is None → pass` 치환 시 상속-거부 테스트 1건 ERROR — fail-closed 실결속), D3 live 왕복 관철(실 88-hex 5건 keysPaged→getStorage PASSED, rewards 6-era 산출), **axis 인코딩 5 테스트**(동폭 다른 hasher 구분·교차 양방향 DENIED·blake2 96-hex DENIED — "축을 인코딩하라" 규칙 충족), D4는 합성 250·3000키로만(beyond-cap live 미발동,작동 주장 안 함), 스크럽 vis/ 0(canary 7/7), transport 심볼 단위 무접촉(RPC_METHODS·READ_SCOPE 등 10 심볼 byte-identical, MOVED는 `rpc` docstring과 `_storage_key_allowed`뿐), alert 3-tree 불변, C2 회귀 A/B의 fixture-only·합성 구분 수록, 158=133·156 계보 재현.
+
+**C7 실행**: 태그 **`v0.2.0`** = `18c0ef1`(vis 코드 = `85d40fb`)에 부여·push. **v0.2 닫힘.** 명시 제외(OWNER 결정): C3 UNIT_RATE 교체(단위 모순 미해결 — v0.3/확인원 대기), P0-F era 103 live 재측정(창 밖, 기록·fixture로만). 잔존 3(rewards.py:15·:313 코멘트, `state="pruned/absent"` collapse — 다음 정리 후보, 현 판정 조건 아님)은 v0.3 트랜잭션 목록에 합류. **PASS ≠ LIVE 운영 승인.**
+
 ## 인증 문구 (Q가 채운다)
 
 ```
