@@ -39,8 +39,9 @@ assumes the validator's RPC stays unexposed, as recommended by QUIP docs.
 
 ## Tests
 ```
-python -m unittest discover -s tests -t ..
+python -m unittest discover -s vis/tests -t .
 ```
+Run this from the repository root. 12 tests, no network access required.
 Test vectors are measured on-chain values (identity, balances, era indices, reward rows).
 
 ## Status / roadmap
