@@ -372,6 +372,15 @@ CODELI가 오더 `msg_86cd3dd24bd8` 결과를 `470049e` 위에 FF push(로컬 �
 
 **HOLD 해제 조건 = v0.2-3f 수정 트랜잭션 범위:** ① READ_SCOPE map 규칙을 실측 Twox64Concat 속박으로 교정, `2a1fd47`의 8-hex(Identity 가정) 추인 기록 파기, fixture는 실제 키 모양(88hex)으로 — **OWNER 추인 완료(item 39 e565: `prefix + len 88 + xxh64(꼬리 8hex)==중간 16hex` 재계산 일치 속박)** ② `_erp_for` 페이지 경계 가드(순회 또는 absent/beyond-page 분리) ③ amount 리터럴 4건 → `UNIT_RATE × pts` 재계산 식. LIVE 왕복은 제 검증 단계에서 실호스트로 수행해 판정 근거로 바친다(단위 테스트는 offline 유지). 본 HOLD는 `cdfcca8`에만 속한다 — 수정판은 새 트리에서 최종 판정, 한 트리 한 판정.
 
+### CODELI 교차 검증의 두 추가 발견 (2026-12-09 17:3x, 회신 `msg_9ffa72512680`) — v0.2-3f 보충 조건
+
+CODELI가 제 값을 **리포 자체 함수로만** 재계산해 3/3 일치 확인(`encoding.py:21`의 `xxh64` 사용, 외부 해시 패키지 불요)하고 두 가지를 보탰다. 전부 타당해 인수하며 보충지시로 승격했다:
+
+1. **이 결함은 체인 없이 잡을 수 있었다.** `encoding.py`에는 이미 해셔별 키 생성식이 있다(`account_storage_key` = `storage_key + blake2_128(raw) + raw` = Blake2_128Concat 구현·검증된 상태). 그런데 v0.1.2/v0.2-1 계열은 그 함수들을 쓰지 않고 "u32 raw 8hex"라는 제3의 가정을 fixture에 넣었다. → **정식 판정 조건 승격: 게이트는 리포 자기 인코더로 생성한 키를 통과시켜야 한다** (`storage_key(pallet,item) + hasher(raw)`로 만든 키가 게이트를 지나는지 보는 offline 왕복). live 왕복과 함께 두 축의 증명 — 하나는 실체 정합, 하나는 리포 안의 자기모순 차단.
+2. **접미 폭은 항목별 해셔의 함수다.** ERP는 twox64Concat이라 +24hex지만, 계정 계열은 Blake2_128Concat이라 +40hex(`rewards.py:14` 주석계), Ledger 계열은 또 다르다. **접미를 global하게 24로 바꾸는 최소 수정은 ERP만 고치고 나머지를 새 오인으로 만든다.** → READ_SCOPE의 map 항목은 **항목별 해셔(또는 접미 생성식) 정보**를 가져야 한다. OWNER가 추인한 재계산 일치 속박(e565)은 ERP 한 계에 대한 올바른 형태이고, 일반화는 이 항목별 모델로 한다.
+
+**규칙 승격(운영):** params 게이트의 shape 추인에는 ① live read-only 왕복 ≥1회(기존) ② 리포 인코더 산출 키의 게이트 통과 테스트(신규)를 모두 요구한다. ②가 있으면 D3류는 판정 전에 자체 검출된다.
+
 ## 인증 문구 (Q가 채운다)
 
 ```
