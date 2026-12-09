@@ -1,9 +1,9 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-09 14:5x (KST) · **22차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-09 15:0x (KST) · **23차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **22차 고정**
+## 1. 이 저장소의 파일 — **23차 고정**
 
 `public-docs` 체크아웃 기준 트래킹 파일 **28개** (본 문서 제외 **27개**, 총 **184,833 B**):
 
@@ -12,7 +12,7 @@
 | 파일 | bytes | SHA256 |
 |---|---|---|
 | `.gitattributes` | 224 | `610F32737B3629EDA6E43CE503AE615E72425F96FE516C956D34548E316D7FC0` |
-| `.gitignore` (상류 3규칙 + 비밀 차단 병합) | 399 | `A054E38250378EB5BD007312F77AF41F85C387FE388DDE8F4C9ABE95E5B17965` |
+| `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`까지 3회 확장) | 740 | `279E7F44BE73170C402D19A2D1E2468AED6AF2ECA1719D62CD412D3247BC0421` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
 | `docs/BASELINE.md` (v0.2-1·v0.2-2 검증 + ODELI PASS/결함 2건) | 27,192 | `F7F1DD56CEA35B96BC759BD61E0DA9830422E37EC7418140F6074A1433D618CB` |
@@ -29,7 +29,10 @@
 **18차→19차:** CODELI **v0.2-1 push**(`2a1fd47`, 부모 `420d088` 단일·FF·vis 2파일만 변경)에 대한 제 재검증 기록 — `BASELINE.md` 18,608→21,848: 테스트 46/46 재현, READ_SCOPE 3건 실측, 14개 클래스 반증(우회 0건), 정규화 접음 안전성 확인(제 1차 probe의 기대값 라벨 오류를 명시 정정), 잔존 결함 4건 분류, 그리고 docs에서 **공개 IPv4 리터럴 1건 제거**(CODELI 지적 #4, 제 영역). 이번 스캔에서 docs의 IPv4·계정·경로 형태는 0건.
 **v0.2-1 이동폭 실측 (rebase 후 트리 기준, 18차 스냅샷 대비):** `vis/core/transport.py` 4,278→**10,392** (SHA256 `43D50A29…`→`BB1E778AF56BDB32363274E7477C9B070B22B75D62D2E74D0FEE5DEAAE65B794`) · `vis/tests/test_transport.py` 5,379→**19,079** (→`8F3AE5DC5CCE7DB4D40FB87BDDE16E5D051D1275BA215E632F74AEE62155A258`). 나머지 코드 파일은 불변 — 즉 변경이 오더 범위로 좁혀졌다는 증거다.
 
-**19차→22차 요약 (코드 2건 + 문서):** v0.2-1 `2a1fd47`(transport+test_transport) → 제 검증 `0bd4927` → v0.2-2 `7d36903`(`.gitignore`·`report.py`·`rewards.py`·`test_rewards.py` 신설) → 제 검증·`.gitignore` 확장 `8e439e2` → `0b02cd3` → 현재. 코드 이동: `report.py` 4,557→5,406 (`1D776856…`), `rewards.py` 2,273→6,943 (`FFD10769…`), `test_rewards.py` 신설 11,932 (`C118E8EC…`), `.gitignore` 399→505→**676** (`82CBBBB1…`, `claim_ledger*` 확장 후 현재 커밋에서 재측정 예정), **`transport.py`는 `f364fd8f…` blob으로 두 트랜잭션 동안 무변경** — allow-list 확장 0건의 물증. 문서 이동: `BASELINE.md` 21,848→22,767→25,480→**27,192**.
+**19차→22차 요약 (코드 2건 + 문서):** v0.2-1 `2a1fd47`(transport+test_transport) → 제 검증 `0bd4927` → v0.2-2 `7d36903`(`.gitignore`·`report.py`·`rewards.py`·`test_rewards.py` 신설) → 제 검증·`.gitignore` 확장 `8e439e2` → `0b02cd3` → `b9468c3`. 코드 이동: `report.py` 4,557→5,406 (`1D776856…`), `rewards.py` 2,273→6,943 (`FFD10769…`), `test_rewards.py` 신설 11,932 (`C118E8EC…`), `.gitignore` 399→505→676→**740**, **`transport.py`는 `f364fd8f…` blob으로 세 트랜잭션 동안 무변경** — allow-list 확장 0건의 물증. 문서 이동: `BASELINE.md` 21,848→22,767→25,480→**27,192**.
+
+**22차→23차:** `.gitignore` 676→**740** — CODELI가 v0.2-2에서 측정한 잔여 갭(도트 접두 변형 `.claim_ledger.json` / `.claim_ledger.json.swp`이 `claim_ledger*`에 걸리지 않음)을 **제 트리에서 재현**한 뒤 `*claim_ledger*`로 확장. 대조군: 긍정 8종 전부 차단(`.claim_ledger.json`, `.claim_ledger.json.swp`, `.bak`, `.tmp`, `claim_ledger.era.json`, `vis/claim_ledger.json`, `.vis_claim_ledger.json.bak`), 부정 6종 무영향(`README.md`·`docs/BASELINE.md`·`vis/modules/rewards.py`·`claims_note.md`·`claim_notes.md`·`vis/__main__.py`), `git ls-files`에 해당 이름 0건. 트리 총합 184,833→**184,897 B**.
+**정정 2건 (자기 기록):** ① 이 표의 `.gitignore` 행이 20차~22차 동안 **399 B / `A054E382…`에 고착**돼 있었다. 파일은 그 사이에 두 번 바뀌었는데(상류 병합→CODELI `claim_ledger.json`→제 `claim_ledger*`) 행을 갱신하지 않은 benim 놓침이다. 규칙 자체의 동작은 매번 새로 측정했으므로 검증 결론은 그대로이고, **표의 수치만 틀렸었다** — 지금 바로잡는다. ② 지난 턴에서 "CODELI가 alert 수정 커밋을 push했다"고 썼으나 **그건 잘못된 읽기**였다: 원격에는 `refs/heads/main = b9468c3` 하나만 있고 그 브랜치 ref는 아직 이 커밋을 가리킨다(수정 커밋 0건, 작업 진행 중). 따라서 v0.2-2b에 대한 검증은 아직 할 대상이 없다.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).
