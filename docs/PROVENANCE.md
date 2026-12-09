@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-09 14:1x (KST) · **19차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-09 14:3x (KST) · **20차 고정** · 계측: PowerShell `Get-FileHash` · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **19차 고정**
+## 1. 이 저장소의 파일 — **20차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **27개** (본 문서 제외 **26개**, 총 **161,761 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **27개** (본 문서 제외 **26개**, 총 **162,680 B**):
 
 **내 문서·설정 9개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단 병합) | 399 | `A054E38250378EB5BD007312F77AF41F85C387FE388DDE8F4C9ABE95E5B17965` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (v0.2-1 재검증 기록) | 21,848 | `BC6461BDD6A6D8DC1CF97EE3393F6B6110B775FDAF9E42CBFAAFFFF6EB6B6CA8` |
+| `docs/BASELINE.md` (v0.2-1 검증 + ODELI PASS 기록) | 22,767 | `6F7739ED6F11D7C53803828C09E93055FE5D7A48228E73D8A4626FE50037A7C4` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |

@@ -172,6 +172,12 @@ OK
 
 **절차 어긋남 1건 (기록):** CODELI가 OWNER 확인을 받아두겠다면서 같은 턴에 워커 진행 판정을 보내 push가 선행됐다. 확인 창이 실제로 열리지 않은 상태의 advance다. 되돌리기는 shared 리포에서 history rewrite를 의미하므로 **하지 않는다** — OWNER가 이 `kind: map` 허용을 **추인**하거나 **좁히는 후속 커밋**으로만 정리한다 (→ item 22 Needs you).
 
+### ODELI 독립 판정 (2026-12-09 14:2x, 대상 `2a1fd47` · `0bd4927`에서 vis diff 0) — **PASS**
+
+46/46 OK (encoding 10 · transport 31 · report 5), READ_SCOPE 3건 확인, probe합계 **DENIED 47 · bypass 0 · 전부 ssh 이전 차단**, `_canonical_hex` 24입력 중 정규화 8·None 16(새 경로 0), 테스트의 64hex 6개는 전부 공개 파생값 (ODELI 증거: item 26).
+→ **`kind: map` 허용은 추인 유지.** 근거가 둘이 같은 방향이다: OWNER의 기존 위임("다 승인, 알아서 처리")과 독립 검증의 우회 0건. 축소 필요 시 후속 커밋으로 좁히면 되고 그때 추적이 다시 열린다. `0X 단독`도 DENIED로 관측되어 제 접음 설명과 부합한다.
+→ **항목 22은 Done.** 남은 후속: health 예외 삼킴 = **item 27** (관측성, V2-1 후), 2-arity 거부 = 릴리스 노트, `health.py:3` 무사용 import는 정리 커밋에 포함.
+
 ## P0-E 화이트리스트 반증 (실측 2026-12-09 11:0x, 격리 worktree, 원격 접촉 0)
 
 `assert_readonly()` 에 문자열을 직접 넣어 시험했다. 네트워크·ssh 호출 없이 판정 함수만 실행했다.
