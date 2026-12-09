@@ -80,6 +80,21 @@ def load_claim_ledger(path=None):
     return "ok", frozenset(claimed)
 
 
+def classify_claim_state(era, ledger_status, claimed):
+    """The single ledger verdict — (claim_state, claim_basis) for one era.
+
+    Extracted verbatim from run()'s inline branch by VIS-V0.2-2B (defect A) so
+    the alert expiry path calls this same code instead of a copy; semantics are
+    unchanged (the 12 v0.2-2 regressions in test_rewards.py pin that).
+    "ok" ledger decides claimed/unclaimed by membership.  Every other status
+    (empty/missing/corrupt) decides NOTHING: the era stays UNKNOWN — never
+    treated as claimed (no optimistic pass), never silently dropped.
+    """
+    if ledger_status == "ok":
+        return ("claimed", "ledger") if era in claimed else ("unclaimed", "ledger")
+    return "unknown", "unknown"
+
+
 def run(host: str, lookback: int = 5, ledger_path: str = None) -> dict:
     ce = T.rpc(host, "state_getStorage", [storage_key("Staking", "CurrentEra")])
     cur = era_from_raw(ce)
@@ -94,10 +109,7 @@ def run(host: str, lookback: int = 5, ledger_path: str = None) -> dict:
             continue
         ours = [p for w, p in rows if w == QUIPSTACY]
         rank = (sorted(rows, key=lambda x: -x[1]).index((QUIPSTACY, ours[0])) + 1) if ours else None
-        if ledger_status == "ok":
-            claim_state, claim_basis = ("claimed", "ledger") if era in claimed else ("unclaimed", "ledger")
-        else:
-            claim_state, claim_basis = "unknown", "unknown"
+        claim_state, claim_basis = classify_claim_state(era, ledger_status, claimed)
         out["eras"].append({
             "era": era,
             "network_total": total,
