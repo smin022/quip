@@ -463,6 +463,13 @@ CODELI 보고(`msg_dcdf411477ed`)와 전 항목 일치: numstat 4파일(traffic.
 
 직렬 규칙에 따라 즉시 발령: CLI/env/config 경로에 남은 운영 값 하드코딩 잔존을 전수 식별하고, 실값 소스는 env/CLI로만, 기본값은 플레이스홀더(RFC5737·`user@`)로 유지 — **공개판 무노출 계승**. 잔존 0건으로 확인되면 그 자체를 grep+회귀 증명으로 종결한다(존재하지 않는 결함 고치기 금지). 게이트 심볼·READ_SCOPE·`_canonical_hex` 무접촉, D4 선행 금지.
 
+### D3 종결 — 잔존 0, 증거로 마감 (2026-12-10 19:5x, 워커 `ctx_dcf916ab2a70` 수정 0·커밋 0)
+
+판독 표 핵심 행을 CODELI가 원문 대조로, 제가 제 문서 축에서 확인: `health.py:6-8`(validator 공개키 2종 + FULL_ERA_POINTS=72000), `traffic.py:58-60`(SECONDS_PER_BLOCK=6·BLOCKS_PER_ERA=3360)·`:257`(baseline_1209 스냅샷), `__main__.py:20`(env 우선 + `USER@QUIP-VALIDATOR-HOST` 플레이스홀더), `keys.py:14`(env 우선 + placeholder 경로), `rewards.py:33-34/401`(ERAS_RETAINED=84·HOURS_PER_ERA=5.6·인라인 72000). 판정(회신 `msg_ffb7b8e4b19e`): **Q1·Q2·Q3 전부 비잔존 확정** — Q1은 온체인 공개 식별자(ODELI 4회 비시크릿 계승 축), Q2는 체인 프로토콜 파라미터이나 **동일 숫자 2곳 = ONE TRUTH 위반 소지로 v0.3 뒷칸(D4 병합 후보) 등록**, Q3은 프로토콜 규격 + 12-09 공개 관측 스냅샷(백분율·카운트, 금액 아님). → **D3은 잔존 0 증거 종결**(제출물: 패턴 집합(canary 발화) + file:행 판독 표 + 175 ID 집합 before==after + suite green), 빈 커밋 없음 — 오더의 무결과 사전바인딩이 실제로 작동한 첫 사례.
+**부수 관찰 처분:** ① `OPERATIONS.md:43`의 경로 형태 — 실측 결과 이 PC의 일반 리포 경로(`C:\Users\user\` 밑)로 OWNER 정책상 공개 허용 등급, 문서 수정 불필요. 단 "운영자 홈 절대경로" **형태 자체**는 제 과거 W-1 사각지대였으므로 **스캔 패턴 집합에 영구 추가**(이 문서 하단 게이트 문구로 승격). ② `keys.py:11` 무소비 import — v0.3 뒷칸 등록. ③ 워커 보고 표기 결함 3처(codepoint만 기록: U+5B8C/U+5168, 키릴 1열, U+304B) — CODELI가 최종 회신에서 정오표 처리, 커밋·수치 무영향.
+
+**v0.3 남은 칸:** D4(start fail-fast + 한계 6 종결 + Q2 상수 통합 병합 후보 + keys.py:11) → G1(clone 전체 175+N + LIVE 왕복 1회) → G2 ODELI → G3(v0.3.0 태그·43차 격 FINAL·CODELI-C A1~A5).
+
 ### D1a 착지 — 코멘트 2곳, HEAD `62e6643` (2026-12-10 18:4x, 제 독립 재측정 통과)
 
 numstat `vis/modules/rewards.py` **1파일 +10/−5**뿐, `test_unit_rate_drift.py`(`762142d3…`)·`transport.py`(`f1917647…`) blob 양쪽 완전 동일(동결 단언 원문 보존), **docstring 제거 후 ast.dump 일치**(문장 26=26 → 실행 코드 무변경), `0.064576` 양쪽 실재, fresh clone **158 OK**. 교정 내용: "prefix + exactly 8 hex" 폐기 서술 → `MAP_KEY_BINDINGS` 등록 항목만 허용·미등록(Staking/Ledger 포함) DENIED / `0.190429636·+194.89%`는 원문 유지 + **"illustrative fabricated-drift example, not an operator settlement amount"** 성격 문장 삽입 — 이 문서의 :313 라벨도 이제 **예시 값(운영 정산액 아님)** 으로 맞춘다.
