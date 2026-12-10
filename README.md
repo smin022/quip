@@ -41,14 +41,14 @@ assumes the validator's RPC stays unexposed, as recommended by QUIP docs.
 ```
 python -m unittest discover -s vis/tests -t .
 ```
-Run this from the repository root. 12 tests, no network access required.
-Test vectors are measured on-chain values (identity, balances, era indices, reward rows).
+Run this from the repository root. The suite is offline and requires no network access.
+GitHub Actions compiles the package and runs the unit tests on Python 3.11 and 3.12.
 
 ## Status / roadmap
-v0.1 (current): P0 package — dogfooded on our own validator.
-Backlog: claimed-era registry, reward-rate auto-recalibration, alert scheduler examples,
-window-normalized traffic stats. Contributions welcome — please keep the read-only
-whitelist contract intact.
+Current release: **v0.3.0**. See the [release tag](https://github.com/smin022/quip/releases/tag/v0.3.0)
+and [provenance record](docs/PROVENANCE.md).
+Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md);
+please preserve the read-only whitelist contract and all safety boundaries.
 
 ## License
-AGPL-3.0-or-later (aligned with QUIP core repositories). See `LICENSE`.
+AGPL-3.0-or-later (aligned with QUIP core repositories). See [LICENSE](LICENSE).
