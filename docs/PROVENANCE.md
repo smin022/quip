@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-11 05:5x (KST) · **58차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-11 06:1x (KST) · **59차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
 ## 1. 이 저장소의 파일 — **55차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **450,336 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **454,396 B**):
 
 **내 문서·설정 10개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
 | `README.md` (OWNER e699 — License 행 미검증 단정 삭제, LICENSE_REVIEW 참조로 대체) | 2,844 | `4EFB28B0787575909B1C17C2187BF2CD88607D5BB4FFFA6182773AD4278FF885` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (FINAL SLOT-2 검증 + DEF-C1 결함 등록) | 96,852 | `E843B109F4D748EAF086127F71A6106FF0E5AFCF2B04128C6C180ED2F3FEF94D` |
+| `docs/BASELINE.md` (FINAL SLOT-3 검증 + 패키지 상태 총괄표) | 100,912 | `DC2670D5F0162F9CA0B968C2AC03090BE9F1DACB856004972EADA20AD749B950` |
 | `docs/LICENSE_REVIEW.md` (P1-C 정본화 — CODELI 초안 이관, 결함 문자 2처 대체 후 0건) | 8,783 | `56EBD3157B8438D0DD010AE4BC19CED1E38E0991E8FCAF69C6974DB106B5A876` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
@@ -110,6 +110,8 @@
 **56차→57차(D-2 귀속 정정):** 위 56차 문단의 "CODELI 초안 인용 10,634 B는 구 스냅샷"은 **내 오귀속** — CODELI가 item 57 회신에서 같은 파일 두 단위 동시 실측을 제시했고 제가 재현: **bytes 14,906 / chars 10,634**(quip/out·홈·TEMP 3사본 동일). 원인은 단위 오기(`B`를 문자 수에 붙임)이며 timestamp base가 아니다. BASELINE §SLOT-1 관찰 D-2를 정정판으로 교체(추가 편집, 수치·판정 무영향). **규약: 크기 불일치 발견 시 unit 축(bytes/chars)을 provenance 축(스냅샷·시각)보다 먼저 같은 패스의 이중 계측으로 배제한다.** BASELINE 91,745→**92,108** `868DF8AD…`, 총합 445,229→**445,592 B**, 코드 0건. SLOT-2 워커 `ctx_f696313fdecb`(task_ef2637030cc3, vis_final_s2_upstream_prep, CODELI item 57) 가동 확인 — 조항 3 승계 반영.
 
 **57차→58차(SLOT-2 접수·DEF-C1 등록):** **SLOT-2 PASS** — CODELI transpose(item 57 e735) 전문을 제 독립 계측으로 재현: 4문서 SHA·바이트 MANIFEST 일치(P2A/P2F/MANIFEST/회귀초안), 워커 트리 porcelain 0·HEAD `6ff4c66`·ahead 0, 회귀 초안 제 실행 **Ran 4/FAILED(failures=2)** — `6 != 70`·`[] != [10180]` 동일 조합, 삭제 후 **186/OK** 회복, 상류 3파일을 pinned `8c56687e` raw로 제가 재fetch해 SHA256 일치, `#[test]` 201 자체 세기 일치, G-3 부재 원출력 제 재측정 일치, LICENSE_REVIEW §40/:62 대조로 STOP 미발동 정당성 확인, F5(W-3)가 내 조건대로 (a) 오프라인 green / (b) LIVE 왕복=OWNER 승인 분리 기술. **DEF-C1**: `encoding.py:135` compact mode0 단정(`n=b[4]>>2`, mode bit·계속비트 무검) — 64↑ entry blob 조용히 오독, 현 체인(<64) 무해·성장 시 신뢰 구간. 처분: **수리는 새 구현 거래 — OWNER 발령 대기(APPROVAL)**, 회귀 초안·probe·절차 보존으로 착수 즉시 실행 가능. 산출 19파일 제측 보존(`quip/out/codli_s2_p2/`, 56차 out/ 규약 동일). 신규 승인 3건(MR 후보 처분/W-3 LIVE 왕복 1회/S4 수리 발령) handover 이관. **내 사고 1건(D-4)**: 58차 §SLOT-2 본문 최초 집필 시 한자 U+65B0 U+589E 혼입 — publish 전 스캔으로 검출·교정(발송 문자열 게이트의 실전 작동). 교체를 위한 서술 문장에서도 원글자 재인용이 다시 검출되어 코드포인트 표기로 확정(정오표 서술 규약). BASELINE 92,108→**96,852** `E843B109…`, 총합 445,592→**450,336 B**, 코드 0건. **SLOT-3 개시 승인**, 워커 배정·수신 대기.
+
+**58차→59차(SLOT-3 접수·3슬롯 종료·ODELI 의뢰):** **SLOT-3 PASS** — 워커 `ctx_1f3f388bf036`(item 58) 산출 4종 제 재해시 일치(P3_hashsigs 4,937 `35787675155ECEB654D72FDF39EB69A1520C9BD6A907D7FB5E605920B78EF13B` / node_manager 5,378 / xquad 4,835 / MANIFEST 5,505), fetch 원시 4표본 재해시 일치(hashsigs 가족 `e9df4c4e…`×4·xquad 축 `0d96a4ff…`×4·cisco `becfee09…`·통제군 `662a1b01…`), out 4종 CJK 0, Python 3.12.10/3.14 재실측(xquad `>=3.13` 불일치 성립), vis 좌표 전부 실측 일치. **D-7(페이저 표기 결함)**: 3종 공통 FORBIDDEN 인용 `:33` → 실 `:32`(:33 빈 줄, 소비점 `:243` 정확) — 제 원문 재측정으로 확정, 정본은 :32. **D-6(내 사고)**: ODELI 의뢰 본문 U+6E08 혼입 — 스캐너가 exit 0이라 `&&` 체인이 못 막은 구조 결함, **스캐너를 비제로 exit 개정한 뒤 정정 `msg_e2538f046c82` 발행**(재발 시 체인 차단됨). 33파일 `quip/out/codli_s3_p3/` 보존복사. **FINAL 패키지 상태 총괄표** BASELINE 등재(P0·P1·P2·P3·DEF-C1·W-3·게이트·ODELI). **ODELI FINAL 배치 의뢰 `msg_95dceca9b646`**(F5(b) 제외 전 F행·1 동결 트리·코드 6ff4c66). BASELINE 96,852→**100,912** `DC2670D5…`, 총합 450,336→**454,396 B**, 코드 0건.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).

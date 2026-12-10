@@ -582,6 +582,29 @@ SLOT-2(P2-A~G/X 준비) 조항: cargo 부재 워커 자체 재측정 원문 수�
 
 **산출 형식:** 4줄 서명(COMPLETE/NONE/YES)·집합 base 병기·docs 접촉 0·클론 2종(polkadot-sdk `8c56687e`, substrate `033d4e86`) HEAD SHA 거증 — 전부 충족. **SLOT-3(hashsigs·node-manager·xquad 조사) 개시 승인.** PASS ≠ LIVE 운영 승인.
 
+### FINAL SLOT-3 검증 통과(P3 3영역 조사) — 3슬롯 종료 (2026-12-11 06:0x, 근거 = CODELI item 58 e747 + 제 독립 재측정)
+
+**판정: SLOT-3 접수 PASS.** 워커 `ctx_1f3f388bf036` 산출 4종(P3_hashsigs 4,937 `35787675155ECEB654D72FDF39EB69A1520C9BD6A907D7FB5E605920B78EF13B` / P3_node_manager 5,378 `6F41F1F84854F3EFE4161063B28955C5D9F98C2ECC3A5014D87BB38F2D411FE1` / P3_xquad 4,835 `EFB06012C4B6DF627CB615868DD1CCC02BE61CA62EF30166AA47911BA929638C` / MANIFEST_P3 5,505) — **전부 제 재해시 일치**, fetch 원시 4표본 재해시 일치(hashsigs 가족 34,524 `e9df4c4e…` 동일 blob ×4 / xquad 축 34,523 `0d96a4ff…` ×4 / cisco 1,654 `becfee09…` / 통제군 node-gyp 1,102 `662a1b01…` — base: 보관 24건 중 대표 4, 대조군 포함), out 4종 CJK 0(제 스캐너), 로컬 인터프리터 재실측 일치(python 3.12.10·py -0p 3.14/3.12 → xquad `>=3.13` 불일치 성립), vis 좌표 표본 실측(`RPC_METHODS` :37~ / `READ_SCOPE` :89~93 / start 속박 주석 :203~209 W-3 문장 실재 / `keys.py:17` policy / `__init__.py:3-4` / `__main__.py:55` env 자리표시자 / `test_transport:240-241` `len==3` 고정) 전부 일치. **정정 반영(D-7)**: 페이저 3종 공통의 "FORBIDDEN=transport.py:33" 인용은 **1행 오차 — 실 정의 :32, :33은 빈 줄, 소비점 :243 정확**(제 원문 실측) — 표기 결함 등재, 내용·판정 무영향. 산출 33파일 전체를 `quip/out/codli_s3_p3/`로 보존복사(%TEMP% 소멸 대비, CODELI 권고 이행).
+
+**P3 3영역 결론(조사 전용, 법적 단정 0 확인)**: 정체 = 후보 전수 병기(hashsigs=QuipNetwork 4언어 가족+cisco 계보 / node-manager=quip-node-manager(Tauri·Docker)+동반 3리포 / xquad=QuipNetwork/xquad 4패키지)·이름충돌 기각 명시·UNKNOWN 3채움 없음. **라이선스 문자열 차축 HOLD**: spdx `AGPL-3.0` vs README/PyPI `AGPL-3.0-or-later`(3종 문자열 그대로 등록, 통일 판정 금지) → LICENSE_REVIEW HOLD 형식 회부. 위험 등급 원 인용 + 조사 추가(auto-restart·unsafe RPC 기본설정 함정 / Python `>=3.13` 환경 불일치 / signer 경계). APPROVAL REQUIRED 6: G-8 3종·통합 언어 지정·대상 패키지 지정·의존 설치·Python 3.13+ 전환·라이선스 차축 판정.
+
+### FINAL 패키지 상태 총괄 (OWNER 인수인계 정본 — 2026-12-11)
+
+| 축 | 상태 | 근거 |
+|---|---|---|
+| P0-A~C(v0.1~v0.3) | **DONE** | ODELI 판정 2건 + 태그 `v0.2.0`·`v0.3.0` |
+| P0-D | **DONE(리포 정본 한정)+BLOCKED 5** | §FINAL-SLOT-1 — B1 LIVE 원로그/B2 Orca 장부 export/B3 대장 원자료/B4 GL·OWNER 처분/B5 gh 인증 |
+| P0-F | **DONE(리포 보유 골든 축)+APPROVAL REQUIRED** | 산술 제 재현; 실지급 5건 = 대장 평문 (era, ours_pts, payout) 짝 전달 승인 대기 |
+| P1 | **CLOSED** | ODELI PASS(감내 조건부→e699로 해소) |
+| P2-A~G/X | **COMPLETE(docs-only)** | §FINAL-SLOT-2 — MR 전제(§207) 반박 실재, 후보 처분 이관 |
+| P3 | **DONE(조사)** | §FINAL-SLOT-3 — 코드 착수 G-8 BLOCKED 유지 |
+| **DEF-C1** | **사실 승급·수리=거래 대기** | `encoding.py:135` compact mode0 단정, 64↑ 오독, 현 체인 <64 무해 — v0.4/hotfix 발령 시 초안·probe 즉시 실행 가능 |
+| W-3 | 부분 | start 값 속박 DONE(v0.3 D4)·다중 페이지 LIVE 왕복 = OWNER 승인 항목(현 체인 85<100으로 미경유 코드) |
+| 게이트 | G-1·G-2·G-4·G-6·G-11·G-12 종결 · **G-3 보류(부재 재측정)·G-5·G-7·G-8 미승인·G-9/G-10 기본거절** | GATES.md + 본 라인 재측정 |
+| ODELI FINAL 배치 | **RUNNING** | 의뢰 `msg_95dceca9b646`+정정 `msg_e2538f046c82` — F5(b) 제외 전 F행, 1 동결 트리 |
+
+**내 사고 등록 D-6**: ODELI 의뢰 본문 U+6E08 1자 혼입 — **원인: 스캔 대사가 exit 0이라 `&&` 사슬이 차단하지 못함**. 스캐너를 exit 1 강제 응답으로 개정(이후 모든 게이트 체인의 물리 차단), 정정 문장 `msg_e2538f046c82` 발행(글자 재인용 없이 코드포인트 표기).
+
 ## 인증 문구 (Q가 채운다)
 ```
 검증 대상: 커밋 ____________ / 파일 ____________ 매니패스트
