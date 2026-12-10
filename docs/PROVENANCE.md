@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-11 04:0x (KST) · **53차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-11 04:1x (KST) · **54차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **53차 고정**
+## 1. 이 저장소의 파일 — **54차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **436,303 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **438,922 B**):
 
 **내 문서·설정 10개:**
 
@@ -13,9 +13,9 @@
 |---|---|---|
 | `.gitattributes` | 224 | `610F32737B3629EDA6E43CE503AE615E72425F96FE516C956D34548E316D7FC0` |
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
-| `README.md` (P1 정렬 — v0.3.0 태그 링크, worker 커밋 `2834aeb`·`a4adc9c` 소산; 소유 축 편차 등록) | 2,758 | `7ADC6E379F241F0543EE3549203999DCBFD0F14E0BAEB13417C33D8FF566EB59` |
+| `README.md` (OWNER e699 — License 행 미검증 단정 삭제, LICENSE_REVIEW 참조로 대체) | 2,844 | `4EFB28B0787575909B1C17C2187BF2CD88607D5BB4FFFA6182773AD4278FF885` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (P1 완결 패키지 결과 이관) | 82,905 | `7B81C28C8FB5FEFDACCCBA040A22B6C4AFDCF26476E25ED663D8158C28603102` |
+| `docs/BASELINE.md` (P1 OWNER 처분 집행 + 귀속 정오표) | 85,438 | `2B73FD50DC576473CF23827EB240E0E841C7DED650EEEE0DFFC59BB305DA5C81` |
 | `docs/LICENSE_REVIEW.md` (P1-C 정본화 — CODELI 초안 이관, 결함 문자 2처 대체 후 0건) | 8,783 | `56EBD3157B8438D0DD010AE4BC19CED1E38E0991E8FCAF69C6974DB106B5A876` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
@@ -100,6 +100,8 @@
 **51차→52차:** ORCA 재순이 지시(12-11 03:1x)로 P1 착수 확인 — **P1 3커밋(`8f4e438`/`2834aeb`/`a4adc9c`)이 이미 main에 착지**(03:10~03:11, 작성자 표기 smin022, **`Executing-by:` trailer 3건 전부 빈 값 — 소속 불명 편차 등록**). 제 검증: fresh clone `a4adc9c` **186 OK**(vis 코드 무접촉, delta는 CI 워크플로·CONTRIBUTING·README뿐), 워크플로 오프라인 전용(ssh/curl/deploy/시크릿 0), CONTRIBUTING 네트워크 열 0(히트는 체크리스트 텍스트), README `v0.3.0` 태그 링크, 비한글 0. 추적 38→**40**, BASELINE 78,616→**80,157**, 총합 419,374→**424,772 B** — **README.md 행 이동(2,706→2,758)을 제 매니페스트로 흡수 재고정**(금지 목록은 docs/ 한정이라 문자 위반 아나 소유 축 편차로 등록). 남은 P1: AGPL↔상류 호환성 리뷰, P1-D 공개 게이트 히스토리 전량 스캔 → 디스패치 대기. 상태 보고: **RUNNING(검증 완료·잔여 식별)**.
 
 **52차→53차:** OWNER P1 FULL COMPLETION 오더(auto, 재승인 불요) 릴레이 회신 접수·이관 — **P1-B** `unattributed — 과정 규칙 위반` 확정(3커밋 committer=`GitHub <noreply@github.com>`+gpgsig=웹 편집기 지문, author 이메일은 N1과 동일 사실, reflog 흔적 0 — 주체 특정 불가), **P1-C** `docs/LICENSE_REVIEW.md` 신설 8,783 B(조건부 호환+조건3+HOLD3, 법적 단정 없음; 이관 시 CODELI 통보 U+672C는 원문에 없고 실제 둘째 결함 U+6709 — 코드포인트도 원문 재확인 필요), **P1-D** 신규 높음 0·STOP 미발동(union 68/rev-list 90/canary 10, db3d63a 기판정 라벨) + 회부 N1(이메일 5커밋 고정 — 감내+규약 강제 권고)·N2(공개 IPv4 계보 blob 잔존, tip은 0 확인, 위치 123 단일 — 감내 권고). 추적 41(본문 제외 40), 총합 424,772→**436,303 B**, BASELINE 80,157→**82,905**, 코드 0건(fd50386 유지). **커밋 메타데이터 채널(이메일·메시지 수치)을 표준 스캔 어휘에 반영.** 남은: ODELI P1 패키지 단일 판정 + OWNER 3축(N1/N2 감내, HOLD 3 처리).
+
+**53차→54차:** OWNER e699 처분 집행 — **N1·N2 감내 등록 확정**(G-12 선례, 이후 `Executing-by:`+noreply 규약 강제), **README:54 수정**(미검증 "aligned with QUIP core" 삭제→`docs/LICENSE_REVIEW.md` 참조; 2,758→**2,844 B** `4EFB28B0…`), P2 재라이선싱=착수 전 판정·관할권 법률=GL 자문 이관. **CODELI 정오표(item 53) 반영:** 제 53차 "둘째 통보 U+672C는 원문에 없었다" 문장 교정 — 결함은 49행 119열 실재(U+6709), CODELI의 **통보 재입력 전사 오류**(원출력 U+6709→U+672C 오기). 양측 게이트: 복사-붙여넣기(상대) / 원문 재확인(내측) — 서로 다른 절반이 합쳐져야 차단됨. BASELINE 82,905→**85,438**, 총합 436,303→**438,922 B**, 코드 0건. ODELI 판정 대기(`msg_68177b5f5125`).
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).

@@ -51,4 +51,5 @@ Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md);
 please preserve the read-only whitelist contract and all safety boundaries.
 
 ## License
-AGPL-3.0-or-later (aligned with QUIP core repositories). See [LICENSE](LICENSE).
+AGPL-3.0-or-later. See [LICENSE](LICENSE); the upstream-compatibility review and
+its open HOLD items are recorded in [docs/LICENSE_REVIEW.md](docs/LICENSE_REVIEW.md).
