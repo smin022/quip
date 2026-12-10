@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-10 20:3x (KST) · **51차 고정(v0.3 종결 확인)** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-11 03:1x (KST) · **52차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **51차 고정(v0.3 종결 확인)**
+## 1. 이 저장소의 파일 — **52차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **38개** (본 문서 제외 **37개**, 총 **419,374 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **40개** (본 문서 제외 **39개**, 총 **424,772 B**):
 
 **내 문서·설정 9개:**
 
@@ -13,13 +13,15 @@
 |---|---|---|
 | `.gitattributes` | 224 | `610F32737B3629EDA6E43CE503AE615E72425F96FE516C956D34548E316D7FC0` |
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
-| `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
+| `README.md` (P1 정렬 — v0.3.0 태그 링크, worker 커밋 `2834aeb`·`a4adc9c` 소산; 소유 축 편차 등록) | 2,758 | `7ADC6E379F241F0543EE3549203999DCBFD0F14E0BAEB13417C33D8FF566EB59` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (CODELI-C A1~A5 → v0.3 CLOSED 선언) | 78,616 | `65B21CC9888EFEB0C6DF0BDC5FCBCA0F0B0BC60D574471FC1D3DE606BFEC07D2` |
+| `docs/BASELINE.md` (P1 착수 확인·검증 절) | 80,157 | `5398E594318C745A0B0AE037D77CA2E2146F19656838E4A12FBD25E9A25595DC` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
 | `vis/README.md` | 1,214 | `D48466EFD02B803620DB13C839D02356890EAF2ACEA60AAF9BB848E180BE598B` |
+
+**리포 메타 신설 2개(P1, 실측):** `CONTRIBUTING.md` 2,937 B `1A327F2E5AED8F6079CC14E2C4AF8E839D28B1E85B9793FCEE785D46D0E2C9EE` · `.github/workflows/vis-tests.yml` 868 B `3C1B3CE38C53E0A6EF2A101BD033B7D1F162B56B96B62E202A8266360FD600AF` — 둘 다 네트워크·시크릿 참조 0 audit 통과.
 
 **비문서 코드 합계 24개(실측 `cc1fc9c`):** `LICENSE`(AGPL-3.0 전문, 34,527 B) + `vis/` `.py` **23개** (`vis/README.md`와 루트 `README.md`는 위 "내 문서·설정 9개"에 이미 계상 — 중복 계산 금지). v0.2~v0.3-D2 계열 신설 테스트: `test_report.py`·`test_alert_claim_filter.py`(2b) · `test_ledger_schema_binding.py`(2c) · `test_reject_telemetry_wiring.py`(2c-1) · `test_traffic_norm.py`·`test_unit_rate_drift.py`(v0.2-3) · `map_keys.py`·`test_health_erp_pagination.py`(3f) · `test_claimable_era_regression.py`(D1) · `test_traffic_buckets_weekly_kpi.py`(D2). **이 행은 실측 정정 포함 — 이전까지 "vis/ 18개(17 `.py`)"로 적혀 있었으나 그건 v0.1.2 시점 값이 갱신되지 않은 것이었다.** **blob SHA-1 매니페스트(D2 `cc1fc9c` 재실측: traffic **`05dd57b2fae0206ad59746f19ba863e71ef4f32d`**, report **`ace0086475dd1614b9e715973ae27f7d31f2099d`**, test_traffic_buckets_weekly_kpi `d26ea7d8…`, test_traffic_norm `660ccb69…`; transport **`f19176470642ce830c500c0992c0d56f5b48df5d`**·test_unit_rate_drift `762142d3…`·rewards `e49d03695f13d6b4ac03f6ac3d7a5dd8eefa42c8`(D1a 이후)·alert **`6eb63048f6d965f05b14daf7096dc0969b7d1d49`** — 마지막 셋은 f358dae=cc1fc9c 동일 실측, encoding.py 무접촉)는 [BASELINE.md](BASELINE.md)가 정본**이다.
 
@@ -93,6 +95,8 @@
 **49차→50차(v0.3 FINAL):** **ODELI G2 PASS**(`msg_1ed6064b942c` 회신, 증거 item 51 — 8항목 전부, 동결 `c8a46f3` 전용 바운드) + **제 구성 행 교정 반영**: transport 43은 before 값, after 실측 **44**(`def test` 재셈 일치) → 정본 행 **44·27·17·17·12·12·11·11·9·9·5·10·2=186**. W-3 잔존(순회 정확성=노드 규약)은 v0.3 이후 회귀시험 대상으로 이관 명시. **G3:** 태그 `v0.3.0` = `c8a46f3` 부여·push(peel 검증), CODELI-C(A1~A5) 이관. BASELINE 75,953→**77,610**, 총합 416,711→**418,368 B**, 추적 38·코드 0건. **v0.3 CLOSED 선언은 CODELI-C 회신 수령 후** — 이 고정은 그 기준선의 FINAL 스냅샷이다. PASS ≠ LIVE 운영 승인.
 
 **50차→51차(v0.3 종결 확인):** **CODELI-C 인수 A1~A5 통과**(`msg_c5ed12f3a62a`) — A1 3태(d2 워크트리 untracked 증거 6건은 보존 후 정리 승인), A2 회귀 단독 Ran 2/OK, A3 취소 절 인쇄 확인, A4 독립성 성격은 **record-verified·직접 관측 아님**으로 정직 분리, A5 태그 peel/ delta docs 2건/ 총합 재계측 편차 0 — 제 `ls-remote`·`rev-list`·`diff` 재확인 일치. → **v0.3 CLOSED 선언.** BASELINE 77,610→**78,616**, 총합 418,368→**419,374 B**, 코드 0건. 유산 목록(W-3 순회 규약 회귀시험·hasher 선행등록·gate_payload 채널)은 v0.4/P1 오더에서 재개. **PASS ≠ LIVE 운영 승인 — 배포·운영 접촉은 OWNER 게이트.**
+
+**51차→52차:** ORCA 재순이 지시(12-11 03:1x)로 P1 착수 확인 — **P1 3커밋(`8f4e438`/`2834aeb`/`a4adc9c`)이 이미 main에 착지**(03:10~03:11, 작성자 표기 smin022, **`Executing-by:` trailer 3건 전부 빈 값 — 소속 불명 편차 등록**). 제 검증: fresh clone `a4adc9c` **186 OK**(vis 코드 무접촉, delta는 CI 워크플로·CONTRIBUTING·README뿐), 워크플로 오프라인 전용(ssh/curl/deploy/시크릿 0), CONTRIBUTING 네트워크 열 0(히트는 체크리스트 텍스트), README `v0.3.0` 태그 링크, 비한글 0. 추적 38→**40**, BASELINE 78,616→**80,157**, 총합 419,374→**424,772 B** — **README.md 행 이동(2,706→2,758)을 제 매니페스트로 흡수 재고정**(금지 목록은 docs/ 한정이라 문자 위반 아나 소유 축 편차로 등록). 남은 P1: AGPL↔상류 호환성 리뷰, P1-D 공개 게이트 히스토리 전량 스캔 → 디스패치 대기. 상태 보고: **RUNNING(검증 완료·잔여 식별)**.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).

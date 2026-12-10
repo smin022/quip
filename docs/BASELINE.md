@@ -494,6 +494,14 @@ numstat `vis/modules/rewards.py` **1파일 +10/−5**뿐, `test_unit_rate_drift.
 
 **편차 1건 등록(rewrite 없음):** 커밋 message의 `Executing-by: CODELI` trailer 누락 — 제 `%(trailers)` 재측정도 빈 값, 자기신고와 일치. 소속은 dispatch 기록·본문 첫 줄로 증명되므로 **표기 결함**으로만 등록하고 발행된 커밋은 고치지 않는다(amend·force-push 금지 규약 동일 축, ODELI 정합성 표로 이월).
 
+### P1 착수 확인과 검증 (ORCA 지시 12-11 03:1x, 실측 근거)
+
+ORCA 재순이 지시로 상태 점검 — **P1 3커밋이 이미 main에 착지해 있었다**(`8f4e438` CI 워크플로 + CONTRIBUTING, `2834aeb` README v0.3 정렬, `a4adc9c` `v0.3.0` 태그 링크; 03:10~03:11, 작성자 표기 smin022). 제 검증:
+- fresh clone `a4adc9c` → **186 OK**(v0.3.0 코드와 무접촉 — delta는 3파일, vis 코드 0줄). 추적 38→**40**(`CONTRIBUTING.md` 2,937 B / `.github/workflows/vis-tests.yml` 868 B 신설, README 2,706→**2,758**).
+- **네트워크·노출 audit:** 워크플로 전문 — ssh/curl/deploy/시크릿 참조 0건, 오프라인 unittest만(키워드 매칭 없음, `key` 단어는 워크플로 문법상 필드명에서만 등장); CONTRIBUTING의 `secret` 히트는 체크리스트 항목 자체; README는 `v0.3.0` 태그 URL 링크만. 비한글 3파일 0건.
+- **편차 등록 2건:** ① 3커밋 전부 `Executing-by:` trailer **빈 값**(`%(trailers:key=Executing-by)` 원문 출력) — 소속 불명. ② `README.md`는 내 고정 매니페스트 행인데 **worker 계열 커밋이 수정** — 금지 목록은 `docs/`만이라 문자 위반은 아니나, 매니페스트 소유 축으로는 정정 대상. **이 고정의 52차 재고정으로 흡수**한다.
+- 남은 P1: AGPL↔상류 라이선스 호환성 리뷰(원 오더 P1 항목)와 P1-D 히스토리 전량 스캔 공개 게이트 — 이건 새 디스패치 대상이고 오늘 상태는 **RUNNING(검증 완료·잔여 식별)**.
+
 ## 인증 문구 (Q가 채운다)
 ```
 검증 대상: 커밋 ____________ / 파일 ____________ 매니패스트
