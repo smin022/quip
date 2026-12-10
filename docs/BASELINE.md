@@ -447,6 +447,14 @@ C5 정지선이 C7로 재확대됐다. 해석 기록: C3 확인원 질문은 **"
 
 **G1(내 수행):** fresh clone `c8a46f3` → **186 OK**. **LIVE 왕복 1회(동 트리, read-only):** `rewards` — current_era **112**, ERP 6에라(107~112) 읽기 성공·DENIED 0·drift는 payout 대장 부재로 honest unknown(exit=1 WATCH), `traffic` — **`fixed_time_buckets` 실연결 작동**: 3600s 버킷 4개 full + 경계 1개 `partial/comparable=false`, `span_seconds_exact=15486`(정확 초), 부재 값 0 치환 없음. OPERATIONS 게이트 5조건도 실상수로 통과. → **v0.3 동결 트리 = `c8a46f3`**, G2 ODELI 단일 판정 의뢰, G3 태그는 PASS 후에만.
 
+### G2 최종 판정 — ODELI **PASS** (`c8a46f3`·문서 `f3dbfbc`, 2026-12-10 20:2x, 증거 item 51) + G3 `v0.3.0`
+
+8항목 전부 PASS: 186 재현(REMOVED 0/ADDED 11), start 속박 양방향(None·ERP prefix 88hex ALLOW / 비허용·bad DENIED, erp_pagination 9 green), fail-fast 5조건 개별 발화·값 비재인용·main 양방향 rc=2 partial 0, ONE TRUTH(rewards 인라인 0건·import→참조), 동결 blob 7종 + `:159/:189/:214`·UNIT_RATE 불변(transport는 `_start_key_allowed`+start 분기만 이동), LIVE 왕복(era **112**, 창 107~112 DENIED 0, buckets full 4/partial 1 실연결, drift honest unknown), canary **6/6 FIRED** 후 vis/ 신폐누출 0, 항상조항 2(hasher 선행등록·금지해제 미포명 단가개정 불가) 수록.
+**제 구성 행 교정(ODELI 편차 1 — 승인·재확인):** `transport 43`은 before(cc1fc9c) 값, after 실측 **44**(`def test` 재셈 확인) → **정본 행: 44·27·17·17·12·12·11·11·9·9·5·10·2 = 186**. 정합성 표 4행(본문 정본 축)도 판정에 수록됨.
+**W-3 잔존 명기(판정문):** start 값 차원은 W-3에서 READ_SCOPE 게이트로 격하 해소; **남은 가정은 순회 정확성(노드 sorted·startKey honour)뿐** — 가드가 검증 불가한 잔존 신뢰표면이므로 v0.3 이후 회귀시험 대상으로 이관.
+
+**G3 실행:** 태그 **`v0.3.0`** = `c8a46f3`(annotated) 부여·peel 검증 push. → CODELI-C 인수(A1~A5: 3태 정직성·재현 재계산·근거 링크·독립성·태그 일치) 이관, 회신 수령 시 **"v0.3 CLOSED"** 선언. **PASS ≠ LIVE 운영 승인** — 배포·운영 접촉은 OWNER 게이트 그대로.
+
 범위: **D1** C3 단가 정정(원장 golden delta 4건 — 1,938.573690 / 10.408971 / 183.506407 / 90.616064 — reconciliation 기반 또는 구간추정 명시 표기) · **D2** traffic 윈도우/시간 구간 정규화 + 주간 KPI 포맷(관측 계열 empty-share 0.2→18.2→51.5→55.2%) · **D3** W-2 params 속박의 하드코딩 잔존 완전 제거(CLI/env/config, 기본값 플레이스홀더 유지) · **D4** start 하드닝 = 알려진 한계 6 종결(기동 시 구성/해시 fail-fast, 부분 실행 금지) → **G1** fresh clone 전체 + LIVE 왕복 1회(승인 범위) → **G2** ODELI 최종 판정 → **G3** `v0.3.0` 태그 + PROVENANCE 최종 + EOD → CODELI-C 인수(A1~A5) → "v0.3 CLOSED". 직렬 D1→D4→G1→G3, 병렬 금지. 범위 밖: P1/P2, Validator·온체인 쓰기 접촉.
 
 **C3 모순의 해체 방향(기록):** delta 4건은 에라별 실지급이 **크게 다름**을 보여준다 — 단일 상수 단가MODEL이 오류의 원인이었고, D1은 "교체값 하나 박기"가 아니라 **reconciliation 기반(에라별 실측 대비) 또는 구간추정 라벨**로 단가 문제를 종결하는 구조다. golden 4건은 재현 가능한 회귀로 고정하되, 테스트 fixture 금액 리터럴 금지(`2000124`)는 유지 — 숫자는 원장 대조 근거로, 회귀는 파생식으로.
