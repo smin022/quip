@@ -25,7 +25,7 @@ import json
 import os
 import re
 
-from .health import QUIPSTACY, _erp_for
+from .health import QUIPSTACY, _erp_for, FULL_ERA_POINTS
 from ..core import transport as T
 from ..core.encoding import era_from_raw, storage_key
 
@@ -398,7 +398,7 @@ def run(host: str, lookback: int = 5, ledger_path: str = None,
         out["eras"].append({
             "era": era,
             "network_total": total,
-            "progress_pct": round(total / 72000 * 100, 1),
+            "progress_pct": round(total / FULL_ERA_POINTS * 100, 1),
             "ours_pts": ours[0] if ours else 0,
             "rank": rank,
             "est_agls": round((ours[0] if ours else 0) * UNIT_RATE, 4),

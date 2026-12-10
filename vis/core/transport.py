@@ -127,7 +127,7 @@ _DENIED_SHAPE = "VIS rpc params denied: positional params shape"
 _DENIED_STORAGE_KEY = "VIS rpc params denied: storage key outside READ_SCOPE"
 _DENIED_KEYS_PREFIX = "VIS rpc params denied: keys prefix outside READ_SCOPE"
 _DENIED_KEYS_COUNT = "VIS rpc params denied: count not a plain int within 1..cap"
-_DENIED_KEYS_START = "VIS rpc params denied: start key neither None nor a hash"
+_DENIED_KEYS_START = "VIS rpc params denied: start key outside READ_SCOPE prefixes"
 
 
 def _canonical_hex(value):
@@ -197,6 +197,23 @@ def _storage_key_allowed(canon):
     return False
 
 
+def _start_key_allowed(canon):
+    """Bound the state_getKeysPaged start dimension (order CODELI-QUIP-V03-D4 section 1-1).
+
+    A continuation start must carry a registered READ_SCOPE prefix, checked against the
+    SAME derived set that gates the prefix dimension (_KEYS_PREFIXES), so binding start
+    registers no new value and opens no path of its own.  Until this binding the
+    dimension was shape-gated only — any canonical hex passed, which is the W-3-lineage
+    known limit recorded by VIS-V0.2-3f in test_allow_88_hex_start_key_for_the_page_walk.
+
+    What is bound and what is not, one sentence (W-3): the start VALUE is READ_SCOPE-
+    bound here; the walk's correctness still stands on node convention — pages arriving
+    sorted and startKey honoured, inclusive or exclusive — neither of which this guard
+    can verify, and health.py's page walk is written to tolerate both.
+    """
+    return any(canon.startswith(pfx) for pfx in _KEYS_PREFIXES)
+
+
 def _check_get_storage_params(params):
     if not isinstance(params, list) or len(params) != 1:
         raise PermissionError(_DENIED_SHAPE)
@@ -216,8 +233,10 @@ def _check_get_keys_params(params):
     if isinstance(count, bool) or not isinstance(count, int) or \
             not 1 <= count <= RPC_KEYS_PAGED_MAX_COUNT:
         raise PermissionError(_DENIED_KEYS_COUNT)
-    if start is not None and _canonical_hex(start) is None:
-        raise PermissionError(_DENIED_KEYS_START)
+    if start is not None:
+        canon_start = _canonical_hex(start)
+        if canon_start is None or not _start_key_allowed(canon_start):
+            raise PermissionError(_DENIED_KEYS_START)
 
 
 def assert_readonly(cmd: str):

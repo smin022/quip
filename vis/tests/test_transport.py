@@ -337,21 +337,44 @@ class TestRpcParamsBinding(unittest.TestCase):
                                  "VIS rpc params denied: storage key outside READ_SCOPE")
 
     def test_allow_88_hex_start_key_for_the_page_walk(self):
-        # Order VIS-V0.2-3f section 2, recorded as fact: health.py::_erp_key_lookup
-        # feeds the previous page's last key back as `start`, and _check_get_keys_params
-        # tests only `start is not None and _canonical_hex(start) is None`.  An 88-hex
-        # key therefore PASSES — the start dimension is shape-gated, not READ_SCOPE-gated,
-        # so the pagination walk is not denied by the map rule it walks under.  Pinned so
-        # nobody "hardens" _canonical_hex into a map-rule check and silently breaks the
-        # walk (that would be a new denial on a read-only continuation call).
-        start = erp_map_key(107)
-        self.assertEqual(len(start), 2 + MAP_KEY_HEX_CHARS)
-        self._assert_allowed("state_getKeysPaged", [self.ERP, 100, start])
+        # Order VIS-V0.2-3f section 2 recorded the shape-only start gate as a fact and
+        # pinned it so a future hardening could not silently break the walk.  Order
+        # CODELI-QUIP-V03-D4 section 1-1 is that hardening, done ON PURPOSE and bound to
+        # the registered prefixes (_start_key_allowed) — the walk's precondition is
+        # therefore EXTENDED, not dropped: every start the walk can feed back is
+        # prefix + 88 hex, so the WHOLE continuation sequence, last key included,
+        # completes without a DENIED.  The unregistered 88-hex start this test used to
+        # record as accepted is denied now; that regression lives in
+        # test_deny_start_key_outside_registered_prefixes.
+        starts = [erp_map_key(era) for era in (30, 54, 106, 107)]
+        for start in starts:
+            with self.subTest(start_tail=start[-8:]):
+                self.assertEqual(len(start), 2 + MAP_KEY_HEX_CHARS)
+                self._assert_allowed("state_getKeysPaged", [self.ERP, 100, start])
         # upper-case body and 0X prefix normalize to the same verdict
-        self._assert_allowed("state_getKeysPaged", [self.ERP, 100, start.upper()])
-        # a well-formed but unregistered 88-hex start is still accepted on this
-        # dimension: recorded, not asserted as desirable.
-        self._assert_allowed("state_getKeysPaged", [self.ERP, 100, self.ARB + "00" * 12])
+        self._assert_allowed("state_getKeysPaged", [self.ERP, 100, starts[-1].upper()])
+        # a registered plain key as start remains legal: it IS one of the registered
+        # prefixes, and test_allow_keys_paged_production_and_boundaries keeps pinning it.
+        self._assert_allowed("state_getKeysPaged", [self.ERP, 100, self.SV])
+
+    def test_deny_start_key_outside_registered_prefixes(self):
+        # CODELI-QUIP-V03-D4 section 1-1 (B): a well-formed start under an UNREGISTERED
+        # prefix is DENIED — same form as the earlier params denials: PermissionError
+        # raised before the wire, category-only message, no fragment of the value echoed.
+        unregistered_start = self.ARB + "00" * 12   # valid 88-hex shape, no registered prefix
+        self.assertEqual(len(unregistered_start), 2 + MAP_KEY_HEX_CHARS)
+        msg = "VIS rpc params denied: start key outside READ_SCOPE prefixes"
+        for prefix in (self.ERP, self.SCE):
+            with self.subTest(prefix=prefix[-6:]):
+                err = self._assert_denied("state_getKeysPaged",
+                                          [prefix, 100, unregistered_start])
+                self.assertEqual(str(err), msg)
+                self.assertNotIn(self.ARB, str(err))
+        # a tail whose digest recomputes correctly still denies under a foreign prefix:
+        # the binding is prefix membership, never shape or recompute alone.
+        foreign = self.UNREG + twox64concat_tail((106).to_bytes(4, "little")) + "00" * 8
+        err = self._assert_denied("state_getKeysPaged", [self.ERP, 100, foreign])
+        self.assertEqual(str(err), msg)
 
     def test_allow_only_hexcase_and_0x_prefix_variants(self):
         # The ONLY spellings normalization may pass: hex-body case and 0X prefix.

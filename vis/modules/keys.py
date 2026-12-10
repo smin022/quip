@@ -8,7 +8,6 @@ Checks (all metadata-level):
 """
 import os
 
-from .health import QUIPSTACY  # noqa (identity constant)
 from ..core import transport as T
 
 BACKUP_DIR = os.environ.get("QUIP_BACKUP_DIR", "/run/media/USER/writable/quip_backup")
