@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-10 19:5x (KST) · **48차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-10 20:1x (KST) · **49차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **48차 고정**
+## 1. 이 저장소의 파일 — **49차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **37개** (본 문서 제외 **36개**, 총 **401,117 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **38개** (본 문서 제외 **37개**, 총 **416,711 B**):
 
 **내 문서·설정 9개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (D3 잔존 0 증거 종결 + Q2 등록) | 74,530 | `E8B508EC512DB146207A6EB06756EC0033AEE41AB86C56A28363E38146146B2C` |
+| `docs/BASELINE.md` (D4 착지 + G1 검증 — 동결 `c8a46f3`) | 75,953 | `47A23BB45DBFC36D42911D5E896C6628D40926C2495A76EC20E3E529D098CE2E` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
@@ -87,6 +87,8 @@
 **47차→48차:** **D3 잔존 0 증거 종결**(CODELI 워커 `ctx_dcf916ab2a70` 수정 0·커밋 0·175 green, 판독 표 원문 대조 + 내 OPERATIONS.md:43 실측) — Q1 공개키 2종·Q2 72000·Q3 프로토콜 리듬/스냅샷 전부 **비잔존 판정 확정**(회신 `msg_ffb7b8e4b19e`), Q2의 동일 숫자 2곳은 ONE TRUTH 정리로 v0.3 뒷칸(D4 병합 후보) 등록, `keys.py:11` noqa도 후행 등록. **운영자 홈 절대경로 형태를 스캔 패턴 집합에 영구 추가**(W-1 사각지대의 일반화; 이 문자열 자체는 공개 허용 등급이라 문서 무수정). 워커 보고 표기 결함 3처 codepoint 기록(U+5B8C U+5168 / 키릴 열 / U+304B) — 수치 무영향, CODELI 정오표 마감 예정. BASELINE 72,510→**74,530**, 총합 401,117→**403,137 B**, 추적 37, 코드 0건(v0.3 tip 여전히 `cc1fc9c`). 커밋 메시지의 숫자는 이 측정 후 쓴다(47차 편차 교훈).
 
 **48차→48차-정정(표기):** 방금 push한 `bc5fb76` 커밋 메시지의 "404189 B"는 **측정 전에 손으로 쓴 숫자**였다 — 같은 명령 안에서 실측은 **403,137 B**(위 표와 같고 본문은 정확). 47차 편차 교훈 문구를 쓴 바로 그 턴에서 같은 오류를 재발했으므로 기록으로 남긴다: **커밋 메시지는 측정 출력 이후에 조립할 것(숫자를 선입력하지 말 것)**. rewrite 없음(발행 후), 본문이 정본.
+
+**48차→49차:** **D4 착지(`c8a46f3`) + G1 통합 검증 통과** — CODELI 보고와 제 재측정 일치: 6파일 +258/−20, ID 집합 **175→186 REMOVED 0/ADDED 11**(제 추출기 `Ran` 교차 확인), `_start_key_allowed` def+배선, `FULL_ERA_POINTS` 단일화(health.py:8 소유·rewards :28 import/:401 참조·인라인 소멸), `keys.py` −1(noqa), 동결 blob 7종 동일, trailer 실재. **G1 LIVE 왕복(동 트리 read-only, OWNER 오더 승인 범위 내):** `rewards` current_era **112**, 6에라(107~112) 읽기 DENIED 0·drift unknown 정직(대장 부재), `traffic` `fixed_time_buckets` 실연결(3600s 4 full + 경계 1 partial/comparable=false, span 15486 정확초). 추적 37→**38**(신규 테스트), BASELINE 74,530→**75,953**, 총합 403,137→**416,711 B** — **FF 후 재계측한 값**(첫 계측은 FF 전 404,560이라 버림; 규칙 3번째 실전 작동). 코드 이동 blob: transport `f1917647…`→**`4b1e0076aa32d844e8dbac99a8047f52ee92340c`**, keys **`9aadff4e4e69c8604f6452b368779d0165fe2920`**, rewards **`e74ab4fa191a13120f786bae1270329511e3811f`**, test_startup_config_gate **`7bee7cef9a861dee8e6ba121c3c3b76e5386c271`** 신설, test_transport 이동. v0.3 동결 후보 `c8a46f3` — G2 ODELI 의뢰 후 G3.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).

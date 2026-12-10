@@ -439,7 +439,13 @@ C5 정지선이 C7로 재확대됐다. 해석 기록: C3 확인원 질문은 **"
 
 **C7 실행**: 태그 **`v0.2.0`** = `18c0ef1`(vis 코드 = `85d40fb`)에 부여·push. **v0.2 닫힘.** 명시 제외(OWNER 결정): C3 UNIT_RATE 교체(단위 모순 미해결 — v0.3/확인원 대기), P0-F era 103 live 재측정(창 밖, 기록·fixture로만). 잔존 3(rewards.py:15·:313 코멘트, `state="pruned/absent"` collapse — 다음 정리 후보, 현 판정 조건 아님)은 v0.3 트랜잭션 목록에 합류. **PASS ≠ LIVE 운영 승인.**
 
-## CODELI-V03-CLOSURE-001 — v0.3 오더 (OWNER 발령, 2026-12-10 17:59, 추적 item 46)
+## CODELI-V03-CLOSURE-001 — v0.3 완결 오더 (OWNER 발령, 2026-12-10 17:59, 추적 item 46)
+
+### D4 착지 + G1 통합 검증 — 동결 후보 `c8a46f3` (2026-12-10 20:2x, 제 재측정)
+
+**D4(CODELI 보고 `msg_f078d19662ca` + 제 재측정 일치):** numstat 6파일 +258/−20(`__main__` +46, `transport` +22/−3, `keys` −1, `rewards` +2/−2, `test_startup_config_gate.py` +151 신설, `test_transport` +37/−14), parent `1949d0a` 단일 FF, trailer 실재. ID 집합 **175→186 / REMOVED 0 / ADDED 11**(fail-fast 5조건 개별 발화·값 비노출·실상수 통과·main 정상/조작 양방향 + start 비허용 DENIED 1) — 제 추출기 재확인(`Ran` 교차 186/186). `_start_key_allowed` def+배선 2지점 확인, `FULL_ERA_POINTS` 단일화 실측(health.py:8 소유, rewards.py:28 import·:401 참조, 인라인 72000 소멸), 동결 blob 7종 양쪽 동일, `keys.py` 무소비 import 제거.
+
+**G1(내 수행):** fresh clone `c8a46f3` → **186 OK**. **LIVE 왕복 1회(동 트리, read-only):** `rewards` — current_era **112**, ERP 6에라(107~112) 읽기 성공·DENIED 0·drift는 payout 대장 부재로 honest unknown(exit=1 WATCH), `traffic` — **`fixed_time_buckets` 실연결 작동**: 3600s 버킷 4개 full + 경계 1개 `partial/comparable=false`, `span_seconds_exact=15486`(정확 초), 부재 값 0 치환 없음. OPERATIONS 게이트 5조건도 실상수로 통과. → **v0.3 동결 트리 = `c8a46f3`**, G2 ODELI 단일 판정 의뢰, G3 태그는 PASS 후에만.
 
 범위: **D1** C3 단가 정정(원장 golden delta 4건 — 1,938.573690 / 10.408971 / 183.506407 / 90.616064 — reconciliation 기반 또는 구간추정 명시 표기) · **D2** traffic 윈도우/시간 구간 정규화 + 주간 KPI 포맷(관측 계열 empty-share 0.2→18.2→51.5→55.2%) · **D3** W-2 params 속박의 하드코딩 잔존 완전 제거(CLI/env/config, 기본값 플레이스홀더 유지) · **D4** start 하드닝 = 알려진 한계 6 종결(기동 시 구성/해시 fail-fast, 부분 실행 금지) → **G1** fresh clone 전체 + LIVE 왕복 1회(승인 범위) → **G2** ODELI 최종 판정 → **G3** `v0.3.0` 태그 + PROVENANCE 최종 + EOD → CODELI-C 인수(A1~A5) → "v0.3 CLOSED". 직렬 D1→D4→G1→G3, 병렬 금지. 범위 밖: P1/P2, Validator·온체인 쓰기 접촉.
 
@@ -477,7 +483,6 @@ numstat `vis/modules/rewards.py` **1파일 +10/−5**뿐, `test_unit_rate_drift.
 **편차 1건 등록(rewrite 없음):** 커밋 message의 `Executing-by: CODELI` trailer 누락 — 제 `%(trailers)` 재측정도 빈 값, 자기신고와 일치. 소속은 dispatch 기록·본문 첫 줄로 증명되므로 **표기 결함**으로만 등록하고 발행된 커밋은 고치지 않는다(amend·force-push 금지 규약 동일 축, ODELI 정합성 표로 이월).
 
 ## 인증 문구 (Q가 채운다)
-
 ```
 검증 대상: 커밋 ____________ / 파일 ____________ 매니패스트
 재현 결과: ____________
