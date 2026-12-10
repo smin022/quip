@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-10 18:4x (KST) · **45차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-10 18:5x (KST) · **46차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **45차 고정**
+## 1. 이 저장소의 파일 — **46차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **36개** (본 문서 제외 **35개**, 총 **373,455 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **36개** (본 문서 제외 **35개**, 총 **374,261 B**):
 
 **내 문서·설정 9개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (D1 정지 사실 + D1a 착지 + 편차 등록) | 69,651 | `E6E840A10B13767F2E4DDA26D11D57B4607378368C9BBF5EE0A34BB81BFDB85C` |
+| `docs/BASELINE.md` (D1b 취소·축 오인 종결 + D2 개시) | 70,457 | `C78CC9BB07C01653D70116493D28BDDEA6A4946B7CB7758F81A370C7F5D4E6AD` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
@@ -79,6 +79,8 @@
 **43차→44차:** **CODELI-V03-CLOSURE-001(OWNER 발령 12-10 17:59)** 수록 + D1 디스패치. BASELINE 65,398→**66,832**, 총합 368,851→**370,285 B**, 추적 36·코드 0건. v0.3 범위: D1(단가 정정 — golden delta 4건 1,938.573690/10.408971/183.506407/90.616064, reconciliation 또는 구간추정 라벨)→D2(traffic 구간 정규화·주간 KPI, empty-share 계열 0.2→18.2→51.5→55.2)→D3(W-2 하드코딩 잔존 제거)→D4(start fail-fast = 한계 6 종결)→G1(clone+LIVE 왕복 1회, 승인 범위)→G2(ODELI)→G3(v0.3.0 태그·최종 고정·CODELI-C 인수). C3 모순의 해체 논리: 4 delta의 편차가 곧 단일 상수 MODEL의 오류 증거 — v0.2에서 제외됐던 문제가 v0.3에서 더 강한 형태로 귀환. 추적 item 46.
 
 **44차→45차:** D1 정지 조사·판정·D1a 착지 반영 — BASELINE 66,832→**69,651**, 총합 370,285→**373,455 B**, 추적 36. **코드 이동 1**: `vis/modules/rewards.py` `d9499006…`→**`e49d03695f13d6b4ac03f6ac3d7a5dd8eefa42c8`**(코멘트 2곳 +10/−5, AST dump 일치로 실행 코드 무변경 증명 — docstring 제거 후 동일, 문장 26=26, `0.064576` 실재, fresh clone **158 OK**, `test_unit_rate_drift.py` `762142d3`·transport `f1917647` 불변). 오더 §1 전제 기각(D1: 골든 중 유일 페어링 1,938.573690/30,020이 상수 **확인**, 3건 역산 비정수 → payout 축 의문)와 정지·승인 절차는 BASELINE D1 절. **편차 등록(표기, rewrite 없음):** `62e6643` message의 `Executing-by:` trailer 누락 — 제 `%(trailers)` 재측정 빈 값 확인, dispatch 기록·본문으로 소속 증명, ODELI 정합성 표로 이월. :313 라벨은 "예시 값(운영 정산액 아님)"으로 재규정, D1b(D2 포함)는 OWNER (A)/(B)·승낙 대기. v0.3 코드 tip = `62e6643`.
+
+**45차→46차:** OWNER e649 반영 — **D1b 취소, D1 = D1a로 종결**: payout 3건은 다른 축으로 확정 판정(에라당 합계·타 정산 축의 수를 ours_pts×단가 payout으로 읽은 **축 오인**, 물리 모순 아님). `UNIT_RATE=0.064576`와 동결 단언 `:159/:189/:214` 그대로, 금지 해제 개정판 미존재 — v0.2에서 이월된 "C3 단위 모순"이 여기서 닫힌다. **D2 개시 승낙**(traffic 구간 정규화 + 주간 KPI, OWNER 답 도착 후 디스패치로 같은 턴 위반 아님). BASELINE 69,651→**70,457**, 총합 373,455→**374,261 B**, 추적 36·코드 0건(v0.3 tip `62e6643` 유지).
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).
