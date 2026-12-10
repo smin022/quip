@@ -564,6 +564,24 @@ ORCA 재순이 지시로 상태 점검 — **P1 3커밋이 이미 main에 착지
 
 SLOT-2(P2-A~G/X 준비) 조항: cargo 부재 워커 자체 재측정 원문 수록 · read-only fetch뿐(설치·빌드·MR 0, G-3·G-5 현행) · W-3 순회 회귀 = 검증보류 형식. **PASS ≠ LIVE 운영 승인.**
 
+### FINAL SLOT-2 검증 통과(P2 준비 A~G/X) + **DEF-C1 결함 등록**(디코더 compact 경계) (2026-12-11 05:3x, 근거 = CODELI item 57 e735 + 제 독립 재측정 + 제 재fetch)
+
+**판정: SLOT-2 접수 PASS.** 검증 대상 = `6ff4c66` 기준 산출물(워커 `ctx_f696313fdecb`), 산출 위치 `%TEMP%\codli_s2`(제 보존 복사 `quip/out/codli_s2_p2/` 19파일 — MANIFEST 등재분 해시 대조 통과).
+
+**재측정 일치:** 4문서 표본 재계산 전부 MANIFEST와 일치 — P2A 9,940 `B5DA63C5F555CF6F37F64288D3539284A7C097D30254A494193BF3B520B22915` · P2F 4,748 `66AA8C9AD2E1C57143D966C9508A49EBE9BB7867B943C633F70907D5E45628FB` · MANIFEST_P2 5,647 `F61E47E802AF142BC6B0FA496FF852FB187940AEE469D3CADB6ECC43D68ADD98` · 회귀 초안 5,831 `0CFA4D286241B4272084A75955DD9FC67230D4AB10A6B0C7FB7C1E13942D728A`. 워커 트리 porcelain 0행·HEAD `6ff4c66`·`rev-list origin/main..HEAD` = 0 — 코드·커밋·push 0 실증. **제 회귀 실행(fresh clone 6ff4c66):** `python -m unittest discover -s vis/tests -t . -p p2e_vis_era_points_decoder_regression.py -v` = **Ran 4 / FAILED (failures=2)** — `test_upstream_mode1_blob_is_not_silently_misparsed`(`6 != 70`) + `test_missing_author_after_mode1_reads_as_zero_points_not_error`(`[] != [10180]`), mode0 2건 green — 보고 조합과 정확 일치, 실행 후 초안 삭제하고 재현 **Ran 186 / OK** 회복.
+
+**상류 인용 무결성(제 별도 재fetch):** pinned commit `8c56687e` raw 재다운로드 3파일 — `frame/staking/src/tests.rs` 305,405 / `lib.rs` 50,995 / `pallet/mod.rs` 85,988 전부 SHA256 일치. 매핑 11행(HIGH 6·MEDIUM 2·UNKNOWN 3 — base: vis 보상 경로가 닿는 상류 로직 전수, 시점 8c56687e) 표본 행 원문 확인: `lib.rs:396-401` EraRewardPoints 실재, `mod.rs:650-651` ErasRewardPoints·`:499` CurrentEra·`:613-621` ClaimedRewards(Twox64Concat — D3 해셔 특정 독립 재확인), `impls.rs:849-858` reward_by_ids·`:330-337` Perbill 분율. `tests.rs` `#[test]` 제 자체 세기 = **201** 일치.
+
+**DEF-C1(신규 결함 후보 → 사실 승급, 제 재현 포함):** `vis/core/encoding.py:135` `decode_era_reward_points`가 `n = b[4] >> 2`로 **SCALE compact mode0(1바이트)만 읽고 mode bit 검증·계속비트 처리가 없음** — 업스트림 방식 64-entry 이상 BTreeMap(2바이트 prefix) blob은 조용히 오독(실측: 70-entry → 6행 파싱, 예외 0). `i = 5` 하드코딩 동일 축. **현 체인 무해**(Aglais validator <64 — 미발동 기측정: G1 era 112 왕복 정상)이나 체인·셋 성장 시 금액·claim 경로 신뢰 구간. **처분(내 권한 축): 즉시 수리 아님** — 이 코드는 `6ff4c66`에서 ODELI 판정·고정 매니페스트에 결속된 바이트이고, FINAL 오더의 P2 범위는 조사·준비(구현 거래 아님). 수리+회귀 초안 편입+ODELI 재판정은 **새 구현 거래로 OWNER 발령 대기**(권장: v0.4 또는 전용 hotfix 오더 — `n` 복원 후 `i` 동기화 + mode bit 검사 + `total==sum(individual)` 불변식). 회귀 초안·probe·재현 절차는 MANIFEST로 보존되어 오더 착수 즉시 실행 가능.
+
+**HOLD-1 재료 보강(STOP 정당한 미발동):** PACKAGE.md:165의 "Substrate 업스트림 GPL/LGPL" 전제와 달리 실측은 `frame/staking` **Apache-2.0**(Cargo.toml:6, SPDX 헤더 — 제 원문 확인)이고, LICENSE_REVIEW §40/:62는 해당 전제를 애초 **검증 안 됨으로 표기**했으므로 **모순 0** — (c)=0과 정합, STOP 미발동 타당. §207 "multi-author era 테스트 부재" MR 전제도 반박 실재(`rewards_should_work` tests.rs:315, `add_reward_points_fns_works` :2460-2476) → **P2-G §1 판정 요청 = MR 후보 처분 APPROVAL REQUIRED로 이관**(PACKAGE §P2-C 자신의 폐기 규칙 유추상 폐기 또는 재앵커).
+
+**APPROVAL REQUIRED 3건 추가(handover 이관):** ① MR 후보 처분(폐기/재앵커 — G-5와 별개의 목표 선정판단) ② W-3 다중 페이지 **LIVE 왕복 1회**(F5(b) — read-only, 현 chain 85 keys < page cap 100이라 미경유 코드; 코디네이터 접촉 규정상 OWNER 승인 항목) ③ P2-D S4 처분(= DEF-C1 수리 거래 발령 포함).
+
+**P2X:** `where cargo`·`where rustc` 실패 + `.cargo_ABSENT` 원출력 등록 확인(제 재측정 `where cargo` 동일 실패 — G-3 전제 유효, 설치 시도 0). PX 문서의 참조값 대비는 "오더 본문에 참조값 미수반 → UNKNOWN 기록" — 처리 정확.
+
+**산출 형식:** 4줄 서명(COMPLETE/NONE/YES)·집합 base 병기·docs 접촉 0·클론 2종(polkadot-sdk `8c56687e`, substrate `033d4e86`) HEAD SHA 거증 — 전부 충족. **SLOT-3(hashsigs·node-manager·xquad 조사) 개시 승인.** PASS ≠ LIVE 운영 승인.
+
 ## 인증 문구 (Q가 채운다)
 ```
 검증 대상: 커밋 ____________ / 파일 ____________ 매니패스트
