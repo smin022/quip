@@ -11,9 +11,12 @@ the five allow-listed RPC methods are used at exactly 8 production call sites
 Staking/CurrentEra and Staking/ErasRewardPoints — none carries per-era claim state.
 The measured Staking.Ledger blob (48 bytes, test_encoding vector) ends with an EMPTY
 claimed-vec candidate while eras 103-105 payouts had already occurred, and the account
-key shape is prefix + 96 hex (Blake2_128Concat), inexpressible under the ratified
-READ_SCOPE map rule (prefix + exactly 8 hex). So the chain exposes no trustworthy
-claim registry through the current guard; the era list lives in the internal ledger
+key shape is prefix + 96 hex (Blake2_128Concat). The ratified map rule is the
+per-item binding table MAP_KEY_BINDINGS (vis/core/transport.py), which registers
+only ("Staking", "ErasRewardPoints") with twox64Concat over a 4-byte key; an
+unlisted map entry such as Staking/Ledger is DENIED rather than inheriting
+another item's binding. So the chain exposes no trustworthy claim registry
+through the current guard; the era list lives in the internal ledger
 (docs/BASELINE.md). V2-1 therefore filters against a LOCAL claim ledger
 (era -> claim-confirmed time). No RPC method and no READ_SCOPE entry was added or
 widened for this transaction.
@@ -311,8 +314,10 @@ def measure_unit_rate_drift(eras, current_era, payout, config_rate=None):
     # be compared against a constant that applies to every era.  Measured 2026-12-09:
     # feeding the published P0-F shape (a 3-era payout SUM recorded under era 103,
     # with 104/105 absent) produced recomputed 0.190429636 and delta_pct +194.89 % —
-    # a fabricated drift presented as "measured".  Partial coverage therefore lands
-    # on status "partial" with NO aggregate; the per-era rows stay, because each one
+    # a fabricated drift presented as "measured".  The recomputed figure quoted
+    # above is an illustrative fabricated-drift example from that repro, not an
+    # operator settlement amount.  Partial coverage therefore lands on status
+    # "partial" with NO aggregate; the per-era rows stay, because each one
     # is a faithful reading of what the ledger claims for that era.
     coverage = round(len(compared) / len(settled) * 100, 1) if settled else None
     measured = full
