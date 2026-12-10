@@ -74,6 +74,48 @@ def _traffic_window(traffic) -> str:
             f"{w.get('window_eras')}era), tail requested={w.get('requested_tail_lines')}")
 
 
+def _fixed_buckets_line(traffic) -> str:
+    """Fixed-bucket line: MOVES the fields traffic.run() produced — no derivation here.
+    Coverage is shown as the exact integer pair from the payload (order v0.3 D2 1-1)."""
+    b = traffic.get("fixed_time_buckets")
+    if not isinstance(b, dict):
+        return "- fixed_time_buckets: UNKNOWN [field absent]"
+    if not b.get("measured"):
+        return f"- fixed_time_buckets: UNKNOWN [{b.get('reason')}]"
+    partials = "; ".join(
+        f"bucket {p.get('index')} partial {p.get('covered_seconds')}/{b.get('bucket_seconds')}s"
+        for p in b.get("buckets", []) if p.get("partial"))
+    return (f"- fixed_time_buckets: {b.get('bucket_seconds')}s chain-time buckets anchored at "
+            f"block {b.get('anchor_block')} (exact span {b.get('span_seconds_exact')}s): "
+            f"{b.get('full_buckets')} full + {b.get('partial_buckets')} partial"
+            + (f" [{partials}]" if partials else ""))
+
+
+def weekly_kpi_doc(kpi) -> str:
+    """Weekly KPI display: pass-through of traffic.weekly_kpi() output only.
+    Renders the given fields verbatim; any aggregation lives in traffic.py."""
+    if not isinstance(kpi, dict):
+        return "## weekly KPI\n- UNKNOWN [no kpi payload]\n"
+    lines = ["## weekly KPI",
+             f"- observations_in={kpi.get('observations_in')} "
+             f"undated_skipped={kpi.get('undated_skipped')}"]
+    weeks = kpi.get("weeks") or []
+    if not weeks:
+        lines.append("- weeks: UNKNOWN [no dated observations — no week fabricated, never 0]")
+    for wk in weeks:
+        parts = []
+        for metric, d in (wk.get("values") or {}).items():
+            if d.get("status") == "measured":
+                parts.append(f"{metric}={d.get('value')} "
+                             f"[{d.get('samples_measured')}/{wk.get('samples')} measured]")
+            else:
+                parts.append(f"{metric}=UNKNOWN [{d.get('reason')}]")
+        lines.append(f"- {wk.get('iso_year')}-W{wk.get('iso_week'):02d} "
+                     f"[{wk.get('week_start')}..{wk.get('week_end')}] "
+                     f"samples={wk.get('samples')}: " + "; ".join(parts))
+    return "\n".join(lines) + "\n"
+
+
 def audit_doc(host: str, health, keys, rewards, traffic) -> str:
     ts = datetime.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S %z")
     v = next((x for x in (health.get("verdict"), keys.get("verdict"), rewards.get("verdict"), traffic.get("verdict")) if x.startswith("FAIL")), None) \
@@ -117,6 +159,7 @@ def audit_doc(host: str, health, keys, rewards, traffic) -> str:
         _traffic_window(traffic),
         f"- sampled={traffic.get('blocks_sampled')} empty={traffic.get('empty_share_pct')}% raw mean={traffic.get('mean_extrinsics')}/proposed-block (window-sensitive) max={traffic.get('max_extrinsics')}",
         f"- normalised: {_traffic_rate(traffic, 'tx_per_era')} | {_traffic_rate(traffic, 'tx_per_minute')}",
+        _fixed_buckets_line(traffic),
         f"- batch spikes: {traffic.get('batch_blocks_ge50')}",
         "",
         "STATUS: " + ("PASS" if v == "PASS" else "PARTIAL"),

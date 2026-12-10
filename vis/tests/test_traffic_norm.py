@@ -161,22 +161,27 @@ class TestInsufficientDataIsUnknown(unittest.TestCase):
 
     def test_unknown_branch_keyset_is_exact(self):
         out = _traffic("")
+        # v0.3 D2 re-derive (CODELI ruling (i), strength preserved: == unchanged):
+        # fixed_time_buckets is the new top-level key of BOTH branches.
         self.assertEqual(set(out), {"verdict", "note", "blocks_sampled", "window",
                                     "empty_share_pct", "mean_extrinsics",
                                     "max_extrinsics", "batch_blocks_ge50",
                                     "total_extrinsics", "tx_per_era", "tx_per_minute",
-                                    "window_note"})
+                                    "fixed_time_buckets", "window_note"})
         self.assertEqual(set(out["tx_per_era"]),
                          {"value", "unit", "measured", "reason", "observations",
                           "window_blocks", "block_range"})
 
     def test_measured_branch_keyset_is_exact(self):
         out = _traffic(_log(1000, 700, lambda i: 3))
+        # v0.3 D2 re-derive (CODELI ruling (i), strength preserved: == unchanged):
+        # fixed_time_buckets is the new top-level key of BOTH branches.
         self.assertEqual(set(out), {"blocks_sampled", "empty_share_pct",
                                     "mean_extrinsics", "max_extrinsics",
                                     "batch_blocks_ge50", "window", "total_extrinsics",
                                     "tx_per_era", "tx_per_minute", "verdict",
-                                    "baseline_1209", "window_note"})
+                                    "baseline_1209", "fixed_time_buckets",
+                                    "window_note"})
 
 
 class TestReadPathUnchanged(unittest.TestCase):
