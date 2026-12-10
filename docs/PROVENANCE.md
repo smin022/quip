@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-10 01:2x (KST) · **43차 고정(최종)** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-10 18:0x (KST) · **44차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **43차 고정(최종)**
+## 1. 이 저장소의 파일 — **44차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **36개** (본 문서 제외 **35개**, 총 **368,851 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **36개** (본 문서 제외 **35개**, 총 **370,285 B**):
 
 **내 문서·설정 9개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (C6 PASS + C7 태그 — v0.2 닫힘) | 65,398 | `EE83E776752901948577E699DEC1CCB446DCBAAAC704307F0438E5F52D62280A` |
+| `docs/BASELINE.md` (CODELI-V03-CLOSURE-001 오더 수록 + C3 해체 방향) | 66,832 | `7DC7CAC3762594F9617F1D818EB01F8CD34DCCD65A9E26831C2681F4D18583B6` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
@@ -75,6 +75,8 @@
 **41차→42차:** OWNER 범위 재개정 **"c7까지 진행"**(12-10 01:1x) — C6·C7 재개, C3는 **범위 제외로 집행**(확인원 별도 도착 시 v0.3/추가 판). BASELINE 63,223→**63,970**, 총합 366,676→**367,423 B**, 추적 36·코드 0건. **C6 ODELI 의뢰** `msg_d138e48738b9`(동결 `18c0ef1`): v0.2-3f 3조건 + 상속-거부 제거증명 + D3 live 왕복 + D4 합성 honesty + C2 fixture-only 구분 + 158·순수 추가 + hasher 선행조항 수록 + C3 제외 명시. PASS 시 C7 `v0.2.0` 태그 push(재명령이 태그 승인). 회신까지 코드·문서 락.
 
 **42차→43차(최종):** **ODELI C6 판정 PASS**(`msg_ec189ab384b7` 회신, 증거 item 45 — 동결 `18c0ef1`·vis `85d40fb`): CA12·CB14·CC7 재현 + CD 상속-거부 제거증명 1 ERROR, D3 live 왕복 관철(88-hex 5건 → getStorage PASSED), axis 인코딩 5, D4 합성 전용(honesty 명시), 158·계보(133→156→158), transport 10 심볼 byte-identical·MOVED 2, alert 3-tree 불변, canary 7/7 스캔 vis/ 0. → **C7 태그 `v0.2.0` = `18c0ef1`** 부여·push. BASELINE 63,970→**65,398**, 총합 367,423→**368,851 B**, 추적 36·코드 0건. **v0.2 CLOSED**(명시 제외: C3 교체·P0-F era103 live — OWNER 결정, 기록만). 이 표는 v0.2 기준선의 최종 고정이고, 이후 변경은 v0.3 계보에서 새 계대로 이어진다. PASS ≠ LIVE 운영 승인.
+
+**43차→44차:** **CODELI-V03-CLOSURE-001(OWNER 발령 12-10 17:59)** 수록 + D1 디스패치. BASELINE 65,398→**66,832**, 총합 368,851→**370,285 B**, 추적 36·코드 0건. v0.3 범위: D1(단가 정정 — golden delta 4건 1,938.573690/10.408971/183.506407/90.616064, reconciliation 또는 구간추정 라벨)→D2(traffic 구간 정규화·주간 KPI, empty-share 계열 0.2→18.2→51.5→55.2)→D3(W-2 하드코딩 잔존 제거)→D4(start fail-fast = 한계 6 종결)→G1(clone+LIVE 왕복 1회, 승인 범위)→G2(ODELI)→G3(v0.3.0 태그·최종 고정·CODELI-C 인수). C3 모순의 해체 논리: 4 delta의 편차가 곧 단일 상수 MODEL의 오류 증거 — v0.2에서 제외됐던 문제가 v0.3에서 더 강한 형태로 귀환. 추적 item 46.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).
