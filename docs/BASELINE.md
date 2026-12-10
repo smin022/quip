@@ -455,6 +455,10 @@ C5 정지선이 C7로 재확대됐다. 해석 기록: C3 확인원 질문은 **"
 
 **G3 실행:** 태그 **`v0.3.0`** = `c8a46f3`(annotated) 부여·peel 검증 push. → CODELI-C 인수(A1~A5: 3태 정직성·재현 재계산·근거 링크·독립성·태그 일치) 이관, 회신 수령 시 **"v0.3 CLOSED"** 선언. **PASS ≠ LIVE 운영 승인** — 배포·운영 접촉은 OWNER 게이트 그대로.
 
+### CODELI-C 인수 A1~A5 통과 → **v0.3 CLOSED** (2026-12-10 20:3x, 회신 `msg_c5ed12f3a62a`)
+
+A1 3태 정직성(커밋 3건 push 도달·D3 무커밋 증거 종결· 회수 워크트리는 absent이면서 내용물 전부 origin에 존재 — 상실 아님; d2 워크트리의 untracked 증거 로그 6건은 보존 후 정리 승인), A2 회귀 단독 재실행(Ran 2/OK, SYNTHETIC 라벨 실재), A3 C3 근거 링크(취소 절·축 구분 문서 인쇄), A4 **record-verified, not directly observed로 정직 분리 표기** — 판정 독립성 성격 명기, A5 태그-판정 일치(peel `c8a46f3`, delta docs 2건, 총합 재계측 편차 0). 제 재확인: `ls-remote` peel·delta·rev-list 모두 일치. **v0.3 CLOSED 선언.** 유산: W-3 잔존(순회 정확성=노드 규약) 회귀시험, hasher 미등록 계 선행등록 조항, gate_payload 자체-PASS 채널(GL), v0.4/P1(P2)는 별도 오더. PASS ≠ LIVE 운영 승인 — **배포·운영 접촉은 여전히 OWNER 게이트**.
+
 범위: **D1** C3 단가 정정(원장 golden delta 4건 — 1,938.573690 / 10.408971 / 183.506407 / 90.616064 — reconciliation 기반 또는 구간추정 명시 표기) · **D2** traffic 윈도우/시간 구간 정규화 + 주간 KPI 포맷(관측 계열 empty-share 0.2→18.2→51.5→55.2%) · **D3** W-2 params 속박의 하드코딩 잔존 완전 제거(CLI/env/config, 기본값 플레이스홀더 유지) · **D4** start 하드닝 = 알려진 한계 6 종결(기동 시 구성/해시 fail-fast, 부분 실행 금지) → **G1** fresh clone 전체 + LIVE 왕복 1회(승인 범위) → **G2** ODELI 최종 판정 → **G3** `v0.3.0` 태그 + PROVENANCE 최종 + EOD → CODELI-C 인수(A1~A5) → "v0.3 CLOSED". 직렬 D1→D4→G1→G3, 병렬 금지. 범위 밖: P1/P2, Validator·온체인 쓰기 접촉.
 
 **C3 모순의 해체 방향(기록):** delta 4건은 에라별 실지급이 **크게 다름**을 보여준다 — 단일 상수 단가MODEL이 오류의 원인이었고, D1은 "교체값 하나 박기"가 아니라 **reconciliation 기반(에라별 실측 대비) 또는 구간추정 라벨**로 단가 문제를 종결하는 구조다. golden 4건은 재현 가능한 회귀로 고정하되, 테스트 fixture 금액 리터럴 금지(`2000124`)는 유지 — 숫자는 원장 대조 근거로, 회귀는 파생식으로.

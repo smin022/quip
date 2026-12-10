@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-10 20:2x (KST) · **50차 고정(v0.3 FINAL)** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-10 20:3x (KST) · **51차 고정(v0.3 종결 확인)** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **50차 고정(v0.3 FINAL)**
+## 1. 이 저장소의 파일 — **51차 고정(v0.3 종결 확인)**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **38개** (본 문서 제외 **37개**, 총 **418,368 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **38개** (본 문서 제외 **37개**, 총 **419,374 B**):
 
 **내 문서·설정 9개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (G2 PASS + G3 태그 — v0.3 완결) | 77,610 | `E8CD33FE532E3F8658930E56441A8EFEAB7CFDDD681153B18D5B88067CC38F1E` |
+| `docs/BASELINE.md` (CODELI-C A1~A5 → v0.3 CLOSED 선언) | 78,616 | `65B21CC9888EFEB0C6DF0BDC5FCBCA0F0B0BC60D574471FC1D3DE606BFEC07D2` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
@@ -91,6 +91,8 @@
 **48차→49차:** **D4 착지(`c8a46f3`) + G1 통합 검증 통과** — CODELI 보고와 제 재측정 일치: 6파일 +258/−20, ID 집합 **175→186 REMOVED 0/ADDED 11**(제 추출기 `Ran` 교차 확인), `_start_key_allowed` def+배선, `FULL_ERA_POINTS` 단일화(health.py:8 소유·rewards :28 import/:401 참조·인라인 소멸), `keys.py` −1(noqa), 동결 blob 7종 동일, trailer 실재. **G1 LIVE 왕복(동 트리 read-only, OWNER 오더 승인 범위 내):** `rewards` current_era **112**, 6에라(107~112) 읽기 DENIED 0·drift unknown 정직(대장 부재), `traffic` `fixed_time_buckets` 실연결(3600s 4 full + 경계 1 partial/comparable=false, span 15486 정확초). 추적 37→**38**(신규 테스트), BASELINE 74,530→**75,953**, 총합 403,137→**416,711 B** — **FF 후 재계측한 값**(첫 계측은 FF 전 404,560이라 버림; 규칙 3번째 실전 작동). 코드 이동 blob: transport `f1917647…`→**`4b1e0076aa32d844e8dbac99a8047f52ee92340c`**, keys **`9aadff4e4e69c8604f6452b368779d0165fe2920`**, rewards **`e74ab4fa191a13120f786bae1270329511e3811f`**, test_startup_config_gate **`7bee7cef9a861dee8e6ba121c3c3b76e5386c271`** 신설, test_transport 이동. v0.3 동결 후보 `c8a46f3` — G2 ODELI 의뢰 후 G3.
 
 **49차→50차(v0.3 FINAL):** **ODELI G2 PASS**(`msg_1ed6064b942c` 회신, 증거 item 51 — 8항목 전부, 동결 `c8a46f3` 전용 바운드) + **제 구성 행 교정 반영**: transport 43은 before 값, after 실측 **44**(`def test` 재셈 일치) → 정본 행 **44·27·17·17·12·12·11·11·9·9·5·10·2=186**. W-3 잔존(순회 정확성=노드 규약)은 v0.3 이후 회귀시험 대상으로 이관 명시. **G3:** 태그 `v0.3.0` = `c8a46f3` 부여·push(peel 검증), CODELI-C(A1~A5) 이관. BASELINE 75,953→**77,610**, 총합 416,711→**418,368 B**, 추적 38·코드 0건. **v0.3 CLOSED 선언은 CODELI-C 회신 수령 후** — 이 고정은 그 기준선의 FINAL 스냅샷이다. PASS ≠ LIVE 운영 승인.
+
+**50차→51차(v0.3 종결 확인):** **CODELI-C 인수 A1~A5 통과**(`msg_c5ed12f3a62a`) — A1 3태(d2 워크트리 untracked 증거 6건은 보존 후 정리 승인), A2 회귀 단독 Ran 2/OK, A3 취소 절 인쇄 확인, A4 독립성 성격은 **record-verified·직접 관측 아님**으로 정직 분리, A5 태그 peel/ delta docs 2건/ 총합 재계측 편차 0 — 제 `ls-remote`·`rev-list`·`diff` 재확인 일치. → **v0.3 CLOSED 선언.** BASELINE 77,610→**78,616**, 총합 418,368→**419,374 B**, 코드 0건. 유산 목록(W-3 순회 규약 회귀시험·hasher 선행등록·gate_payload 채널)은 v0.4/P1 오더에서 재개. **PASS ≠ LIVE 운영 승인 — 배포·운영 접촉은 OWNER 게이트.**
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).
