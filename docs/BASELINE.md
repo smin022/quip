@@ -544,6 +544,26 @@ ORCA 재순이 지시로 상태 점검 — **P1 3커밋이 이미 main에 착지
 
 **OWNER 처분 3축 상태(판정문은 e699 이전에 씌어졌다):** ① N1·N2 **감내 등록 집행됨**(e699, README:54 수정 포함 54차 `a36714d`) ② HOLD 3 — README:54 수정 완료/P2 착수 전 판정/GL 자문 이관 확정 ③ B-1/B-2 — 이 정오표로 반영 완료. 3축 전부 처리되어 **감내 조건부 조건이 해소**되었다. → **P1 CLOSED.** 판정 바운드(`fd50386`+`91e9acc`)는 그대로 두고, 태그·LIVE·배포는 여전히 OWNER 게이트(PASS ≠ LIVE 운영 승인).
 
+### FINAL SLOT-1 검증 통과(P0-D/P0-F) + 내 커밋메시지 편차 D-1 (2026-12-11 05:1x, 근거 = CODELI item 56 e723 transpose + 제 fresh clone 독립 재측정 + 원출력 자체 판독)
+
+**판정: SLOT-1 접수 PASS** — 회신 `msg_926424861916`으로 SLOT-2 개시 승인. 검증 대상 = `6ff4c66` 트리(70커밋, ls-remote main 동일·워커 porcelain 0·커밋 0 확인).
+
+**재측정 일치(제 계측, stranger fresh clone):** tracked 41 / 총 491,140 B / 본문(PROVENANCE 자기 행 제외) 441,049 B 재현 — base 병기. 5파일 크기·SHA256 전부 일치: BASELINE 87,565 `38C5B693…`, GATES 9,685, PROVENANCE 50,091, LICENSE_REVIEW 8,783 `56EBD315…`, README 2,844 `4EFB28B0…`. pin 궤적(fd50386→91e9acc→a36714d→8f12e52) = 80,157→82,905→85,438→87,565 4/4. `cdfcca8` = 7파일 +1,128/−12. 스위트 **Ran 186 / OK**. `DRIFT_KEYS` = **15** — CODELI 계측 실패 이관을 제가 AST 파싱으로 자체 확정.
+
+**P0-F 산술 재현(Decimal 자체 계산):** `1,938.573690/30,020 = 0.064576072285143237841…`(17자 `0.06457607228514324`는 반올림 base — 정본 표기는 전 자릿수), drift `+0.00011193809…%`(문서 `+0.000112%` 정확), `30,020×0.064576 = 1,938.571520`, era r4 4행(657.3837/652.2176/628.9702/680.631) 합 2,619.2025·정확 합 2,619.202560 — 역산 pts 10,180/10,100/9,740/10,540 = 40,560 정수에 수렴(era 103~106). 실지급 5건 재계산 = **APPROVAL REQUIRED** 유지(평문 (era, ours_pts, payout) 짝 전달 승인; 니모닉·키 요구 0).
+
+**대장 부재 원출력 자체 판독:** 71 hits = 무관 프로젝트 `*ledger*.json` 69 + `.qwen` memory `.md` 명명 토큰 2(`quip_claim_ledger_canonical_schema_and_ledgerread_type.md`, `quip_v02_2_claim_ledger_verdict.md`), `payout_ledger` 명명 0 — 스크립트 양 패턴 검색 실재 확인(junction skip, walk_errors 21 계상). **부재 결론의 base = 파일명 패턴**(내용 패턴 아님) — 인수인계 표에 그대로 명시.
+
+**BLOCKED 5 이관(handover 표 재료):** B1 LIVE 원로그 미보관 · B2 Orca 장부 export 미실행 · B3 대장 원자료 미전달 · B4 GL/OWNER 처분 대기 · B5 gh signed out(Actions 런러 상태 = 접근 거부 증거).
+
+**증거 보관 6종(정본 해시; 파일은 `quip/out/` — gitignore, 리포 무접촉):** 상태표 초안 14,906 `13B8A7020F06144D913B65FAD4C9ADB77617776E2BEC929E7956ED7098AD22FA` · p0f_recompute.py 2,984 `238E09A8054571A78AE021EBBF697F3091732C3D4A62CF522F26AB36C014C8FB` · p0_ledger_scan.py 1,531 `8CA88DD873D5CDF0247CB35A05E53E21B9619B48506AB04042097A512D4D0360` · p0_ledger_scan.out 7,943 `6D47AA8A38C475A15446F147476979326B12256A247FAFDFDAAB36A546B6D0E0` · p0d_git_evidence.py 2,759 `3F0D91371768FA17C07B58112BCEDAC986270744A8AB7536774CB0EBDE62A2C8` · p0_glyph_scan.py 532 `0407A807F552DF45D8CA759DF0E1DACE977807DAB0C6DF97E800FA42E5B74FAA`. (크기·해시는 55차 고정 이후 관측한 재현계측이므로 55차 표와 무관 — 이 절에서 새 기준.)
+
+**정오표 D-1(내 결함, 수용 등록):** `8f12e52`(55차) 메시지 "441240 B" vs 실측 본문 총 **441,049**(+191) — "숫자는 측정 출력 뒤에 조립" 규약의 내 3번째 위반이며, CODELI(item 56 e723)와 제가 독립 재측정으로 확인한 **55차 단독** 편차(52·53·54차 메시지 정본 일치). 등급 하(표기), §1 표·판정 무영향, rewrite 없음 — 등록만. (미등록 pending이었으나 본 절로 해소.)
+**관찰 D-2(CODELI 표기 base):** e723 인용 초안 "10,634 B"는 작성 후 갱신 이전 스냅샷 — 단일 사본 현 14,906 B(mtime 04:59:14, 2회 계측 안정). 수치마다 관측 시각을 붙이는 관례의 재확인.
+**관찰 D-3(내 사고):** item 55 최초 노트에 한자 U+90AE U+4EF6 혼입 — 회신뿐 아니라 모든 발송 문자열(노트·인자) 파일-게이트 동일 스캔 대상으로 확장; 정정 등록은 코드포인트 표기, history 행은 불변.
+
+SLOT-2(P2-A~G/X 준비) 조항: cargo 부재 워커 자체 재측정 원문 수록 · read-only fetch뿐(설치·빌드·MR 0, G-3·G-5 현행) · W-3 순회 회귀 = 검증보류 형식. **PASS ≠ LIVE 운영 승인.**
+
 ## 인증 문구 (Q가 채운다)
 ```
 검증 대상: 커밋 ____________ / 파일 ____________ 매니패스트
