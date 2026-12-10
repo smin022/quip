@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-10 19:0x (KST) · **46차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-10 19:3x (KST) · **47차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **46차 고정**
+## 1. 이 저장소의 파일 — **47차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **36개** (본 문서 제외 **35개**, 총 **374,261 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **37개** (본 문서 제외 **36개**, 총 **401,117 B**):
 
 **내 문서·설정 9개:**
 
@@ -15,13 +15,13 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
 | `README.md` (상류 제품 README — 내 프로젝트 README는 로컬 `main` 브랜치에만 있다) | 2,706 | `79B301E13605190AF7ECEAD80D215D92BBEB60ED3E03AE0EE7071889A55060BA` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (D1b 취소·축 오인 종결 + D2 개시) | 70,457 | `C78CC9BB07C01653D70116493D28BDDEA6A4946B7CB7758F81A370C7F5D4E6AD` |
+| `docs/BASELINE.md` (D2 착지 검증 + D3 디스패치) | 72,510 | `032074C257BDFE293206B2DE9A5E51E7AA2538A7E2CCA921DF6F82972CFE85DD` |
 | `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
 | `vis/README.md` | 1,214 | `D48466EFD02B803620DB13C839D02356890EAF2ACEA60AAF9BB848E180BE598B` |
 
-**비문서 코드 합계 23개(실측):** `LICENSE`(AGPL-3.0 전문, 34,527 B) + `vis/` `.py` **22개** (`vis/README.md`와 루트 `README.md`는 위 "내 문서·설정 9개"에 이미 계상 — 중복 계산 금지). v0.2 계열에서 신설된 테스트: `test_report.py`·`test_alert_claim_filter.py`(2b) · `test_ledger_schema_binding.py`(2c) · `test_reject_telemetry_wiring.py`(2c-1) · `test_traffic_norm.py`·`test_unit_rate_drift.py`(v0.2-3). **이 행은 실측 정정 포함 — 이전까지 "vis/ 18개(17 `.py`)"로 적혀 있었으나 그건 v0.1.2 시점 값이 갱신되지 않은 것이었다(재확인: `git ls-tree -r vis` = 23, `.py` 22).** **blob SHA-1 매니페스트(v0.2-3f `85d40fb` 재실측: transport **`f19176470642ce830c500c0992c0d56f5b48df5d`**, health **`3208c03166f260a09c57d63e9faaf1871bbc136a`**, map_keys `3cb5e5ee…`, test_health_erp_pagination `4d4d66a2…`, test_transport `3c82dcf2…`, test_encoding `91805e2f…`, test_unit_rate_drift `762142d3…`, test_rewards `ac7ae8a3…`; rewards **`d9499006cf48739761bda88ada23fd6f535a1eb7`**(cdfcca8와 동일·무접촉), traffic `51bf4377…`·report `55f7a39d…` 유지, **alert `6eb63048f6d965f05b14daf7096dc0969b7d1d49` 무변경 — `2a1fd47`~`cdfcca8` 17커밋 무접촉 후 `85d40fb`에서 규칙 함수·바인딩 테이블로 첫 접촉**, encoding.py·docs 0건)는 [BASELINE.md](BASELINE.md)가 정본**이다.
+**비문서 코드 합계 24개(실측 `cc1fc9c`):** `LICENSE`(AGPL-3.0 전문, 34,527 B) + `vis/` `.py` **23개** (`vis/README.md`와 루트 `README.md`는 위 "내 문서·설정 9개"에 이미 계상 — 중복 계산 금지). v0.2~v0.3-D2 계열 신설 테스트: `test_report.py`·`test_alert_claim_filter.py`(2b) · `test_ledger_schema_binding.py`(2c) · `test_reject_telemetry_wiring.py`(2c-1) · `test_traffic_norm.py`·`test_unit_rate_drift.py`(v0.2-3) · `map_keys.py`·`test_health_erp_pagination.py`(3f) · `test_claimable_era_regression.py`(D1) · `test_traffic_buckets_weekly_kpi.py`(D2). **이 행은 실측 정정 포함 — 이전까지 "vis/ 18개(17 `.py`)"로 적혀 있었으나 그건 v0.1.2 시점 값이 갱신되지 않은 것이었다.** **blob SHA-1 매니페스트(D2 `cc1fc9c` 재실측: traffic **`05dd57b2fae0206ad59746f19ba863e71ef4f32d`**, report **`ace0086475dd1614b9e715973ae27f7d31f2099d`**, test_traffic_buckets_weekly_kpi `d26ea7d8…`, test_traffic_norm `660ccb69…`; transport **`f19176470642ce830c500c0992c0d56f5b48df5d`**·test_unit_rate_drift `762142d3…`·rewards `e49d03695f13d6b4ac03f6ac3d7a5dd8eefa42c8`(D1a 이후)·alert **`6eb63048f6d965f05b14daf7096dc0969b7d1d49`** — 마지막 셋은 f358dae=cc1fc9c 동일 실측, encoding.py 무접촉)는 [BASELINE.md](BASELINE.md)가 정본**이다.
 
 **15차→16차:** `BASELINE.md` 15,575→17,477 — **v0.1.2 패치 독립 검증 절 추가**: fresh clone `a4f070a`에서 24/24 테스트, allow-list probe로 **W-3 봉합 확인**(`author_submitExtrinsic` 등 7종 DENY, 게이트가 network 이전 발화), `proj_17` 코드 내 0건, vis/ 17파일·blob 매니페스트 재실측, CODELI 관찰 2(gate_payload 자체-PASS 채널)를 GL/OWNER 정책 과제로 등록. CODELI v0.1.2 커밋: `9d94401`(패치) + `a4f070a`(docstring), f288d47에서 fast-forward.
 **16차→17차:** `BASELINE.md` 17,477→18,590 — **ODELI 2차 독립 판정 PASS 기록** (기준 `89f6977`): 24/24, LIVE audit 정상 관측(작동 endpoint로 재실행 — 1차의 endpoint 오기 해소), payout 1,938.5715 수렴, **allow-list 26종 probe 우회 0건(W-3 봉합 독립 확인)**, W-2는 v0.2 합의 범위로 유지. 나머지 문서 불변.
@@ -81,6 +81,8 @@
 **44차→45차:** D1 정지 조사·판정·D1a 착지 반영 — BASELINE 66,832→**69,651**, 총합 370,285→**373,455 B**, 추적 36. **코드 이동 1**: `vis/modules/rewards.py` `d9499006…`→**`e49d03695f13d6b4ac03f6ac3d7a5dd8eefa42c8`**(코멘트 2곳 +10/−5, AST dump 일치로 실행 코드 무변경 증명 — docstring 제거 후 동일, 문장 26=26, `0.064576` 실재, fresh clone **158 OK**, `test_unit_rate_drift.py` `762142d3`·transport `f1917647` 불변). 오더 §1 전제 기각(D1: 골든 중 유일 페어링 1,938.573690/30,020이 상수 **확인**, 3건 역산 비정수 → payout 축 의문)와 정지·승인 절차는 BASELINE D1 절. **편차 등록(표기, rewrite 없음):** `62e6643` message의 `Executing-by:` trailer 누락 — 제 `%(trailers)` 재측정 빈 값 확인, dispatch 기록·본문으로 소속 증명, ODELI 정합성 표로 이월. :313 라벨은 "예시 값(운영 정산액 아님)"으로 재규정, D1b(D2 포함)는 OWNER (A)/(B)·승낙 대기. v0.3 코드 tip = `62e6643`.
 
 **45차→46차:** OWNER e649 반영 — **D1b 취소, D1 = D1a로 종결**: payout 3건은 다른 축으로 확정 판정(에라당 합계·타 정산 축의 수를 ours_pts×단가 payout으로 읽은 **축 오인**, 물리 모순 아님). `UNIT_RATE=0.064576`와 동결 단언 `:159/:189/:214` 그대로, 금지 해제 개정판 미존재 — v0.2에서 이월된 "C3 단위 모순"이 여기서 닫힌다. **D2 개시 승낙**(traffic 구간 정규화 + 주간 KPI, OWNER 답 도착 후 디스패치로 같은 턴 위반 아님). BASELINE 69,651→**70,457**, 총합 373,455→**374,261 B**, 추적 36·코드 0건(v0.3 tip `62e6643` 유지).
+
+**46차→47차:** **D2 착지 검증 통과**(`cc1fc9c`: traffic+137/report+43/신규 테스트+273/norm+7−2, ID 집합 158→175 REMOVED 0·ADDED 17 제 추출기 재현 — 첫 추출기는 서브테스트 꼬리 미고려 174/157, 로거 결함이지 스위트 아님, 재유도 2줄은 `set(out)` 정확 일치에 키 1개 추가만(강도 불변), 분모 전부 정수 block×SECONDS_PER_BLOCK, 계열 원숫자 0, trailer 실재) + **D3 디스패치**. **재고정 경위:** 제 47차 문서 커밋과 `cc1fc9c`가 `f358dae` 위에서 형제 divergence → `--onto origin/main` rebase 후 재계측 — 추적 36→**37**(신규 테스트), 총합 374,261→**401,117 B**, BASELINE 70,457→**72,510**(행 해시 불변 `032074C2…`), 매니페스트 행 D2 blob으로 갱신. 추출기 교훈 저장: -v 로그 ID는 괄호 안 전체 토큰, 파서 수치는 반드시 `Ran N`과 교차 확인.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).

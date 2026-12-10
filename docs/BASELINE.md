@@ -453,6 +453,16 @@ C5 정지선이 C7로 재확대됐다. 해석 기록: C3 확인원 질문은 **"
 
 OWNER 답: **payout 3건(10.408971/183.506407/90.616064)은 다른 축이다 — D1b를 취소하고 D1은 코멘트 교정(D1a)으로 종결.** e649는 다음을 확정한다: ① `UNIT_RATE = 0.064576`와 `test_unit_rate_drift.py:159/:189/:214` 동결 단언은 **그대로** — 금지 해제 개정판은 존재하지 않게 됐다 ② v0.2에서 v0.3으로 이월됐던 "단위 모순"은 **모순이 아니라 축 오인**으로 종결(에라당 합계·타 정산 축의 수를 ours_pts×단가 payout으로 읽은 것) ③ D2(traffic 구간 정규화)는 즉시 개시 승낙 — 같은 턴 디스패치 금지 규약은 답 도착 후라 충족. C3/D1b 라인의 추적은 여기서 닫고, 필요 시 새 오더로만 열린다.
 
+### D2 착지 검증 — HEAD `cc1fc9c` (2026-12-10 19:3x, 제 독립 재측정 통과)
+
+CODELI 보고(`msg_dcdf411477ed`)와 전 항목 일치: numstat 4파일(traffic.py +137/0, report.py +43/0, `test_traffic_buckets_weekly_kpi.py` +273/0 신설, `test_traffic_norm.py` +7/−2), 동결 blob 3종(`transport f1917647`·`test_unit_rate_drift 762142d3`·`rewards e49d0369`) base=head 완전 동일, **ID 집합 diff: 158→175, REMOVED 0 / ADDED 17**(제 추출기 — 첫 판 추출기가 서브테스트 꼬리 때문에 174/157을 찍어 로깅 포맷 정독 후 전각 ID로 재추출, 로거 오류지 스위트 결함 아님), trailer `Executing-by: CODELI` 실재.
+
+**재유도 2건 강도 판정(내 축):** `test_traffic_norm.py`의 변경은 정확히 예고된 형태 — 두 분기(측정·미 measured)의 `assertEqual(set(out), {…})`에 `fixed_time_buckets` **키 1개씩 추가**뿐, 연산자·강도 불변(window dict·rate dict 단언 무접촉 — 마운트를 최상위 단일 키로 잡아 접촉면을 2줄로 축소한 설계는 CODELI 결정, 승인). **분모 축:** 경계 유도는 전부 `block × SECONDS_PER_BLOCK` 정수(:93/:96/:241), `window_minutes/window_eras`는 라운드 후 표시 전용(:197~199) — v0.2-3의 13,443/13,442 사고 재발 없음. **하드코딩 축:** 신규 파일에 empty-share 계열 원숫자(0.2/18.2/51.5/55.2) 0건, 부재 주 UNKNOWN·0 치환 금지 회귀 실재. report는 표시 통과 4 테스트로 결속. → **D2 코디네이터 검증 통과.**
+
+### D3 디스패치 — W-2 하드코딩 잔존 (2026-12-10 19:3x)
+
+직렬 규칙에 따라 즉시 발령: CLI/env/config 경로에 남은 운영 값 하드코딩 잔존을 전수 식별하고, 실값 소스는 env/CLI로만, 기본값은 플레이스홀더(RFC5737·`user@`)로 유지 — **공개판 무노출 계승**. 잔존 0건으로 확인되면 그 자체를 grep+회귀 증명으로 종결한다(존재하지 않는 결함 고치기 금지). 게이트 심볼·READ_SCOPE·`_canonical_hex` 무접촉, D4 선행 금지.
+
 ### D1a 착지 — 코멘트 2곳, HEAD `62e6643` (2026-12-10 18:4x, 제 독립 재측정 통과)
 
 numstat `vis/modules/rewards.py` **1파일 +10/−5**뿐, `test_unit_rate_drift.py`(`762142d3…`)·`transport.py`(`f1917647…`) blob 양쪽 완전 동일(동결 단언 원문 보존), **docstring 제거 후 ast.dump 일치**(문장 26=26 → 실행 코드 무변경), `0.064576` 양쪽 실재, fresh clone **158 OK**. 교정 내용: "prefix + exactly 8 hex" 폐기 서술 → `MAP_KEY_BINDINGS` 등록 항목만 허용·미등록(Staking/Ledger 포함) DENIED / `0.190429636·+194.89%`는 원문 유지 + **"illustrative fabricated-drift example, not an operator settlement amount"** 성격 문장 삽입 — 이 문서의 :313 라벨도 이제 **예시 값(운영 정산액 아님)** 으로 맞춘다.
