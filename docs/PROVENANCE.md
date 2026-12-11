@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-11 06:4x (KST) · **60차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-11 07:1x (KST) · **61차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
 ## 1. 이 저장소의 파일 — **55차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **456,852 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **457,276 B**):
 
 **내 문서·설정 10개:**
 
@@ -17,7 +17,7 @@
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
 | `docs/BASELINE.md` (ODELI FINAL PASS + D-8/D-9 정오표 — FINAL 라인 종결) | 103,368 | `725B1A7D33A171C4511967D31884B417E3B51FEE161B79143362FE98CA4F33A4` |
 | `docs/LICENSE_REVIEW.md` (P1-C 정본화 — CODELI 초안 이관, 결함 문자 2처 대체 후 0건) | 8,783 | `56EBD3157B8438D0DD010AE4BC19CED1E38E0991E8FCAF69C6974DB106B5A876` |
-| `docs/GATES.md` (G-12 감내 종결 반영) | 9,685 | `F5392D34537000813CC7E1899838E160F8197215F08A5B30C916FD46C25D005E` |
+| `docs/GATES.md` (G-3 조건부 해제 8차 갱신 — 실측 행) | 10,109 | `8DC85673E5ABD719CD4935AB95F841C13AE144E5825F8CAA7F802B6B624D91E6` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
 | `docs/QUIP_DEV_AUTOFLOW_001_PACKAGE.md` | 28,104 | `0F66BACAF2BD67E678FD1BBCFAA739CEAB213B830306F2DE968BCE3C99EBE67F` |
 | `vis/README.md` | 1,214 | `D48466EFD02B803620DB13C839D02356890EAF2ACEA60AAF9BB848E180BE598B` |
@@ -114,6 +114,8 @@
 **58차→59차(SLOT-3 접수·3슬롯 종료·ODELI 의뢰):** **SLOT-3 PASS** — 워커 `ctx_1f3f388bf036`(item 58) 산출 4종 제 재해시 일치(P3_hashsigs 4,937 `35787675155ECEB654D72FDF39EB69A1520C9BD6A907D7FB5E605920B78EF13B` / node_manager 5,378 / xquad 4,835 / MANIFEST 5,505), fetch 원시 4표본 재해시 일치(hashsigs 가족 `e9df4c4e…`×4·xquad 축 `0d96a4ff…`×4·cisco `becfee09…`·통제군 `662a1b01…`), out 4종 CJK 0, Python 3.12.10/3.14 재실측(xquad `>=3.13` 불일치 성립), vis 좌표 전부 실측 일치. **D-7(페이저 표기 결함)**: 3종 공통 FORBIDDEN 인용 `:33` → 실 `:32`(:33 빈 줄, 소비점 `:243` 정확) — 제 원문 재측정으로 확정, 정본은 :32. **D-6(내 사고)**: ODELI 의뢰 본문 U+6E08 혼입 — 스캐너가 exit 0이라 `&&` 체인이 못 막은 구조 결함, **스캐너를 비제로 exit 개정한 뒤 정정 `msg_e2538f046c82` 발행**(재발 시 체인 차단됨). 33파일 `quip/out/codli_s3_p3/` 보존복사. **FINAL 패키지 상태 총괄표** BASELINE 등재(P0·P1·P2·P3·DEF-C1·W-3·게이트·ODELI). **ODELI FINAL 배치 의뢰 `msg_95dceca9b646`**(F5(b) 제외 전 F행·1 동결 트리·코드 6ff4c66). BASELINE 96,852→**100,912** `DC2670D5…`, 총합 450,336→**454,396 B**, 코드 0건.
 
 **59차→60차(FINAL 라인 종결):** **ODELI FINAL-PACKAGE 판정 PASS(감내 조건부)** — 회신 `msg_ac4aba4c8004`, 증거 theirs item 59, 신규 blocker 0, 바운드 = vis 트리 `1de1a5ce…`@`6ff4c66` + docs `7907164` + 재해시 해시 집합(s2 19/s3 36). 정합성 5행 처분: **D-8** 제 "33파일" 오수→실측 36(원본=보존 대조 0차이 — "숫자는 측정 출력 뒤에" 규약의 파일 수 축 위반, 4회차), **D-9** 제 의뢰문 F9 "s3 HEAD=6ff4c66" 오기→실 `7907164`(58차 체크아웃, vis 트리 동일 무편차), **spdx 지칭 제 원시로 종결**(`fetch\*.meta.json` 12건 재파싱 — GitHub API `license.spdx_id`: QuipNetwork 9종 `AGPL-3.0`·cisco `NOASSERTION`·통제군 `MIT`; LICENSE 본문 SPDX 헤더 부재와 별개 채널, 페이저 서술 정확 — "원시 재확인 후 강하게" 규약의 역방향 작동 사례). OPEN 잔존 전부 OWNER 축 등재 유지(DEF-C1 수리·법적 축·W-3 LIVE 왕복). BASELINE 100,912→**103,368** `725B1A7D…`, 총합 454,396→**456,852 B**, 코드 0건. **FINAL 인수인계 종결 — PASS ≠ LIVE 운영 승인 ≠ 배포 승인.**
+
+**60차→61차(P2 FINAL COMPLETION 오더 접수·G-3 조건부 해제):** OWNER 신규 오더(2026-12-11) — P2 전체 완료 + 독립 검증 가능한 증거 패키지. **G-3 = 이 오더 한정 조건부 해제**: 격리 개발 환경(전용 rustup/cargo 홈, 시스템 전역 PATH·서버 무변경)에서만 설치·빌드·테스트, Validator 서버 설치/변경 금지(G-9/G-10 승계). GATES 8차 갱신(행 9,685 `F5392D34…`→**10,109** `8DC85673…`), 헤더 행 동시. 추적 = item 60, 실행 편성 = CODELI 직렬 4칸(E1 환경·E2 러스트 테스트·F 회귀+독립검증 재료·G 증거패키지), 검증 = 제 재측정 + ODELI — **P2-A~D는 SLOT-2 산출 정본 재사용**(`out/codli_s2_p2` 15/15 MANIFEST 재해시 일치 확인, 부속 미등재 4=도구·로그·pat·자기 참조로 ODELI item 59 기록과 동일 판정). MR 제출(G-5)·라이선스 변경·DEF-C1(vis 코드)은 이 오더 범위 밖 그대로 — 마지막 항목은 §6 HOLD 규약에 따라 "미해결 결함"이 아니라 P2 밖으로 명시 이관. BASELINE 103,368 `725B1A7D…` 유지, 총합 456,852→**457,276 B**, 코드 0건.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).
