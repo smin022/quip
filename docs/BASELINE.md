@@ -633,6 +633,14 @@ SLOT-2(P2-A~G/X 준비) 조항: cargo 부재 워커 자체 재측정 원문 수�
 
 **F·G 개방:** F(rust 재현 절차서 + F10/F11 매트릭스) 먼저, G(패치·라이선스 3선택지·MR 최종판)는 F 수신검증 후 — 문서·패치 준비는 병행 허용(rust 실행 없음). 63차 계측 아래 PROVENANCE.
 
+### P2-FINAL F 칸 검증 통과 + TEMP 스윕 사건 대응 (2026-12-11 09:2x, 워커 `ctx_777e89658b9d` COMPLETE + 제 재검증)
+
+**F 산출 3종 제 이진 재해시 전부 일치:** F_RUST_REPROCEDURE 22,813 `55255504334a53e2d20d40037610c713ce71710b426ac8876b05a7c285a665f9` · F_REGRESSION_MATRIX 7,468 `31e790bec47d5748fc2f7d4cec8f67f945e603862805384fe75584de39382db6` · F_REPORT 6,615 `63b10b4b7323a4b0b557c95ded8b9deed432e94912fddbbf2e26124a6e7867b0`. 절차서 고정값 **12/12 토큰 실재**(HEAD 풀 40자·gnu 호스트·1.100.1·autocrlf·protectNTFS·201/215/217·신규파일 풀 SHA·vis 트리 풀·system gitconfig 좌표·tests_p2e), 3축 라벨 유지, DEF-C1 §6 승계 1행. **순수 추가 기계 확인**: 매트릭스(39행) ⊇ 정본 P2F(28행) — 원본 결 lines missing **0**, 신규 고유 행 7(set-base; 워커 카운트 11은 반복 행 포함 line-base — 두 base 병기).
+
+**TEMP 스윕 사건(실측):** `%TEMP%\codli_s2_p2` **소멸 확인** — 같은 경로 계열 특성상 `%TEMP%\p2final`(7.5GB)·`p2final_f`·차후 `p2final_g`도 동일 위험. 대응 완료: ① 62·63차 시점의 `quip/out` 선복사 규약이 이미 유효 — `out/codli_s2_p2` 정본 43파일 생존·P2F 해시 `66aa8c9a…` 재확인 무사 ② F 3산출 즉시 `quip/out/codli_p2_f/` 복사(해시 확인 후) ③ **E2 배선을 제가 sdk에서 직접 추출 보존**: `E2_wiring_tests.rs.patch` 539 B(+4/−0 diff 본문) + `tests_p2e_multiauthor.rs` 4,656 해시 일치 복사 — sdk 트리 소멸 시에도 MR 패치·ODELI 재료 독립 성립. **규약 확정: 산출물은 수신 즉시 quip/out으로, TEMP는 보관 매개로만 취급(삭제 시점 논의 무의미화).**
+
+F 판정: **PASS(정본화·재료 완비)**. G-prep(`ctx_962d7ea5ea79`) 수신 검증 후 ODELI 단일 배치(rust 절차 재현 + F/G 재료) 의뢰로 계승.
+
 ## 인증 문구 (Q가 채운다)
 ```
 검증 대상: 커밋 ____________ / 파일 ____________ 매니패스트
