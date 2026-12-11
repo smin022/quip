@@ -1,12 +1,12 @@
 # OWNER 승인 게이트 G-1 ~ G-11
 
-**현재 (2026-12-11 07:0x, 8차 갱신 — OWNER P2 FINAL COMPLETION 오더 반영): G-1 완료 / G-4 push 실행 / G-12 = OWNER가 **감내** 최종 결정 (지원 요청 미발송, 기록 보존 후 추적 종료) / PUB-1·W-1 해결 / A7 스캔 패턴 scrub 완료 / **G-3 = 조건부 해제(아래 행 — 이 PC 격리 개발 환경 한정)** / CODELI·ODELI = 둘 다 Create 결정 (Orca 카드의 버튼은 OWNER가 누른다) / 미승인 = G-5·G-7·G-8 / 기본 거절 = G-9·G-10.** 이 표의 "상태" 칸이 바뀌기 전에는 해당 행의 execution 이 없다.
+**현재 (2026-12-11 11:2x, 9차 갱신 — P2-FINAL CLOSED 반영): G-1 완료 / G-4 push 실행 / G-12 = OWNER가 **감내** 최종 결정 (지원 요청 미발송, 기록 보존 후 추적 종료) / PUB-1·W-1 해결 / A7 스캔 패턴 scrub 완료 / **G-3 = 해제 창 종료(P2-FINAL 한정 승인으로 설치·실행·판정 완료, 격리 트리 삭제 — 재승인 전 미설치 상태)** / CODELI·ODELI = 둘 다 Create 결정 (Orca 카드의 버튼은 OWNER가 누른다) / 미승인 = G-5·G-7·G-8 / 기본 거절 = G-9·G-10.** 이 표의 "상태" 칸이 바뀌기 전에는 해당 행의 execution 이 없다.
 
 | 게이트 | 내용 | 승인 시 열리는 작업 | 상태 |
 |---|---|---|---|
 | **G-1** | vis/ 소스 소재 인도 | P0-A~F (인수·재현·독립검증 착수) | **완료 — 코드가 `origin/main = b7aca21` 에 있고(15 파일), fresh clone에서 12/12 재현 성공.** 매니페스트는 BASELINE.md |
 | **G-2** | 개발 정본 호스트 결정 | P1-E CI, P1-A 구조 확정 | **정정 2026-12-09 — 최초 "GitHub Private 정본" → OWNER가 `smin022/quip` 를 의도된 공개로 확인. 이 리포 = 정본이면서 공개** |
-| **G-3** | Rust 도구체계 설치 (`cargo` 미설치 실측 2026-12-09) | P2-A~E | **조건부 해제 2026-12-11 — OWNER P2 FINAL COMPLETION 오더 §2(P2-E)·§7에 한해: 이 PC의 격리 개발 환경(전용 rustup/cargo 홈, 시스템 전역·기존 PATH·운영 서버 무변경)에서 설치·빌드·테스트 실행 허용.Validator 서버 설치/변경 금지(G-9·G-10 승계). 이 오더 범위 밖에서는 종전대로 보류 — 최초 실측(`where cargo` 실패)은 12-11 SLOT-2에서도 재확인됨** |
+| **G-3** | Rust 도구체계 설치 (`cargo` 미설치 실측 2026-12-09) | P2-A~E | **P2-FINAL 창(`c219ade`~)에 한해 조건부 해제 실행 완료 → 종료. 격리 `%TEMP%\p2final`(전용 RUSTUP_HOME/CARGO_HOME, 시스템 PATH·레지스트리·Program Files·서버 무변경)에 rustup/cargo 1.100.1 host=gnu 설치, `cargo test -p pallet-staking` 217/0 green(ODELI 독립 재실행 일치). CLOSED(68차 `4f09c5a`)와 함께 격리 트리 삭제·장부 item 60 — 현재 이 PC에 cargo/rustc 없음. P3 코드(G-8) 또는 재실행 필요 시 새 OWNER 오더로 재승인. 최초 미설치 실측(`where cargo` 실패)·route(a) .crate 구조적 무능(테스트 dev-deps 11/12 게시본 미선언) 모두 BASELINE §FINAL-SLOT/E1·E2·D-11/D-14 참조. PASS ≠ LIVE 운영 승인** |
 | **G-4** | 실제 공개·push | P1 실행 → 외부 가시화 | **실행됨 2026-12-09 11:2x — 재작성 히스토리를 force-push (`54feb89… → b7aca21`), 전 커밋 스캔 0건. 잔존(서버가 옛 커밋을 SHA로 서빙)은 OWNER 감내 결정으로 추적 종료 — 기록은 INCIDENT 절에 보존** |
 
 ## 실측 차단 (2026-12-09 10:1x) — 원격 리포가 공개다
