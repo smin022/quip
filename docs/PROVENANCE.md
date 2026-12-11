@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-11 09:5x (KST) · **65차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-11 10:1x (KST) · **66차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **65차 고정**
+## 1. 이 저장소의 파일 — **66차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **465,089 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **466,843 B**):
 
 **내 문서·설정 10개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
 | `README.md` (OWNER e699 — License 행 미검증 단정 삭제, LICENSE_REVIEW 참조로 대체) | 2,844 | `4EFB28B0787575909B1C17C2187BF2CD88607D5BB4FFFA6182773AD4278FF885` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (D-11 교정 — E2 patch 541 B 실측 확정) | 111,181 | `F264465D1C96323EE4B7A286D736221DC0B40C16CEEE5CAA6E71C6ED3DC3283A` |
+| `docs/BASELINE.md` (P2-FINAL G-prep 검증 + D-12/D-13) | 112,935 | `6E06A016B21F8FFE128F16F029FB0736B7D17851080AB9855E8CD4095D91E8C8` |
 | `docs/LICENSE_REVIEW.md` (P1-C 정본화 — CODELI 초안 이관, 결함 문자 2처 대체 후 0건) | 8,783 | `56EBD3157B8438D0DD010AE4BC19CED1E38E0991E8FCAF69C6974DB106B5A876` |
 | `docs/GATES.md` (G-3 조건부 해제 8차 갱신 — 실측 행) | 10,109 | `8DC85673E5ABD719CD4935AB95F841C13AE144E5825F8CAA7F802B6B624D91E6` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
@@ -124,6 +124,8 @@
 **63차→64차(F 칸 PASS·TEMP 스윕 사건):** F 산출 3종 제 재해시 일치(`55255504…65f9`/`31e790be…82db6`/`63b10b4b…867b`), 절차서 12/12 토큰, 매트릭스 순수 추가 기계 확인(P2F 28행 결함 0, 39행 — 라인 base/set base 병기). **사건**: `%TEMP%\codli_s2_p2` 소멸 실측 — TEMP는 보관 매체일 뿐이라는 63차 규약의 근거. 대응: `out/codli_s2_p2` 43파일 정본 생존·P2F `66aa8c9a…` 무사 재확인, F 3산출 `out/codli_p2_f` 즉시 복사, **E2 배선을 제가 sdk에서 직접 추출 보존**(`E2_wiring_tests.rs.patch` **541 B / `14a4e3c5f0a85e7b4018d5c60557c0d9b7cc8fa637059721cbeb47d63e53c0b4`** — 디스크 바이트 실측, 제 1차 통보 539 B는 text-mode 문자 수였음 = **D-11** 등록·CODELI 이진 재해시와 일치 확정 + `tests_p2e_multiauthor.rs` 4,656 `aa77e5d3…` 일치) — sdk/TEMP 소멸과 무관하게 ODELI·MR 재료 독립 성립. F 판정 PASS, G-prep(`ctx_962d7ea5ea79`) 후 ODELI 단일 배치 예정. BASELINE 109,044→**110,921** `9543D438…`, 총합 462,952→**464,829 B**, 코드 0건.
 
 **64차→65차(D-11 숫자 축 교정):** CODELI 수신 검증 회신 — `E2_wiring_tests.rs.patch` 디스크 실측 **541 B / `14a4e3c5f0a85e7b4018d5c60557c0d9b7cc8fa637059721cbeb47d63e53c0b4`**(제 이진 재해시도 동일,their hash 일치) — 제 1차 통보 "539 B"는 git diff 문자 스트림의 text-mode 길이로 **바이트 축이 아니었고**(text가 \r\n→\n 변환), 바이트는 binary read만 근거라는 기존 규약의 재발. 64차·item 코멘트·회신의 539 열거 전부 본 행 기준으로 교정. CODELI의 62/63차 번호 자기 오기 정정은 제 장부와 무관하게 사실과 일치(제 등재 62=5c63b8e·63=9e0a5a4 유효). 동결 목록 반영: patch 541 B 해시로 ODELI 의뢰에 수록 예정. BASELINE 110,921→**111,181** `F264465D…`, 총합 464,829→**465,089 B**, 코드 0건.
+
+**65차→66차(G-prep PASS·정오표 2건):** G-prep 8산출 제 재해시 일치(`out/codli_p2_g` — CODELI 선복사, 규약 제측 실행 확인)·**e2_wiring patch 541 `14a4e3c5…c0b4`가 제 독립 추출(`out/codli_p2_f`)과 바이트 동일** — 두 경로 교차 증명·`git apply -R --check` 2/2 rc=0 제가 직접, sdk status pre==post. **D-12**: "커밋 0"은 P2-FINAL 창(`c219ade` 이후) 한정 — 리포 전체 author CODELI 3건(`288d8ca`·`98e8424`·`2000124`, 12-09 P0, 제 개별 검증) 실재, 전 라인 창 한정 서술로 통일. **D-13**: `2000124…` SHA 접두 = 금지 금액 리터럴과 숫자열 충돌 — 하류 스캔은 커밋 SHA 클래스로 분류(오탐 봉인 금지 사전등록). G-prep PASS, G 최종 합본 대기. ODELI 동결 좌표 확정: sdk `8c56687e` + out 3세트(e1 136/f 5/g 8) + patch 541/5,002. BASELINE 111,181→**112,935** `6E06A016…`, 총합 465,089→**466,843 B**, 코드 0건.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).

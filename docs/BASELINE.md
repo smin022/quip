@@ -641,6 +641,14 @@ SLOT-2(P2-A~G/X 준비) 조항: cargo 부재 워커 자체 재측정 원문 수�
 
 F 판정: **PASS(정본화·재료 완비)**. G-prep(`ctx_962d7ea5ea79`) 수신 검증 후 ODELI 단일 배치(rust 절차 재현 + F/G 재료) 의뢰로 계승.
 
+### P2-FINAL G-prep 검증 통과 + 정오표 2건 (2026-12-11 10:1x, 워커 `ctx_962d7ea5ea79` COMPLETE + CODELI transpose + 제 독립 재검증)
+
+**제 재검증 일치:** `quip/out/codli_p2_g` 8산출 전부 재해시 — G_PREP_REPORT 14,698 `8cd141fb…410d` · P2G_mr_final_draft 6,318 `a6c20058…` · e2_wiring patch **541 `14a4e3c5…c0b4` = 제 `out/codli_p2_f` 독립 추출분과 바이트 동일(두 경로 추출 일치)** · e2_newfile patch 5,002 `2b2d5b05…` · latest_commits 20,471 · license_dep_review 5,832 · 빌드/커밋 로그 2종. **`git apply -R --check` 제가 직접: 2/2 rc=0**, sdk status pre==post 2줄 유지 — patch가 동결 트리에 정확 환원됨을 독립 증명. G-prep(읽기 전용·cargo 0) 규약 준수 확인.
+
+**정오표 D-12(창 vs 전역):** P2-FINAL 창(`c219ade` 이후)은 코디네이터 문서 커밋만·CODELI 0건이 TRUE이나, **리포 전체 author CODELI 3건 실재**(`288d8ca`·`98e8424`·`2000124`, 전부 12-09 P0 — 제 `git log` 개별 검증) — 본 라인의 "커밋 0" 표기는 전부 **창 한정 서술**로 통일(정본 의미 오독 방지). **D-13(오탐 사전등록):** `2000124…` SHA 접두가 금지 금액 리터럴 `2000124`(2026-12-09 봉인 사건)와 숫자열 동일 — 하류 시크릿 스캔(BASELINE 6패턴 계열)은 **커밋 SHA 클래스로 분류**(컨텍스트: 40자 hex 인접), 재봉인 이벤트로 오판하지 말 것.
+
+G-prep 판정: **PASS**. 후속: G 최종 합본·서명(code 반영) → 수신검증 → **ODELI 동결 좌표 확정: sdk `8c56687e` 냉결 트리(%TEMP%\p2final, 스윕 시 out 복사분으로 재구성 가능) + `out/codli_p2_e1` 136 + `out/codli_p2_f` 5 + `out/codli_p2_g` 8 + patch 541/5,002 전문 해시**.
+
 ## 인증 문구 (Q가 채운다)
 ```
 검증 대상: 커밋 ____________ / 파일 ____________ 매니패스트
