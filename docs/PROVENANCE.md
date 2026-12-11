@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-11 10:4x (KST) · **67차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-11 11:0x (KST) · **68차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **67차 고정**
+## 1. 이 저장소의 파일 — **68차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **468,370 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **470,397 B**):
 
 **내 문서·설정 10개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
 | `README.md` (OWNER e699 — License 행 미검증 단정 삭제, LICENSE_REVIEW 참조로 대체) | 2,844 | `4EFB28B0787575909B1C17C2187BF2CD88607D5BB4FFFA6182773AD4278FF885` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (P2-FINAL G FINAL 검증 — 4칸 완성·ODELI 의뢰) | 114,462 | `DE1545AA31A1EB6BF147F8CA5833B1E8010CA2BCA6B46CE2967881B02EF01941` |
+| `docs/BASELINE.md` (ODELI P2-FINAL PASS — P2 CLOSED 선언·D-14) | 116,489 | `6E1BB2CEFF9BDFDE464121EB8EA71688EA8623E18D74E02C79E7748C20D3021F` |
 | `docs/LICENSE_REVIEW.md` (P1-C 정본화 — CODELI 초안 이관, 결함 문자 2처 대체 후 0건) | 8,783 | `56EBD3157B8438D0DD010AE4BC19CED1E38E0991E8FCAF69C6974DB106B5A876` |
 | `docs/GATES.md` (G-3 조건부 해제 8차 갱신 — 실측 행) | 10,109 | `8DC85673E5ABD719CD4935AB95F841C13AE144E5825F8CAA7F802B6B624D91E6` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
@@ -128,6 +128,8 @@
 **65차→66차(G-prep PASS·정오표 2건):** G-prep 8산출 제 재해시 일치(`out/codli_p2_g` — CODELI 선복사, 규약 제측 실행 확인)·**e2_wiring patch 541 `14a4e3c5…c0b4`가 제 독립 추출(`out/codli_p2_f`)과 바이트 동일** — 두 경로 교차 증명·`git apply -R --check` 2/2 rc=0 제가 직접, sdk status pre==post. **D-12**: "커밋 0"은 P2-FINAL 창(`c219ade` 이후) 한정 — 리포 전체 author CODELI 3건(`288d8ca`·`98e8424`·`2000124`, 12-09 P0, 제 개별 검증) 실재, 전 라인 창 한정 서술로 통일. **D-13**: `2000124…` SHA 접두 = 금지 금액 리터럴과 숫자열 충돌 — 하류 스캔은 커밋 SHA 클래스로 분류(오탐 봉인 금지 사전등록). G-prep PASS, G 최종 합본 대기. ODELI 동결 좌표 확정: sdk `8c56687e` + out 3세트(e1 136/f 5/g 8) + patch 541/5,002. BASELINE 111,181→**112,935** `6E06A016…`, 총합 465,089→**466,843 B**, 코드 0건.
 
 **66차→67차(G FINAL PASS·4칸 완성·ODELI 의뢰):** G 합본 3산출 제 64자 재해시 일치(`9af81f5b…6366`/`ff855f02…d0d3`/`41ec644c…d255`), 금지 문구 0발화, 동결 좌표·D-12/D-13·3선택지 선택 0·핀 사슬 전부 실재. 보존 4세트(`out/codli_p2_e1`·`f`·`g`·`gfinal`)= 152파일+%TEMP% 무독립. **P2-FINAL(E1·E2·F·G) 4칸 산출 체인 완성**, **ODELI 단일 의뢰 `msg_700c45c6b737`** — 바운드 vis `1de1a5ce`@`6ff4c66`+docs `87df829`+4세트, A~F(스위프 재구성 경로·patch `git apply --check` 포함), 접촉 금지 목록 명시. CODELI 회신 `msg_de4b43591309`. BASELINE 112,935→**114,462** `DE1545AA…`, 총합 466,843→**468,370 B**, 코드 0건.
+
+**67차→68차(ODELI PASS·P2 CLOSED):** ODELI P2-FINAL 단일 판정 **PASS(감내 조건부, 회신 `msg_11869ba73087`·증거 theirs item 62·원출력 `%TEMP%\odeli_c_{lib,p2e}.stdout`)** — A peel·vis diff 0 계승 / B 186 / **C rust 독립 재왕복 217/0(15.2s) + 2/215(10.6s)·217=215+2·patch↔배선 4/4·91/91줄·sdk tree `6d379622…` §6 일치** / D 152/152 전수(조인 149 0불일치 + gfinal 3 3축 비교, 진공 조인 아님) / E 문정합(금구 단정 0건 — 반증 메타 인용 2회는 별도, PyPI 라벨 부재 OPEN) / F 라벨 문자 일치. 정합 2행: **D-14 제 의뢰문 절차서 경로 오기**(정본 `codli_p2_f`, 의뢰 전 경로 좌원 확인 생략 — D-9 계열) + e1 장부 자기행 0B(g_final 실측행 해소, 기록만). OPEN 4 매핑: PyPI 라벨→legal 회부 문서 보완 / G_FINAL 자기해시=의뢰+재해시 용인 기록 / DEF-C1·legal+G-5+LIVE=OWNER 게이트 승계. **→ P2 CLOSED(감내 조건부)** — §5 7조건 제측 충족 명기(BASELINE §ODELI P2-FINAL 절). 커밋 수록=본 68차(trailer `Executing-by: JAESUN`, ODELI 판정 바운드 인용). BASELINE 114,462→**116,489** `6E1BB2CE…`, 총합 468,370→**470,397 B**, 코드 0건. PASS ≠ LIVE 운영 승인 ≠ 배포 승인.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).
