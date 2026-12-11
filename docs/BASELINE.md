@@ -649,6 +649,12 @@ F 판정: **PASS(정본화·재료 완비)**. G-prep(`ctx_962d7ea5ea79`) 수신 
 
 G-prep 판정: **PASS**. 후속: G 최종 합본·서명(code 반영) → 수신검증 → **ODELI 동결 좌표 확정: sdk `8c56687e` 냉결 트리(%TEMP%\p2final, 스윕 시 out 복사분으로 재구성 가능) + `out/codli_p2_e1` 136 + `out/codli_p2_f` 5 + `out/codli_p2_g` 8 + patch 541/5,002 전문 해시**.
 
+### P2-FINAL G FINAL 검증 통과 — 4칸 산출 체인 완성 · ODELI 의뢰 (2026-12-11 10:4x, 워커 `ctx_17d91967f1ab` COMPLETE + 제 재검증)
+
+**3산출 제 64자 재해시 전부 일치:** G_FINAL.md 25,605 `9af81f5bd8527c5c14e44ca626085f58e5e6d1b21e1eec75da44415ccf4a6366` · g_final_manifest.txt 16,660 `ff855f02e257297f9d9134c18c773224e92677a42c057312c7ff16c0e95ed0d3` · G_FINAL_REPORT.md 9,514 `41ec644c0860594a2bc44000543a50441e91b1a93e798aa8cbd87d16b74fd255`. 내용 실측: **금지 문구 "환경 링크어 부재" 0발화**, §6 동결 좌표(HEAD `8c56687e…2a80` 풀 + patch `14a4e3c5…c0b4` 541 / `2b2d5b05…` 5,002 + REPROCEDURE `55255504…65f9`)·D-12 창 한정(전체 author CODELI 3건 SHA 병기)·D-13·라이선스 3선택지 선택 0·핀 사슬 `c219ade`→`87df829`·MR 최종판 대조 전부 실재. 보존 4세트 완성(`out/codli_p2_e1` 136 · `codli_p2_f` 5 · `codli_p2_g` 8 · `codli_p2_gfinal` 3) — %TEMP% 무독립 재현 가능.
+
+**P2-FINAL 4칸(E1·E2·F·G) 산출 체인 완성.** **ODELI 단일 판정 의뢰 발송 `msg_700c45c6b737`** — 바운드 = vis `1de1a5ce…`@`6ff4c66` + docs `87df829`(66차) + 4세트·patch 전문; 실행 A 기준선 / B 186 / **C rust 독립 재실행(절차서 원문 217·필터 2/215, 스윕 시 재구성+`git apply --check` 경로)** / D 전수 재해시 / E 문서 정합 / F 매트릭스 라벨; 접촉 금지(G-5·LIVE·서버·설치·수정·법적 결론·DEF-C1) 명시. 판정 회신 = P2 봉인 → §6 7절 최종 보고.
+
 ## 인증 문구 (Q가 채운다)
 ```
 검증 대상: 커밋 ____________ / 파일 ____________ 매니패스트
