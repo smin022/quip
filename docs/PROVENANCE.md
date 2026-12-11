@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-11 07:1x (KST) · **61차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-11 08:3x (KST) · **62차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
 ## 1. 이 저장소의 파일 — **55차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **457,276 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **460,022 B**):
 
 **내 문서·설정 10개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
 | `README.md` (OWNER e699 — License 행 미검증 단정 삭제, LICENSE_REVIEW 참조로 대체) | 2,844 | `4EFB28B0787575909B1C17C2187BF2CD88607D5BB4FFFA6182773AD4278FF885` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (ODELI FINAL PASS + D-8/D-9 정오표 — FINAL 라인 종결) | 103,368 | `725B1A7D33A171C4511967D31884B417E3B51FEE161B79143362FE98CA4F33A4` |
+| `docs/BASELINE.md` (P2-FINAL E1 검증 — 환경 GREEN·route(a) 구조 종결) | 106,114 | `0314EE62C76DCE0CCFC220118DBAEE66711A9755D31A5E4797D4CC69A31575B2` |
 | `docs/LICENSE_REVIEW.md` (P1-C 정본화 — CODELI 초안 이관, 결함 문자 2처 대체 후 0건) | 8,783 | `56EBD3157B8438D0DD010AE4BC19CED1E38E0991E8FCAF69C6974DB106B5A876` |
 | `docs/GATES.md` (G-3 조건부 해제 8차 갱신 — 실측 행) | 10,109 | `8DC85673E5ABD719CD4935AB95F841C13AE144E5825F8CAA7F802B6B624D91E6` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
@@ -116,6 +116,8 @@
 **59차→60차(FINAL 라인 종결):** **ODELI FINAL-PACKAGE 판정 PASS(감내 조건부)** — 회신 `msg_ac4aba4c8004`, 증거 theirs item 59, 신규 blocker 0, 바운드 = vis 트리 `1de1a5ce…`@`6ff4c66` + docs `7907164` + 재해시 해시 집합(s2 19/s3 36). 정합성 5행 처분: **D-8** 제 "33파일" 오수→실측 36(원본=보존 대조 0차이 — "숫자는 측정 출력 뒤에" 규약의 파일 수 축 위반, 4회차), **D-9** 제 의뢰문 F9 "s3 HEAD=6ff4c66" 오기→실 `7907164`(58차 체크아웃, vis 트리 동일 무편차), **spdx 지칭 제 원시로 종결**(`fetch\*.meta.json` 12건 재파싱 — GitHub API `license.spdx_id`: QuipNetwork 9종 `AGPL-3.0`·cisco `NOASSERTION`·통제군 `MIT`; LICENSE 본문 SPDX 헤더 부재와 별개 채널, 페이저 서술 정확 — "원시 재확인 후 강하게" 규약의 역방향 작동 사례). OPEN 잔존 전부 OWNER 축 등재 유지(DEF-C1 수리·법적 축·W-3 LIVE 왕복). BASELINE 100,912→**103,368** `725B1A7D…`, 총합 454,396→**456,852 B**, 코드 0건. **FINAL 인수인계 종결 — PASS ≠ LIVE 운영 승인 ≠ 배포 승인.**
 
 **60차→61차(P2 FINAL COMPLETION 오더 접수·G-3 조건부 해제):** OWNER 신규 오더(2026-12-11) — P2 전체 완료 + 독립 검증 가능한 증거 패키지. **G-3 = 이 오더 한정 조건부 해제**: 격리 개발 환경(전용 rustup/cargo 홈, 시스템 전역 PATH·서버 무변경)에서만 설치·빌드·테스트, Validator 서버 설치/변경 금지(G-9/G-10 승계). GATES 8차 갱신(행 9,685 `F5392D34…`→**10,109** `8DC85673…`), 헤더 행 동시. 추적 = item 60, 실행 편성 = CODELI 직렬 4칸(E1 환경·E2 러스트 테스트·F 회귀+독립검증 재료·G 증거패키지), 검증 = 제 재측정 + ODELI — **P2-A~D는 SLOT-2 산출 정본 재사용**(`out/codli_s2_p2` 15/15 MANIFEST 재해시 일치 확인, 부속 미등재 4=도구·로그·pat·자기 참조로 ODELI item 59 기록과 동일 판정). MR 제출(G-5)·라이선스 변경·DEF-C1(vis 코드)은 이 오더 범위 밖 그대로 — 마지막 항목은 §6 HOLD 규약에 따라 "미해결 결함"이 아니라 P2 밖으로 명시 이관. BASELINE 103,368 `725B1A7D…` 유지, 총합 456,852→**457,276 B**, 코드 0건.
+
+**61차→62차(P2-FINAL E1 검증·route(b) 발동):** CODELI E1 종료보고(item 61 e778)+제 독립 재검증 — E1_REPORT 32,955 `f56024c6…878b`·crate 189,050 `30cfcd20…544f`(**제가 crates.io API 체크섬 재수신 대조 일치**)·ld.exe 1,910,784·PATH 3스냅샷 동일·`~\.cargo`/`~\.rustup` 부재·Program Files rust/vs/llvm/mingw 0건·링크 왕복 `link_proof_probe_passes ok` 전부 재현. **E1 환경=GREEN(격리 gnu, item 61 ① 전제 반증 — probe green의 실공로 rust-mingw `self-contained\ld.exe`, MinGW PATH 제외 3c도 exit 0, MinGW 실소환은 step4 C 빌드스크립트)** · **route(a)=링크어 무관 구조 종결**(orig dev-deps 12/게시본 rand_chacha 1 → 미선언 11 base=TOML 절 전수, 컴파일러 고유 crate명 8 base=2,384 errors 병기, cargo check --tests 동일 히스토그램·링크성 서명 0 → MSVC 무의미, gnu 고유 실패 0). 봉인 문구 "route(a) 구조 종결 + route(b) <결과>" 확정. **제 처분**: 원 오더 §2 2경로 정의에 따라 route(b) polkadot-sdk 워크스페이스 추격 지시(`msg_ba83a52095c5`, sparse 최소·`polkadot/` 제외·clone 1800s·cargo 3600s·gnu 전용·promisor→full-blob 폴백), CODELI item 61 needs-you 해소·후속 워커 `ctx_caed3afa4469`(task_d497a6542bdf) step 6~8 가동(e780). 증거 56파일 `out/codli_p2_e1`(0 mismatch) — 비등재 `worker_done_body.txt` 4,804 B는 CODELI 신고(+probe 부산물)와 정합. `%TEMP%\p2final` 4.85GB는 ODELI 재현 후 삭제. BASELINE 103,368→**106,114** `0314EE62…`, 총합 457,276→**460,022 B**, 코드 0건.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).

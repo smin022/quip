@@ -613,6 +613,14 @@ SLOT-2(P2-A~G/X 준비) 조항: cargo 부재 워커 자체 재측정 원문 수�
 
 **OPEN 5 → 종결 매핑:** ① DEF-C1 수리 판정 = OWNER 발령 대기(승인 목록 등재됨) ② 라이선스 법적 축 = GL 자문/OWNER(등재됨) ③ 문서 정오표 = 이 절(D-8/D-9)+60차 고정 ④ F5(b) W-3 LIVE 왕복 = OWNER 승인 항목(등재됨) ⑤ 판정 커밋 수록 = 본 커밋 message(trailer `Executing-by: JAESUN`, 판정 바운드 인용). **FINAL 라인 종결 선언 — 단 LIVE 운영·배포는 여전히 OWNER 게이트(PASS ≠ 운영 승인).**
 
+### P2-FINAL E1 슬롯 검증 통과 — 환경 GREEN + route(a) 구조적 종결 (2026-12-11 08:2x, 워커 `ctx_245197187278` 종료보고 + CODELI transpose(item 61 e778) + 제 독립 재검증)
+
+**제 재검증 일치(전부 제 바이트 측정):** E1_REPORT.md 32,955 `f56024c6b19662a8238fdf760a8db3291a174c4c486049d6e82a9736e7b8878b` 정확 일치 · out 56파일 중 비등재 = `worker_done_body.txt` 4,804 B 하나(+매니페스트 자기 자신) — CODELI가 병기 신고한 "+1/+4,804(자기 probe 재실행 부산물)"와 정합 · `pallet-staking-51.0.0.crate` 189,050 `30cfcd20…544f` = **제가 crates.io API에서 재받은 체크섬과 동일** · self-contained `ld.exe` 1,910,784 실재 · PATH Machine/User before/after/final 3파일 해시 동일(`e7ba17db…`/`2709ad18…`) + `~\.cargo`·`~\.rustup` 부재 + Program Files rust/VS/LLVM/mingw 0건 = 격리 증명 · 링크 왕복 원문 `link_proof_probe_passes ... ok`(exit 0).
+
+**사실 승급 2건:** ① **E1 환경 = GREEN** — 격리 gnu(rustc/cargo 1.100.1 host=`x86_64-pc-windows-gnu`)로 링크 포함 cargo test 왕복 성립. item 61 ①("범위내 green 불가")의 **전제는 반증**: probe 링크 green의 실공로는 rust-mingw 번들 `self-contained\ld.exe`(MinGW PATH 제외 대조 3c도 exit 0)이고 MinGW 실소환은 step 4 C 빌드스크립트(secp256k1-sys)에서 입증 — 경계(전역 설치·서버·vm 금지)는 그대로 유효. ② **route(a)=링크어 무관 구조적 종결** — 제 TOML 재계수: `Cargo.toml.orig` dev-deps 12 중 게시본 선언은 `rand_chacha` 1종뿐(**미선언 11**, base=TOML 절 전수), 2,384 E0432/E0433/E0425의 컴파일러 고유 crate명 집계 8과 두 base 병기 타당, `cargo check --tests` 동일 히스토그램·링크성 서명 0 → **MSVC 전환 무의미**, gnu 고유 실패 0건. 봉인 문구는 "route(a) 구조적 종결 + route(b) <결과>"로 고정("환경 링크어 부재" 금지).
+
+**처분:** 원 오더 §2 E1의 2경로 정의에 따라 **route(b)(polkadot-sdk 워크스페이스, G-3 격리 내) 추격 지시**(`msg_ba83a52095c5`) — CODELI가 item 61 needs-you를 이 처분으로 해소하고 후속 워커 `ctx_caed3afa4469`(task_d497a6542bdf) step 6~8 가동(e780, In progress). 제한: sparse 최소집합(`polkadot/` 포함 금지 — 예약이름 12-11 실증), promisor 재발 시 full-blob 폴백, clone 1,800s·cargo 단계 3,600s subprocess 강제, 디스크 전·후, gnu 전용, green 시 201 baseline 결과표 → E2(draft 2건, 수리범위 신규 한정) 동일 run 승계. **보존**: 증거 56파일 `quip/out/codli_p2_e1/`(재대조 0 mismatch) 완료, `%TEMP%\p2final`(37,136파일 4.85GB)은 ODELI 절차 재현 종료까지 보존 후 삭제.
+
 ## 인증 문구 (Q가 채운다)
 ```
 검증 대상: 커밋 ____________ / 파일 ____________ 매니패스트
