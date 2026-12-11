@@ -621,6 +621,18 @@ SLOT-2(P2-A~G/X 준비) 조항: cargo 부재 워커 자체 재측정 원문 수�
 
 **처분:** 원 오더 §2 E1의 2경로 정의에 따라 **route(b)(polkadot-sdk 워크스페이스, G-3 격리 내) 추격 지시**(`msg_ba83a52095c5`) — CODELI가 item 61 needs-you를 이 처분으로 해소하고 후속 워커 `ctx_caed3afa4469`(task_d497a6542bdf) step 6~8 가동(e780, In progress). 제한: sparse 최소집합(`polkadot/` 포함 금지 — 예약이름 12-11 실증), promisor 재발 시 full-blob 폴백, clone 1,800s·cargo 단계 3,600s subprocess 강제, 디스크 전·후, gnu 전용, green 시 201 baseline 결과표 → E2(draft 2건, 수리범위 신규 한정) 동일 run 승계. **보존**: 증거 56파일 `quip/out/codli_p2_e1/`(재대조 0 mismatch) 완료, `%TEMP%\p2final`(37,136파일 4.85GB)은 ODELI 절차 재현 종료까지 보존 후 삭제.
 
+### P2-FINAL E1B/E2 검증 통과 — route(b) 성공, 217 무회귀 (2026-12-11 08:5x, 워커 `ctx_caed3afa4469` 종료보고 + CODELI item 61 transpose + 제 독립 왕복)
+
+**제 직접 재실행(격리 환경 그대로, 읽기/빌드만):** `cargo test -p pallet-staking --lib` = **running 217 / ok. 217 passed; 0 failed** (7.49s) · 필터 = `2 passed; 215 filtered out`(`total_equals_sum_of_individual_at_every_accumulation_step`·`per_point_rate_is_uniform_across_validators_in_one_era` ok) · 실행 후 `git status --porcelain` 동일 2행 유지(소스 무변경). 정적 대조: HEAD `8c56687e…` 정확, `tests.rs` +4/−0 — diff 본문 = 주석 1 + `#[path]` 1 + `mod` 1 + 빈 줄 1의 순수 배선, 신규 `tests_p2e_multiauthor.rs` 4,656 `aa77e5d3dbcd40891bdac14a8dfcd96b5ffb075d6cac5951537e6f2d997bb081` 일치, `E1B_REPORT.md` 17,983 `c71344d74c8e424232a21e61617f5b22b479cae37ffcdd82ac784c545641d55d` 일치.
+
+**판정 문구(확정):** **E1 = route(a) 구조적 종결 + route(b) 성공 — baseline unit 215 + E2 신규 2 = 217 passed/0 failed 무회귀.** E2 칸 실행 완료로 간주(수리 범위 신규 파일 한정, uniformity는 gnu 실측 통과로 고정). 축 3종 병기 유지: **201 = `tests.rs` 원시 `#[test]`**(제 12-11 세기) / **215 = cargo 디스커버리 unit**(맵로 생성 포함 집합) / **217 = E2 편입 후** — ODELI 절차서는 라벨 필수.
+
+**근본원인 교정(중요, 제 추적):** 1차 proc-macro 패닉의 실원은 "gnu/링크어"가 아니라 **`C:\Program Files\Git\etc\gitconfig`(system 레이어)의 `core.autocrlf=true`**가 LF blob을 CRLF smudge(제 재확인: 이 레이어 실재, global `~\.gitconfig` autocrlf 무설정 — 12-09 제 기록의 "전역"은 레이어 오기였음, `.gitattributes * -text` 방어는 유효)→ `docify_macros` 라인 파싱 unreachable. sdk 트리 local `core.autocrlf=false`+재전개로 봉인(실재 확인). **교훈 확장: 이 PC에서 git clone은 system config 상속 — `--config core.autocrlf=false` 또는 즉시 local 설정이 기본 절차.**
+
+**이관 처분:** ① E2 MR 편입 = 승인/거부 아님 — G 칸 patch 보존, 제출 0(G-5 현행) ② **machine PATH 드리프트(12-11 창)** — 제 실측: `C:\Program Files (x86)\cloudflared\` 갱신 **12-11 17:40:27**(exe mtime 12-03), machine PATH에 항목 실재, Registry kind ExpandString 정상, SYSTEMROOT 리터럴 결함 미재현 — 승격 쓰기 필요 = 봇 세션 밖 이벤트, **귀속 UNKNOWN으로 OWNER 보고 등재**(Orca 인프라 설치 가설만 병기) ③ `%TEMP%\p2final`(7,524,906,515 B / 52,756파일) 삭제 시점 = **ODELI rust 절차 재현 종료 후**로 확정 지시.
+
+**F·G 개방:** F(rust 재현 절차서 + F10/F11 매트릭스) 먼저, G(패치·라이선스 3선택지·MR 최종판)는 F 수신검증 후 — 문서·패치 준비는 병행 허용(rust 실행 없음). 63차 계측 아래 PROVENANCE.
+
 ## 인증 문구 (Q가 채운다)
 ```
 검증 대상: 커밋 ____________ / 파일 ____________ 매니패스트

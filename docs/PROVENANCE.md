@@ -1,11 +1,11 @@
 # PROVENANCE — 문서 출처·해시 대응표
 
-**고정 시점:** 2026-12-11 08:3x (KST) · **62차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
+**고정 시점:** 2026-12-11 08:5x (KST) · **63차 고정** · 계측: staged index blob → SHA256(Python) · 사본은 측정 전에 동기화했다
 **본 문서 해시는 자기 참조라 기록하지 않는다.**
 
-## 1. 이 저장소의 파일 — **55차 고정**
+## 1. 이 저장소의 파일 — **63차 고정**
 
-`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **460,022 B**):
+`public-docs` 체크아웃 기준 트래킹 파일 **41개** (본 문서 제외 **40개**, 총 **462,952 B**):
 
 **내 문서·설정 10개:**
 
@@ -15,7 +15,7 @@
 | `.gitignore` (상류 3규칙 + 비밀 차단; `*claim_ledger*`·`*payout_ledger*`까지 4회 확장 — 마지막은 CODELI `cdfcca8`) | 1,040 | `32AA8E97519C6374A52282499D36A06D1F4D9AFCAADC7AC03013283876569692` |
 | `README.md` (OWNER e699 — License 행 미검증 단정 삭제, LICENSE_REVIEW 참조로 대체) | 2,844 | `4EFB28B0787575909B1C17C2187BF2CD88607D5BB4FFFA6182773AD4278FF885` |
 | `docs/ACQUISITION.md` | 2,227 | `BA81924E5A164C090C16D6BA3BDA52A56883527A977779A9860DABB4AF542254` |
-| `docs/BASELINE.md` (P2-FINAL E1 검증 — 환경 GREEN·route(a) 구조 종결) | 106,114 | `0314EE62C76DCE0CCFC220118DBAEE66711A9755D31A5E4797D4CC69A31575B2` |
+| `docs/BASELINE.md` (P2-FINAL E1B/E2 검증 — route(b) 성공 217) | 109,044 | `BE2E0152EF03E29A2F3EE6EB395785031A68DC391C120A2561C8238F6692A479` |
 | `docs/LICENSE_REVIEW.md` (P1-C 정본화 — CODELI 초안 이관, 결함 문자 2처 대체 후 0건) | 8,783 | `56EBD3157B8438D0DD010AE4BC19CED1E38E0991E8FCAF69C6974DB106B5A876` |
 | `docs/GATES.md` (G-3 조건부 해제 8차 갱신 — 실측 행) | 10,109 | `8DC85673E5ABD719CD4935AB95F841C13AE144E5825F8CAA7F802B6B624D91E6` |
 | `docs/OPERATIONS.md` (보호 우선순위 신설) | 3,194 | `9FDDA667323367DEDE7847671BC7E57E7831A9C00595DB07DBE218EC3578C12E` |
@@ -118,6 +118,8 @@
 **60차→61차(P2 FINAL COMPLETION 오더 접수·G-3 조건부 해제):** OWNER 신규 오더(2026-12-11) — P2 전체 완료 + 독립 검증 가능한 증거 패키지. **G-3 = 이 오더 한정 조건부 해제**: 격리 개발 환경(전용 rustup/cargo 홈, 시스템 전역 PATH·서버 무변경)에서만 설치·빌드·테스트, Validator 서버 설치/변경 금지(G-9/G-10 승계). GATES 8차 갱신(행 9,685 `F5392D34…`→**10,109** `8DC85673…`), 헤더 행 동시. 추적 = item 60, 실행 편성 = CODELI 직렬 4칸(E1 환경·E2 러스트 테스트·F 회귀+독립검증 재료·G 증거패키지), 검증 = 제 재측정 + ODELI — **P2-A~D는 SLOT-2 산출 정본 재사용**(`out/codli_s2_p2` 15/15 MANIFEST 재해시 일치 확인, 부속 미등재 4=도구·로그·pat·자기 참조로 ODELI item 59 기록과 동일 판정). MR 제출(G-5)·라이선스 변경·DEF-C1(vis 코드)은 이 오더 범위 밖 그대로 — 마지막 항목은 §6 HOLD 규약에 따라 "미해결 결함"이 아니라 P2 밖으로 명시 이관. BASELINE 103,368 `725B1A7D…` 유지, 총합 456,852→**457,276 B**, 코드 0건.
 
 **61차→62차(P2-FINAL E1 검증·route(b) 발동):** CODELI E1 종료보고(item 61 e778)+제 독립 재검증 — E1_REPORT 32,955 `f56024c6…878b`·crate 189,050 `30cfcd20…544f`(**제가 crates.io API 체크섬 재수신 대조 일치**)·ld.exe 1,910,784·PATH 3스냅샷 동일·`~\.cargo`/`~\.rustup` 부재·Program Files rust/vs/llvm/mingw 0건·링크 왕복 `link_proof_probe_passes ok` 전부 재현. **E1 환경=GREEN(격리 gnu, item 61 ① 전제 반증 — probe green의 실공로 rust-mingw `self-contained\ld.exe`, MinGW PATH 제외 3c도 exit 0, MinGW 실소환은 step4 C 빌드스크립트)** · **route(a)=링크어 무관 구조 종결**(orig dev-deps 12/게시본 rand_chacha 1 → 미선언 11 base=TOML 절 전수, 컴파일러 고유 crate명 8 base=2,384 errors 병기, cargo check --tests 동일 히스토그램·링크성 서명 0 → MSVC 무의미, gnu 고유 실패 0). 봉인 문구 "route(a) 구조 종결 + route(b) <결과>" 확정. **제 처분**: 원 오더 §2 2경로 정의에 따라 route(b) polkadot-sdk 워크스페이스 추격 지시(`msg_ba83a52095c5`, sparse 최소·`polkadot/` 제외·clone 1800s·cargo 3600s·gnu 전용·promisor→full-blob 폴백), CODELI item 61 needs-you 해소·후속 워커 `ctx_caed3afa4469`(task_d497a6542bdf) step 6~8 가동(e780). 증거 56파일 `out/codli_p2_e1`(0 mismatch) — 비등재 `worker_done_body.txt` 4,804 B는 CODELI 신고(+probe 부산물)와 정합. `%TEMP%\p2final` 4.85GB는 ODELI 재현 후 삭제. BASELINE 103,368→**106,114** `0314EE62…`, 총합 457,276→**460,022 B**, 코드 0건.
+
+**62차→63차(E1B/E2 성공·F/G 개방):** route(b) 완주 — 제 독립 왕복 `cargo test -p pallet-staking --lib` = **217 passed/0 failed(7.49s)**, 필터 `2 passed; 215 filtered out`, 실행 후 소스 상태 무변경. HEAD `8c56687e`·`tests.rs` +4/−0(순수 배선)·신규 파일 `aa77e5d3…`·E1B_REPORT 17,983 `c71344d7…` 전 일치. **근본원인 교정**: proc-macro 패닉은 링크어 무관 — 실기원 `C:\Program Files\Git\etc\gitconfig`(system) `core.autocrlf=true`의 CRLF smudge(sdk local=false 봉인 실재), 제 12-09 "전역 autocrlf"는 레이어 오기(시스템 config 상속 — clone 시 `--config core.autocrlf=false` 기본화 권고로 BASELINE §E1B에 반영). 판정 확정 "route(a) 구조 종결 + route(b) 성공(215+2=217)". 이관 처분: E2 patch는 G 칸 보존(제출 0), **machine PATH 드리프트**(cloudflared 디렉터리 12-11 17:40:27 갱신·PATH 항목 실재·Registry 정상·SYSTEMROOT 결함 미재현)는 승격 쓰기=봇 세션 밖, **귀속 UNKNOWN으로 OWNER 보고 등재**, p2final 삭제는 ODELI 재현 후로 확정. **F·G 개방**(F 절차서·매트릭스 먼저, G 패치/라이선스/MR). BASELINE 106,114→**109,044** `BE2E0152…`, 총합 460,022→**462,952 B**, 코드 0건.
 
 **10차→11차:** **P0 코드 인수·재현·재작성·push 반영.** 바뀐 행: `README.md` 3,121→3,238 · `BASELINE.md` 7,955→11,577 · `GATES.md` 8,754→8,829 · `PACKAGE.md` 26,687→27,496 · `vis/README.md` 1,182→1,214. 불변: `.gitattributes` `.gitignore` `ACQUISITION.md` `OPERATIONS.md`.
 **P0-E 요약:** 차단 12/12 확인(fail-closed) · **W-1** tip에도 운영자 홈 경로 3곳 잔존(스캔 패턴에 해당 형태가 없어 미검출) · **W-2** whitelist가 경로를 못 묶어 민감 파일 존재·메타데이터 탐색 가능 · **W-3** `rpc()` 는 메서드 미검사(현 코드는 전부 읽기 메서드라 **지금은 관례로만** read-only).
